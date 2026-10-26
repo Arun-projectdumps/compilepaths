@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CompilePaths · mark-1</title>
+  <meta name="description" content="CompilePaths design mock mark-1: library catalog and an interactive roadmap with three-tier optical depth.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- icon sprite: one stroke weight (1.6) everywhere -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-binary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="7" rx="3"/><path d="M17 4v7M14 13h0M17 13v7M7 13v7M4 20h6M14 20h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 5-6"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6M8.5 10.5a5 5 0 0 1 7 0M5.5 7.5a9 9 0 0 1 13 0"/><circle cx="12" cy="14" r="1"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L14.5 13h-5l-1.1 1.8A3 3 0 0 1 3 13v-1a4 4 0 0 1 4-4z"/><path d="M8 10.5v2M7 11.5h2M16 11h0M17.5 12.5h0"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10.5-10.5a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
+    <symbol id="i-atom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="5" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/><path d="M6.5 9v3.5a2 2 0 0 0 2 2H17.5V15"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.2 3.2 0 0 1 0 6.4M17.5 14.2A6 6 0 0 1 21 20"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></symbol>
+    <symbol id="i-link" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a5 5 0 1 0 1.5-3.5M3 3v2.5h2.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <h1 class="brand-title">Compile<span class="accent">Paths</span></h1>
+      <p class="brand-tagline">Every software career, mapped. Free courses with certificates, in your language.</p>
+    </div>
+    <div class="header-side">
+      <p class="header-info"><strong>15 shelves · 86 roadmaps</strong><br>3,022 tracked topics, one progress</p>
+      <div class="metric-pill" role="status" aria-live="polite">
+        <div class="metric-ring" id="metric-ring" aria-hidden="true"></div>
+        <div class="metric-text">
+          <span class="metric-value" id="metric-value">0 topics</span>
+          <span class="metric-label">Completed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="library" aria-labelledby="library-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="library-title">Library</h2>
+          <p class="section-sub">Pick a shelf, then a roadmap. Shelf 1 is open in this prototype.</p>
+        </div>
+      </div>
+      <ul class="catalog-grid" id="catalog"></ul>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="roadmap-title">Frontend Development</h2>
+          <p class="section-sub">Shelf 1 · Software Development. Topics marked <span style="color:#b9c8ff">↔</span> are shared: tick them once and every roadmap that uses them updates.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-stage">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <div class="segmented" role="group" aria-label="Roadmap">
+              <button type="button" data-branch="fe" aria-pressed="true">Frontend</button>
+              <button type="button" data-branch="fs" aria-pressed="false">Full-Stack</button>
+            </div>
+            <label class="select-wrap">
+              <span class="sr-only">Video language</span>
+              <select class="select" id="language">
+                <option>Hindi</option>
+                <option selected>English</option>
+                <option>Tamil</option>
+                <option>Telugu</option>
+                <option>Bengali</option>
+                <option>Marathi</option>
+                <option>Spanish</option>
+              </select>
+              <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="show-optional" checked>
+              <span class="toggle-track" aria-hidden="true"></span>
+              Optional topics
+            </label>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn" id="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg>Reset</button>
+            <button type="button" class="btn btn-primary" id="continue">Continue<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="progress">
+            <div class="progress-trough" role="progressbar" aria-label="Core blocks completed" aria-valuemin="0" id="progressbar"><div class="progress-fill" id="progress-fill"></div></div>
+            <span class="progress-label" id="progress-label"></span>
+          </div>
+        </div>
+
+        <div class="legend" aria-label="Legend">
+          <span><span class="badge badge-core">Core</span></span>
+          <span><span class="badge badge-choice">Choice</span></span>
+          <span><span class="badge badge-optional">Optional</span></span>
+          <span><span class="badge badge-checkpoint">Project</span></span>
+          <span><i class="dot dot-required"></i>Required</span>
+          <span><i class="dot dot-recommended"></i>Recommended</span>
+          <span><i class="dot dot-alternative"></i>Alternative</span>
+          <span><i class="dot dot-optional"></i>Optional</span>
+        </div>
+
+        <div class="flow" id="flow"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">CompilePaths · design mock mark-1 · data from <code>catalog/01-software-development</code></div>
+</footer>
+
+<script id="roadmap-data" type="application/json">{"fe":{"name":"Frontend Development","stages":[{"name":"Foundations","blocks":[{"id":"block-internet","name":"Internet","type":"Core","desc":"How the web and networks work underneath every app, learned before any code.","shared":13,"subs":[{"id":"concept-how-internet-works","label":"How does the internet work?","status":"Required","kind":"concept","shared":13},{"id":"concept-http","label":"What is HTTP/HTTPS?","status":"Required","kind":"concept","shared":13},{"id":"concept-dns","label":"DNS & domain names","status":"Required","kind":"concept","shared":13},{"id":"concept-hosting","label":"What is hosting?","status":"Required","kind":"concept","shared":13},{"id":"concept-browsers","label":"Browsers & how they work","status":"Required","kind":"concept","shared":13}]},{"id":"block-command-line","name":"Command Line & OS Basics","type":"Core","desc":"Comfort with the terminal and file system, which every tool after this assumes.","shared":26,"subs":[{"id":"concept-terminal-navigation","label":"Terminal navigation & shell basics","status":"Required","kind":"concept","shared":26},{"id":"concept-files-permissions","label":"Files, paths & permissions","status":"Required","kind":"concept","shared":26},{"id":"concept-env-vars-path","label":"Environment variables & PATH","status":"Required","kind":"concept","shared":26},{"id":"tool-system-package-managers","label":"System package managers (Homebrew, apt, winget)","status":"Required","kind":"tool","shared":26}]},{"id":"block-version-control","name":"Version Control","type":"Core","desc":"Track and undo changes from your very first project.","shared":27,"subs":[{"id":"tool-git","label":"Git","status":"Required","kind":"tool","shared":24},{"id":"concept-branching-merging","label":"Branching & merging","status":"Required","kind":"concept","shared":23},{"id":"concept-merge-conflicts","label":"Resolving merge conflicts","status":"Required","kind":"concept","shared":23}]},{"id":"block-vcs-hosting","name":"VCS Hosting","type":"Core","desc":"Store code online, collaborate and show your work.","shared":17,"subs":[{"id":"tool-github","label":"GitHub","status":"Recommended","kind":"tool","shared":17},{"id":"tool-gitlab","label":"GitLab","status":"Alternative","kind":"tool","shared":17},{"id":"tool-bitbucket","label":"Bitbucket","status":"Alternative","kind":"tool","shared":17},{"id":"concept-pull-requests","label":"Pull requests & code review","status":"Required","kind":"concept","shared":18}]}]},{"name":"Web Building Blocks","blocks":[{"id":"block-html","name":"HTML","type":"Core","desc":"The structure and meaning of every web page.","shared":5,"subs":[{"id":"concept-semantic-html","label":"Semantic HTML","status":"Required","kind":"concept","shared":2},{"id":"concept-forms-validation","label":"Forms & validation","status":"Required","kind":"concept","shared":2},{"id":"concept-a11y-basics","label":"Accessibility basics","status":"Required","kind":"concept","shared":2},{"id":"concept-seo-basics","label":"SEO basics","status":"Required","kind":"concept","shared":2}]},{"id":"block-css","name":"CSS","type":"Core","desc":"Layout and visual style for the page.","shared":5,"subs":[{"id":"concept-box-model","label":"Selectors, cascade & box model","status":"Required","kind":"concept","shared":2},{"id":"concept-flexbox","label":"Flexbox","status":"Required","kind":"concept","shared":3},{"id":"concept-css-grid","label":"CSS Grid","status":"Required","kind":"concept","shared":2},{"id":"concept-responsive-design","label":"Responsive design & media queries","status":"Required","kind":"concept","shared":3},{"id":"concept-css-custom-properties","label":"Custom properties (CSS variables)","status":"Required","kind":"concept","shared":2},{"id":"concept-css-animations","label":"Transitions & animations","status":"Optional","kind":"concept","shared":2}]},{"id":"block-javascript","name":"JavaScript","type":"Core","desc":"The language that makes pages interactive.","shared":4,"subs":[{"id":"concept-js-syntax","label":"Syntax, types & functions","status":"Required","kind":"concept","shared":2},{"id":"concept-dom","label":"DOM manipulation & events","status":"Required","kind":"concept","shared":2},{"id":"concept-async-js","label":"Promises & async/await","status":"Required","kind":"concept","shared":2},{"id":"concept-fetch-api","label":"Fetch API & JSON","status":"Required","kind":"concept","shared":3},{"id":"concept-es-modules","label":"ES modules","status":"Required","kind":"concept","shared":2}]},{"id":"checkpoint-web-beginner-projects","name":"Beginner Project Ideas","type":"Checkpoint","desc":"Build a responsive, accessible multi-page site with HTML, CSS and vanilla JS, and publish it on GitHub Pages.","shared":2,"subs":[]}]},{"name":"Modern Tooling","blocks":[{"id":"block-package-managers","name":"Package Managers","type":"Core","desc":"Install and manage JavaScript libraries.","shared":2,"subs":[{"id":"tool-npm","label":"npm","status":"Recommended","kind":"tool","shared":2},{"id":"tool-pnpm","label":"pnpm","status":"Alternative","kind":"tool","shared":2},{"id":"tool-yarn","label":"yarn","status":"Alternative","kind":"tool","shared":2},{"id":"tool-bun","label":"Bun","status":"Alternative","kind":"tool","shared":2}]},{"id":"block-typescript","name":"TypeScript","type":"Core","desc":"Typed JavaScript, the default for modern projects.","shared":6,"subs":[{"id":"concept-ts-basic-types","label":"Basic types & interfaces","status":"Required","kind":"concept","shared":2},{"id":"concept-ts-narrowing","label":"Unions & type narrowing","status":"Required","kind":"concept","shared":2},{"id":"concept-ts-generics","label":"Generics","status":"Required","kind":"concept","shared":2},{"id":"tool-tsconfig","label":"tsconfig & strict mode","status":"Required","kind":"tool","shared":2}]},{"id":"block-build-tools","name":"Build Tools & Bundlers","type":"Core","desc":"How code is bundled, transformed and served while you develop.","shared":2,"subs":[{"id":"concept-what-bundlers-do","label":"What bundlers do","status":"Required","kind":"concept","shared":2},{"id":"tool-vite","label":"Vite","status":"Recommended","kind":"tool","shared":3},{"id":"tool-rspack","label":"Rspack","status":"Alternative","kind":"tool","shared":2},{"id":"tool-esbuild","label":"esbuild","status":"Optional","kind":"tool","shared":2},{"id":"tool-rolldown","label":"Rolldown","status":"Optional","kind":"tool","shared":2}]},{"id":"block-linters-formatters","name":"Linters & Formatters","type":"Core","desc":"Catch mistakes and keep style consistent automatically.","shared":2,"subs":[{"id":"tool-eslint","label":"ESLint","status":"Recommended","kind":"tool","shared":2},{"id":"tool-prettier","label":"Prettier","status":"Recommended","kind":"tool","shared":2},{"id":"tool-biome","label":"Biome","status":"Alternative","kind":"tool","shared":2},{"id":"tool-oxlint","label":"Oxlint","status":"Alternative","kind":"tool","shared":2}]},{"id":"block-css-frameworks","name":"CSS Frameworks","type":"Core","desc":"Faster, consistent styling once plain CSS is solid.","shared":2,"subs":[{"id":"tool-tailwind","label":"Tailwind CSS","status":"Recommended","kind":"tool","shared":3},{"id":"tool-css-modules","label":"CSS Modules","status":"Alternative","kind":"tool","shared":2},{"id":"tool-sass","label":"Sass","status":"Optional","kind":"tool","shared":2},{"id":"tool-shadcn-ui","label":"Component libraries (shadcn/ui)","status":"Optional","kind":"tool","shared":2}]}]},{"name":"Frameworks","blocks":[{"id":"block-frontend-framework","name":"Learn a Framework","type":"Choice","desc":"Pick one component framework and go deep.","shared":3,"subs":[{"id":"concept-components-props-state","label":"Components, props & state","status":"Required","kind":"concept","shared":2},{"id":"tool-react","label":"React","status":"Recommended","kind":"tool","shared":3},{"id":"tool-vue","label":"Vue.js","status":"Alternative","kind":"tool","shared":2},{"id":"tool-angular","label":"Angular","status":"Alternative","kind":"tool","shared":2},{"id":"tool-svelte","label":"Svelte","status":"Alternative","kind":"tool","shared":2},{"id":"tool-solid","label":"SolidJS","status":"Alternative","kind":"tool","shared":2}]},{"id":"block-state-data-fetching","name":"State Management & Data Fetching","type":"Core","desc":"Keep app state and server data predictable as the app grows.","shared":2,"subs":[{"id":"concept-local-vs-global-state","label":"Local vs global state","status":"Required","kind":"concept","shared":4},{"id":"tool-zustand","label":"Zustand","status":"Recommended","kind":"tool","shared":3},{"id":"tool-redux-toolkit","label":"Redux Toolkit","status":"Alternative","kind":"tool","shared":2},{"id":"tool-pinia","label":"Pinia (Vue)","status":"Alternative","kind":"tool","shared":2},{"id":"tool-tanstack-query","label":"TanStack Query","status":"Recommended","kind":"tool","shared":3}]},{"id":"block-meta-frameworks","name":"Meta-Frameworks & Rendering","type":"Core","desc":"Routing, server rendering and full apps on top of your framework.","shared":2,"subs":[{"id":"concept-csr-ssr-ssg","label":"CSR vs SSR vs SSG","status":"Required","kind":"concept","shared":2},{"id":"tool-nextjs","label":"Next.js","status":"Recommended","kind":"tool","shared":2},{"id":"tool-nuxt","label":"Nuxt","status":"Alternative","kind":"tool","shared":2},{"id":"tool-sveltekit","label":"SvelteKit","status":"Alternative","kind":"tool","shared":2},{"id":"tool-react-router","label":"React Router (framework mode)","status":"Alternative","kind":"tool","shared":2},{"id":"tool-astro","label":"Astro","status":"Optional","kind":"tool","shared":2}]},{"id":"checkpoint-fe-intermediate-projects","name":"Intermediate Project Ideas","type":"Checkpoint","desc":"Build a framework app with routing, global state and live API data, e.g. a movie browser or a kanban board.","shared":1,"subs":[]}]},{"name":"AI in Development","blocks":[{"id":"block-ai-assisted-coding","name":"AI-Assisted Coding","type":"Core","desc":"Work with AI coding tools once you can read and judge code without them.","shared":12,"subs":[{"id":"concept-how-llms-work","label":"How LLMs work","status":"Required","kind":"concept","shared":23},{"id":"concept-prompting-for-code","label":"Prompting techniques for code","status":"Required","kind":"concept","shared":13},{"id":"tool-claude-code","label":"Claude Code","status":"Recommended","kind":"tool","shared":13},{"id":"tool-cursor","label":"Cursor","status":"Alternative","kind":"tool","shared":13},{"id":"tool-github-copilot","label":"GitHub Copilot","status":"Alternative","kind":"tool","shared":13},{"id":"tool-antigravity","label":"Antigravity","status":"Alternative","kind":"tool","shared":13},{"id":"concept-agents-mcp","label":"Agents, MCP & skills","status":"Required","kind":"concept","shared":15},{"id":"concept-reviewing-ai-code","label":"Reviewing & testing AI-written code","status":"Required","kind":"concept","shared":19}]},{"id":"block-fe-building-ai-features","name":"Building AI Features","type":"Optional","desc":"Add chat, generation and smart UI to a web app.","shared":1,"subs":[{"id":"tool-vercel-ai-sdk","label":"Vercel AI SDK","status":"Recommended","kind":"tool","shared":3},{"id":"tool-openai-api","label":"OpenAI API","status":"Alternative","kind":"tool","shared":5},{"id":"tool-anthropic-api","label":"Anthropic API","status":"Alternative","kind":"tool","shared":5},{"id":"tool-gemini-api","label":"Gemini API","status":"Alternative","kind":"tool","shared":5},{"id":"concept-streaming-ui","label":"Streaming responses in the UI","status":"Required","kind":"concept","shared":3},{"id":"concept-structured-outputs","label":"Structured outputs","status":"Required","kind":"concept","shared":6}]}]},{"name":"Production-Ready Frontend","blocks":[{"id":"block-fe-testing","name":"Testing","type":"Core","desc":"Prove the UI works and keep it working as it changes.","shared":1,"subs":[{"id":"concept-unit-testing","label":"Unit testing","status":"Required","kind":"concept","shared":10},{"id":"concept-component-testing","label":"Component testing","status":"Required","kind":"concept","shared":2},{"id":"concept-e2e-testing","label":"End-to-end testing","status":"Required","kind":"concept","shared":4},{"id":"tool-vitest","label":"Vitest","status":"Recommended","kind":"tool","shared":3},{"id":"tool-testing-library","label":"Testing Library","status":"Recommended","kind":"tool","shared":2},{"id":"tool-playwright","label":"Playwright","status":"Recommended","kind":"tool","shared":5},{"id":"tool-cypress","label":"Cypress","status":"Alternative","kind":"tool","shared":2},{"id":"tool-jest","label":"Jest","status":"Alternative","kind":"tool","shared":2}]},{"id":"block-fe-web-security","name":"Web Security","type":"Core","desc":"Stop the common attacks that target the browser.","shared":1,"subs":[{"id":"concept-cors","label":"CORS","status":"Required","kind":"concept","shared":4},{"id":"concept-csp","label":"Content Security Policy","status":"Required","kind":"concept","shared":3},{"id":"concept-owasp-top-10","label":"OWASP Top 10 (XSS, CSRF, injection)","status":"Required","kind":"concept","shared":8},{"id":"concept-dependency-security","label":"Dependency & supply-chain safety","status":"Required","kind":"concept","shared":5}]},{"id":"block-authentication","name":"Authentication","type":"Core","desc":"Log users in safely and keep sessions secure.","shared":4,"subs":[{"id":"concept-sessions-cookies","label":"Sessions & cookies","status":"Required","kind":"concept","shared":4},{"id":"concept-jwt","label":"JWT","status":"Required","kind":"concept","shared":4},{"id":"concept-oauth-oidc","label":"OAuth 2.0 & OpenID Connect","status":"Required","kind":"concept","shared":7},{"id":"concept-passkeys","label":"Passkeys (WebAuthn)","status":"Required","kind":"concept","shared":7},{"id":"tool-auth-providers","label":"Auth providers (Auth.js, Clerk, Supabase Auth)","status":"Optional","kind":"tool","shared":4}]},{"id":"block-web-performance","name":"Web Performance","type":"Core","desc":"Make pages load and respond fast, which also helps search ranking.","shared":3,"subs":[{"id":"concept-core-web-vitals","label":"Core Web Vitals","status":"Required","kind":"concept","shared":2},{"id":"concept-code-splitting","label":"Lazy loading & code splitting","status":"Required","kind":"concept","shared":2},{"id":"concept-image-optimization","label":"Image & font optimization","status":"Required","kind":"concept","shared":2},{"id":"tool-lighthouse","label":"Lighthouse & browser DevTools","status":"Required","kind":"tool","shared":2}]},{"id":"block-accessibility","name":"Accessibility","type":"Core","desc":"Make the site usable by everyone, including keyboard and screen-reader users.","shared":1,"subs":[{"id":"concept-wcag","label":"WCAG guidelines","status":"Required","kind":"concept","shared":5},{"id":"concept-aria","label":"ARIA roles & attributes","status":"Required","kind":"concept","shared":1},{"id":"concept-keyboard-navigation","label":"Keyboard navigation","status":"Required","kind":"concept","shared":2},{"id":"concept-screen-reader-testing","label":"Screen reader testing","status":"Required","kind":"concept","shared":5}]},{"id":"block-fe-deployment","name":"Deployment","type":"Core","desc":"Ship the site and redeploy automatically on every push.","shared":1,"subs":[{"id":"tool-vercel","label":"Vercel","status":"Recommended","kind":"tool","shared":2},{"id":"tool-netlify","label":"Netlify","status":"Alternative","kind":"tool","shared":1},{"id":"tool-cloudflare-pages","label":"Cloudflare Pages","status":"Alternative","kind":"tool","shared":2},{"id":"tool-github-pages","label":"GitHub Pages","status":"Optional","kind":"tool","shared":1},{"id":"concept-ci-cd-basics","label":"CI/CD basics","status":"Required","kind":"concept","shared":16},{"id":"tool-github-actions","label":"GitHub Actions","status":"Required","kind":"tool","shared":14}]},{"id":"checkpoint-fe-advanced-projects","name":"Advanced Project Ideas","type":"Checkpoint","desc":"Ship a tested, accessible, fast production app with auth, e.g. a personal finance dashboard.","shared":1,"subs":[]}]},{"name":"Going Further","blocks":[{"id":"block-pwa","name":"Progressive Web Apps","type":"Optional","desc":"Installable, offline-capable web apps.","shared":1,"subs":[{"id":"concept-service-workers","label":"Service workers","status":"Required","kind":"concept","shared":1},{"id":"concept-web-app-manifest","label":"Web app manifest","status":"Required","kind":"concept","shared":1},{"id":"concept-offline-caching","label":"Offline caching strategies","status":"Required","kind":"concept","shared":1}]},{"id":"block-real-time","name":"Real-Time Communication","type":"Optional","desc":"Push live updates instead of waiting for the user to refresh.","shared":3,"subs":[{"id":"concept-websockets","label":"WebSockets","status":"Required","kind":"concept","shared":4},{"id":"concept-sse","label":"Server-Sent Events","status":"Required","kind":"concept","shared":3},{"id":"concept-webrtc","label":"WebRTC","status":"Optional","kind":"concept","shared":3}]},{"id":"block-animation-3d","name":"Animation & 3D on the Web","type":"Optional","desc":"Motion and 3D for richer interfaces.","shared":1,"subs":[{"id":"tool-motion","label":"Motion","status":"Required","kind":"tool","shared":1},{"id":"tool-gsap","label":"GSAP","status":"Required","kind":"tool","shared":1},{"id":"tool-threejs","label":"Three.js","status":"Required","kind":"tool","shared":1}]}]}]},"fs":{"name":"Full-Stack Development","stages":[{"name":"Foundations","blocks":[{"id":"block-internet","name":"Internet","type":"Core","desc":"How the web and networks work underneath every app, learned before any code.","shared":13,"subs":[{"id":"concept-how-internet-works","label":"How does the internet work?","status":"Required","kind":"concept","shared":13},{"id":"concept-http","label":"What is HTTP/HTTPS?","status":"Required","kind":"concept","shared":13},{"id":"concept-dns","label":"DNS & domain names","status":"Required","kind":"concept","shared":13},{"id":"concept-hosting","label":"What is hosting?","status":"Required","kind":"concept","shared":13},{"id":"concept-browsers","label":"Browsers & how they work","status":"Required","kind":"concept","shared":13}]},{"id":"block-command-line","name":"Command Line & OS Basics","type":"Core","desc":"Comfort with the terminal and file system, which every tool after this assumes.","shared":26,"subs":[{"id":"concept-terminal-navigation","label":"Terminal navigation & shell basics","status":"Required","kind":"concept","shared":26},{"id":"concept-files-permissions","label":"Files, paths & permissions","status":"Required","kind":"concept","shared":26},{"id":"concept-env-vars-path","label":"Environment variables & PATH","status":"Required","kind":"concept","shared":26},{"id":"tool-system-package-managers","label":"System package managers (Homebrew, apt, winget)","status":"Required","kind":"tool","shared":26}]},{"id":"block-version-control","name":"Version Control","type":"Core","desc":"Track and undo changes from your very first project.","shared":27,"subs":[{"id":"tool-git","label":"Git","status":"Required","kind":"tool","shared":24},{"id":"concept-branching-merging","label":"Branching & merging","status":"Required","kind":"concept","shared":23},{"id":"concept-merge-conflicts","label":"Resolving merge conflicts","status":"Required","kind":"concept","shared":23}]},{"id":"block-vcs-hosting","name":"VCS Hosting","type":"Core","desc":"Store code online, collaborate and show your work.","shared":17,"subs":[{"id":"tool-github","label":"GitHub","status":"Recommended","kind":"tool","shared":17},{"id":"tool-gitlab","label":"GitLab","status":"Alternative","kind":"tool","shared":17},{"id":"tool-bitbucket","label":"Bitbucket","status":"Alternative","kind":"tool","shared":17},{"id":"concept-pull-requests","label":"Pull requests & code review","status":"Required","kind":"concept","shared":18}]}]},{"name":"Web Building Blocks","blocks":[{"id":"block-html","name":"HTML","type":"Core","desc":"The structure and meaning of every web page.","shared":5,"subs":[{"id":"concept-semantic-html","label":"Semantic HTML","status":"Required","kind":"concept","shared":2},{"id":"concept-forms-validation","label":"Forms & validation","status":"Required","kind":"concept","shared":2},{"id":"concept-a11y-basics","label":"Accessibility basics","status":"Required","kind":"concept","shared":2},{"id":"concept-seo-basics","label":"SEO basics","status":"Required","kind":"concept","shared":2}]},{"id":"block-css","name":"CSS","type":"Core","desc":"Layout and visual style for the page.","shared":5,"subs":[{"id":"concept-box-model","label":"Selectors, cascade & box model","status":"Required","kind":"concept","shared":2},{"id":"concept-flexbox","label":"Flexbox","status":"Required","kind":"concept","shared":3},{"id":"concept-css-grid","label":"CSS Grid","status":"Required","kind":"concept","shared":2},{"id":"concept-responsive-design","label":"Responsive design & media queries","status":"Required","kind":"concept","shared":3},{"id":"concept-css-custom-properties","label":"Custom properties (CSS variables)","status":"Required","kind":"concept","shared":2},{"id":"concept-css-animations","label":"Transitions & animations","status":"Optional","kind":"concept","shared":2}]},{"id":"block-javascript","name":"JavaScript","type":"Core","desc":"The language that makes pages interactive.","shared":4,"subs":[{"id":"concept-js-syntax","label":"Syntax, types & functions","status":"Required","kind":"concept","shared":2},{"id":"concept-dom","label":"DOM manipulation & events","status":"Required","kind":"concept","shared":2},{"id":"concept-async-js","label":"Promises & async/await","status":"Required","kind":"concept","shared":2},{"id":"concept-fetch-api","label":"Fetch API & JSON","status":"Required","kind":"concept","shared":3},{"id":"concept-es-modules","label":"ES modules","status":"Required","kind":"concept","shared":2}]},{"id":"checkpoint-web-beginner-projects","name":"Beginner Project Ideas","type":"Checkpoint","desc":"Build a responsive, accessible multi-page site with HTML, CSS and vanilla JS, and publish it on GitHub Pages.","shared":2,"subs":[]}]},{"name":"Modern Tooling","blocks":[{"id":"block-package-managers","name":"Package Managers","type":"Core","desc":"Install and manage JavaScript libraries.","shared":2,"subs":[{"id":"tool-npm","label":"npm","status":"Recommended","kind":"tool","shared":2},{"id":"tool-pnpm","label":"pnpm","status":"Alternative","kind":"tool","shared":2},{"id":"tool-yarn","label":"yarn","status":"Alternative","kind":"tool","shared":2},{"id":"tool-bun","label":"Bun","status":"Alternative","kind":"tool","shared":2}]},{"id":"block-typescript","name":"TypeScript","type":"Core","desc":"Typed JavaScript, the default for modern projects.","shared":6,"subs":[{"id":"concept-ts-basic-types","label":"Basic types & interfaces","status":"Required","kind":"concept","shared":2},{"id":"concept-ts-narrowing","label":"Unions & type narrowing","status":"Required","kind":"concept","shared":2},{"id":"concept-ts-generics","label":"Generics","status":"Required","kind":"concept","shared":2},{"id":"tool-tsconfig","label":"tsconfig & strict mode","status":"Required","kind":"tool","shared":2}]},{"id":"block-build-tools","name":"Build Tools & Bundlers","type":"Core","desc":"How code is bundled, transformed and served while you develop.","shared":2,"subs":[{"id":"concept-what-bundlers-do","label":"What bundlers do","status":"Required","kind":"concept","shared":2},{"id":"tool-vite","label":"Vite","status":"Recommended","kind":"tool","shared":3},{"id":"tool-rspack","label":"Rspack","status":"Alternative","kind":"tool","shared":2},{"id":"tool-esbuild","label":"esbuild","status":"Optional","kind":"tool","shared":2},{"id":"tool-rolldown","label":"Rolldown","status":"Optional","kind":"tool","shared":2}]},{"id":"block-linters-formatters","name":"Linters & Formatters","type":"Core","desc":"Catch mistakes and keep style consistent automatically.","shared":2,"subs":[{"id":"tool-eslint","label":"ESLint","status":"Recommended","kind":"tool","shared":2},{"id":"tool-prettier","label":"Prettier","status":"Recommended","kind":"tool","shared":2},{"id":"tool-biome","label":"Biome","status":"Alternative","kind":"tool","shared":2},{"id":"tool-oxlint","label":"Oxlint","status":"Alternative","kind":"tool","shared":2}]},{"id":"block-css-frameworks","name":"CSS Frameworks","type":"Core","desc":"Faster, consistent styling once plain CSS is solid.","shared":2,"subs":[{"id":"tool-tailwind","label":"Tailwind CSS","status":"Recommended","kind":"tool","shared":3},{"id":"tool-css-modules","label":"CSS Modules","status":"Alternative","kind":"tool","shared":2},{"id":"tool-sass","label":"Sass","status":"Optional","kind":"tool","shared":2},{"id":"tool-shadcn-ui","label":"Component libraries (shadcn/ui)","status":"Optional","kind":"tool","shared":2}]}]},{"name":"Frontend Framework","blocks":[{"id":"block-frontend-framework","name":"Learn a Framework","type":"Choice","desc":"Pick one component framework and go deep.","shared":3,"subs":[{"id":"concept-components-props-state","label":"Components, props & state","status":"Required","kind":"concept","shared":2},{"id":"tool-react","label":"React","status":"Recommended","kind":"tool","shared":3},{"id":"tool-vue","label":"Vue.js","status":"Alternative","kind":"tool","shared":2},{"id":"tool-angular","label":"Angular","status":"Alternative","kind":"tool","shared":2},{"id":"tool-svelte","label":"Svelte","status":"Alternative","kind":"tool","shared":2},{"id":"tool-solid","label":"SolidJS","status":"Alternative","kind":"tool","shared":2}]},{"id":"block-state-data-fetching","name":"State Management & Data Fetching","type":"Core","desc":"Keep app state and server data predictable as the app grows.","shared":2,"subs":[{"id":"concept-local-vs-global-state","label":"Local vs global state","status":"Required","kind":"concept","shared":4},{"id":"tool-zustand","label":"Zustand","status":"Recommended","kind":"tool","shared":3},{"id":"tool-redux-toolkit","label":"Redux Toolkit","status":"Alternative","kind":"tool","shared":2},{"id":"tool-pinia","label":"Pinia (Vue)","status":"Alternative","kind":"tool","shared":2},{"id":"tool-tanstack-query","label":"TanStack Query","status":"Recommended","kind":"tool","shared":3}]},{"id":"block-meta-frameworks","name":"Meta-Frameworks & Rendering","type":"Core","desc":"Routing, server rendering and full apps on top of your framework.","shared":2,"subs":[{"id":"concept-csr-ssr-ssg","label":"CSR vs SSR vs SSG","status":"Required","kind":"concept","shared":2},{"id":"tool-nextjs","label":"Next.js","status":"Recommended","kind":"tool","shared":2},{"id":"tool-nuxt","label":"Nuxt","status":"Alternative","kind":"tool","shared":2},{"id":"tool-sveltekit","label":"SvelteKit","status":"Alternative","kind":"tool","shared":2},{"id":"tool-react-router","label":"React Router (framework mode)","status":"Alternative","kind":"tool","shared":2},{"id":"tool-astro","label":"Astro","status":"Optional","kind":"tool","shared":2}]}]},{"name":"Backend & Data","blocks":[{"id":"block-server-runtime","name":"Node.js & Server Runtimes","type":"Core","desc":"Run JavaScript on the server.","shared":1,"subs":[{"id":"tool-nodejs","label":"Node.js (JavaScript/TypeScript)","status":"Recommended","kind":"tool","shared":2},{"id":"concept-event-loop","label":"The event loop","status":"Required","kind":"concept","shared":2},{"id":"tool-bun","label":"Bun","status":"Alternative","kind":"tool","shared":2},{"id":"tool-deno","label":"Deno","status":"Alternative","kind":"tool","shared":1}]},{"id":"block-fs-backend-framework","name":"Server Framework","type":"Choice","desc":"Pick one way to write server routes in TypeScript.","shared":1,"subs":[{"id":"tool-nextjs-server","label":"Next.js route handlers & server actions","status":"Recommended","kind":"tool","shared":1},{"id":"tool-hono","label":"Hono","status":"Alternative","kind":"tool","shared":2},{"id":"tool-express-fastify","label":"Express / Fastify","status":"Alternative","kind":"tool","shared":2},{"id":"tool-nestjs","label":"NestJS","status":"Alternative","kind":"tool","shared":2}]},{"id":"block-fs-api-design","name":"API Design","type":"Core","desc":"Connect the frontend and backend cleanly.","shared":1,"subs":[{"id":"concept-rest","label":"REST","status":"Required","kind":"concept","shared":8},{"id":"tool-trpc","label":"tRPC","status":"Optional","kind":"tool","shared":1},{"id":"concept-graphql","label":"GraphQL","status":"Optional","kind":"concept","shared":3},{"id":"concept-webhooks","label":"Webhooks","status":"Required","kind":"concept","shared":6}]},{"id":"block-fs-relational-databases","name":"Databases","type":"Core","desc":"Store app data in a real database.","shared":1,"subs":[{"id":"concept-sql","label":"SQL","status":"Required","kind":"concept","shared":15},{"id":"tool-postgresql","label":"PostgreSQL","status":"Recommended","kind":"tool","shared":4},{"id":"tool-sqlite","label":"SQLite","status":"Optional","kind":"tool","shared":6},{"id":"concept-schema-design","label":"Schema design & normalization","status":"Required","kind":"concept","shared":5},{"id":"concept-indexes","label":"Indexes & query performance","status":"Required","kind":"concept","shared":5}]},{"id":"block-fs-orms-migrations","name":"ORMs & Migrations","type":"Core","desc":"Typed database access from TypeScript.","shared":1,"subs":[{"id":"concept-migrations","label":"Schema migrations","status":"Required","kind":"concept","shared":3},{"id":"concept-n-plus-one","label":"The N+1 query problem","status":"Required","kind":"concept","shared":2},{"id":"tool-prisma","label":"Prisma","status":"Recommended","kind":"tool","shared":2},{"id":"tool-drizzle","label":"Drizzle","status":"Recommended","kind":"tool","shared":2}]},{"id":"block-authentication","name":"Authentication","type":"Core","desc":"Log users in safely and keep sessions secure.","shared":4,"subs":[{"id":"concept-sessions-cookies","label":"Sessions & cookies","status":"Required","kind":"concept","shared":4},{"id":"concept-jwt","label":"JWT","status":"Required","kind":"concept","shared":4},{"id":"concept-oauth-oidc","label":"OAuth 2.0 & OpenID Connect","status":"Required","kind":"concept","shared":7},{"id":"concept-passkeys","label":"Passkeys (WebAuthn)","status":"Required","kind":"concept","shared":7},{"id":"tool-auth-providers","label":"Auth providers (Auth.js, Clerk, Supabase Auth)","status":"Optional","kind":"tool","shared":4}]},{"id":"checkpoint-fs-intermediate-projects","name":"Intermediate Project Ideas","type":"Checkpoint","desc":"Build a full-stack CRUD app with sign-in and a database, e.g. a habit tracker or a recipe sharing site.","shared":1,"subs":[]}]},{"name":"AI in Development","blocks":[{"id":"block-ai-assisted-coding","name":"AI-Assisted Coding","type":"Core","desc":"Work with AI coding tools once you can read and judge code without them.","shared":12,"subs":[{"id":"concept-how-llms-work","label":"How LLMs work","status":"Required","kind":"concept","shared":23},{"id":"concept-prompting-for-code","label":"Prompting techniques for code","status":"Required","kind":"concept","shared":13},{"id":"tool-claude-code","label":"Claude Code","status":"Recommended","kind":"tool","shared":13},{"id":"tool-cursor","label":"Cursor","status":"Alternative","kind":"tool","shared":13},{"id":"tool-github-copilot","label":"GitHub Copilot","status":"Alternative","kind":"tool","shared":13},{"id":"tool-antigravity","label":"Antigravity","status":"Alternative","kind":"tool","shared":13},{"id":"concept-agents-mcp","label":"Agents, MCP & skills","status":"Required","kind":"concept","shared":15},{"id":"concept-reviewing-ai-code","label":"Reviewing & testing AI-written code","status":"Required","kind":"concept","shared":19}]},{"id":"block-fs-building-ai-features","name":"Building AI Features","type":"Core","desc":"Add AI features end to end, from the API call to the streaming UI.","shared":1,"subs":[{"id":"tool-vercel-ai-sdk","label":"Vercel AI SDK","status":"Recommended","kind":"tool","shared":3},{"id":"tool-openai-api","label":"OpenAI API","status":"Alternative","kind":"tool","shared":5},{"id":"tool-anthropic-api","label":"Anthropic API","status":"Alternative","kind":"tool","shared":5},{"id":"tool-gemini-api","label":"Gemini API","status":"Alternative","kind":"tool","shared":5},{"id":"concept-streaming-ui","label":"Streaming responses in the UI","status":"Required","kind":"concept","shared":3},{"id":"concept-structured-outputs","label":"Structured outputs","status":"Required","kind":"concept","shared":6},{"id":"concept-tool-calling","label":"Tool calling","status":"Required","kind":"concept","shared":4},{"id":"concept-embeddings","label":"Embeddings","status":"Required","kind":"concept","shared":9},{"id":"concept-rag","label":"Retrieval-augmented generation (RAG)","status":"Required","kind":"concept","shared":6}]}]},{"name":"Shipping to Production","blocks":[{"id":"block-fs-testing","name":"Testing","type":"Core","desc":"Test the UI, the API and the flow between them.","shared":1,"subs":[{"id":"concept-unit-testing","label":"Unit testing","status":"Required","kind":"concept","shared":10},{"id":"concept-integration-testing","label":"Integration testing","status":"Required","kind":"concept","shared":4},{"id":"concept-e2e-testing","label":"End-to-end testing","status":"Required","kind":"concept","shared":4},{"id":"tool-vitest","label":"Vitest","status":"Recommended","kind":"tool","shared":3},{"id":"tool-testing-library","label":"Testing Library","status":"Recommended","kind":"tool","shared":2},{"id":"tool-playwright","label":"Playwright","status":"Recommended","kind":"tool","shared":5}]},{"id":"block-fs-web-security","name":"Web Security","type":"Core","desc":"Secure both the browser side and the server side.","shared":1,"subs":[{"id":"concept-cors","label":"CORS","status":"Required","kind":"concept","shared":4},{"id":"concept-csp","label":"Content Security Policy","status":"Required","kind":"concept","shared":3},{"id":"concept-owasp-top-10","label":"OWASP Top 10 (XSS, CSRF, injection)","status":"Required","kind":"concept","shared":8},{"id":"concept-password-hashing","label":"Password hashing (bcrypt, Argon2)","status":"Required","kind":"concept","shared":4},{"id":"concept-secrets-management","label":"Secrets management","status":"Required","kind":"concept","shared":12},{"id":"concept-dependency-security","label":"Dependency & supply-chain safety","status":"Required","kind":"concept","shared":5}]},{"id":"block-web-performance","name":"Web Performance","type":"Core","desc":"Make pages load and respond fast, which also helps search ranking.","shared":3,"subs":[{"id":"concept-core-web-vitals","label":"Core Web Vitals","status":"Required","kind":"concept","shared":2},{"id":"concept-code-splitting","label":"Lazy loading & code splitting","status":"Required","kind":"concept","shared":2},{"id":"concept-image-optimization","label":"Image & font optimization","status":"Required","kind":"concept","shared":2},{"id":"tool-lighthouse","label":"Lighthouse & browser DevTools","status":"Required","kind":"tool","shared":2}]},{"id":"block-containers","name":"Containers","type":"Core","desc":"Package an app with everything it needs to run the same everywhere.","shared":17,"subs":[{"id":"tool-docker","label":"Docker","status":"Required","kind":"tool","shared":9},{"id":"tool-docker-compose","label":"Docker Compose","status":"Required","kind":"tool","shared":9},{"id":"concept-container-registries","label":"Container registries","status":"Required","kind":"concept","shared":9}]},{"id":"block-fs-deployment","name":"Deployment","type":"Core","desc":"Ship the frontend, the API and the database.","shared":1,"subs":[{"id":"tool-vercel","label":"Vercel","status":"Recommended","kind":"tool","shared":2},{"id":"tool-cloudflare-pages","label":"Cloudflare Pages","status":"Alternative","kind":"tool","shared":2},{"id":"tool-render-fly","label":"Render / Fly.io / Railway","status":"Alternative","kind":"tool","shared":2},{"id":"concept-ci-cd-basics","label":"CI/CD basics","status":"Required","kind":"concept","shared":16},{"id":"tool-github-actions","label":"GitHub Actions","status":"Required","kind":"tool","shared":14}]},{"id":"block-fs-observability","name":"Monitoring","type":"Optional","desc":"Spot errors in production before users report them.","shared":1,"subs":[{"id":"concept-structured-logging","label":"Structured logging","status":"Required","kind":"concept","shared":7},{"id":"tool-sentry","label":"Sentry (error tracking)","status":"Required","kind":"tool","shared":2}]},{"id":"checkpoint-fs-advanced-projects","name":"Advanced Project Ideas","type":"Checkpoint","desc":"Ship a small SaaS with auth, payments, an AI feature, tests and CI/CD.","shared":1,"subs":[]}]},{"name":"Going Further","blocks":[{"id":"block-real-time","name":"Real-Time Communication","type":"Optional","desc":"Push live updates instead of waiting for the user to refresh.","shared":3,"subs":[{"id":"concept-websockets","label":"WebSockets","status":"Required","kind":"concept","shared":4},{"id":"concept-sse","label":"Server-Sent Events","status":"Required","kind":"concept","shared":3},{"id":"concept-webrtc","label":"WebRTC","status":"Optional","kind":"concept","shared":3}]},{"id":"block-payments","name":"Payments","type":"Optional","desc":"Take money online safely.","shared":1,"subs":[{"id":"tool-stripe","label":"Stripe","status":"Required","kind":"tool","shared":1},{"id":"concept-webhooks","label":"Webhooks","status":"Required","kind":"concept","shared":6}]},{"id":"block-fs-nosql","name":"NoSQL & Caching","type":"Optional","desc":"Extra data stores for sessions, caching and flexible documents.","shared":1,"subs":[{"id":"tool-redis","label":"Redis","status":"Required","kind":"tool","shared":2},{"id":"tool-mongodb","label":"MongoDB","status":"Required","kind":"tool","shared":3}]}]}]}}</script>
+<script>
+(function () {
+  "use strict";
+
+  var DATA = JSON.parse(document.getElementById("roadmap-data").textContent);
+
+  var SHELVES = [
+    { n: 1, name: "Software Development", desc: "Frontend, Backend, Mobile +4", count: 7, icon: "code", a: "rgba(59,130,246,.42)", b: "rgba(99,102,241,.28)", open: true },
+    { n: 2, name: "Computer Science", desc: "Fundamentals, DSA, CP", count: 3, icon: "binary", a: "rgba(99,102,241,.38)", b: "rgba(56,189,248,.18)" },
+    { n: 3, name: "Software Engineering & Quality", desc: "Architecture, QA, SDET", count: 3, icon: "check", a: "rgba(45,212,191,.30)", b: "rgba(59,130,246,.18)" },
+    { n: 4, name: "Data", desc: "Analysis, Science, Engineering +2", count: 5, icon: "data", a: "rgba(14,165,233,.34)", b: "rgba(45,212,191,.18)" },
+    { n: 5, name: "Artificial Intelligence", desc: "ML, Deep Learning, GenAI +6", count: 9, icon: "spark", a: "rgba(139,92,246,.40)", b: "rgba(236,72,153,.16)" },
+    { n: 6, name: "DevOps, Cloud & Infrastructure", desc: "DevOps, SRE, Platform +5", count: 8, icon: "cloud", a: "rgba(56,189,248,.30)", b: "rgba(99,102,241,.22)" },
+    { n: 7, name: "Cybersecurity", desc: "AppSec, SOC, DFIR +10", count: 13, icon: "shield", a: "rgba(16,185,129,.28)", b: "rgba(20,83,45,.30)" },
+    { n: 8, name: "Systems & Low-Level", desc: "Systems, Kernel, Compilers +3", count: 6, icon: "cpu", a: "rgba(245,158,11,.24)", b: "rgba(99,102,241,.16)" },
+    { n: 9, name: "Hardware, Embedded & Networking", desc: "Embedded, IoT, FPGA +4", count: 7, icon: "signal", a: "rgba(234,179,8,.20)", b: "rgba(20,184,166,.20)" },
+    { n: 10, name: "Games & Graphics", desc: "Game Dev, Design, Graphics +1", count: 4, icon: "game", a: "rgba(244,63,94,.28)", b: "rgba(139,92,246,.22)" },
+    { n: 11, name: "Design", desc: "UI, UX, Research, Product", count: 4, icon: "pen", a: "rgba(255,122,102,.32)", b: "rgba(244,114,182,.18)" },
+    { n: 12, name: "Emerging Tech", desc: "Blockchain, XR, Robotics +4", count: 7, icon: "atom", a: "rgba(34,211,238,.28)", b: "rgba(168,85,247,.22)" },
+    { n: 13, name: "Enterprise & Automation", desc: "ERP/CRM, RPA, Low-Code", count: 3, icon: "flow", a: "rgba(96,165,250,.26)", b: "rgba(251,146,60,.14)" },
+    { n: 14, name: "Domain Specialisations", desc: "Quant, Health, GIS, Science", count: 4, icon: "globe", a: "rgba(52,211,153,.26)", b: "rgba(59,130,246,.18)" },
+    { n: 15, name: "Roles Beyond Coding", desc: "Management, PM, DevRel, Writing", count: 4, icon: "people", a: "rgba(251,113,133,.24)", b: "rgba(129,140,248,.22)" }
+  ];
+
+  var STORE_KEY = "compilepaths-mark1-progress";
+  var done = load();
+  var branch = "fe";
+
+  function load() {
+    try { return new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]")); }
+    catch (e) { return new Set(); }
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(Array.from(done))); } catch (e) { /* storage blocked: keep in memory */ }
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function icon(id, cls) {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("aria-hidden", "true");
+    if (cls) svg.setAttribute("class", cls);
+    var use = document.createElementNS(ns, "use");
+    use.setAttribute("href", "#i-" + id);
+    svg.appendChild(use);
+    return svg;
+  }
+  function tick(id, label) {
+    var wrap = el("span", "tick");
+    var input = el("input");
+    input.type = "checkbox";
+    input.dataset.id = id;
+    input.checked = done.has(id);
+    input.setAttribute("aria-label", label);
+    wrap.appendChild(input);
+    wrap.appendChild(icon("tick"));
+    return wrap;
+  }
+
+  /* ---------- catalog ---------- */
+  function renderCatalog() {
+    var list = document.getElementById("catalog");
+    SHELVES.forEach(function (s) {
+      var li = el("li", "shelf");
+      var canvas = el(s.open ? "a" : "div", "shelf-canvas");
+      canvas.style.setProperty("--a", s.a);
+      canvas.style.setProperty("--b", s.b);
+      if (s.open) { canvas.href = "#roadmap"; canvas.setAttribute("aria-label", s.name + ", open roadmaps"); }
+      if (s.open) canvas.appendChild(el("span", "shelf-chip open", "Open"));
+      canvas.appendChild(el("span", "shelf-chip number", String(s.n).padStart(2, "0")));
+      canvas.appendChild(el("span", "shelf-chip count", s.count + " roadmaps"));
+      canvas.appendChild(icon(s.icon, "shelf-glyph"));
+      li.appendChild(canvas);
+      var meta = el("div", "shelf-meta");
+      meta.appendChild(el("p", "shelf-name", s.name));
+      meta.appendChild(el("p", "shelf-desc", s.desc));
+      li.appendChild(meta);
+      list.appendChild(li);
+    });
+  }
+
+  /* ---------- flowchart ---------- */
+  var TYPE_BADGE = { Core: ["badge-core", "Core"], Choice: ["badge-choice", "Pick one"], Optional: ["badge-optional", "Optional"], Checkpoint: ["badge-checkpoint", "Project"] };
+
+  function renderFlow() {
+    var data = DATA[branch];
+    document.getElementById("roadmap-title").textContent = data.name;
+    var flow = document.getElementById("flow");
+    flow.textContent = "";
+
+    data.stages.forEach(function (stage, si) {
+      var section = el("section", "stage");
+      section.setAttribute("aria-label", "Stage " + (si + 1) + ": " + stage.name);
+      var label = el("h3", "stage-label");
+      label.appendChild(el("span", "num", String(si + 1).padStart(2, "0")));
+      label.appendChild(document.createTextNode(stage.name));
+      section.appendChild(label);
+
+      stage.blocks.forEach(function (b) {
+        var row = el("div", "row type-" + b.type.toLowerCase());
+        row.dataset.id = b.id;
+
+        var node = el("article", "node type-" + b.type.toLowerCase());
+        node.dataset.id = b.id;
+        var head = el("div", "node-head");
+        head.appendChild(tick(b.id, "Mark " + b.name + " as done"));
+        var titles = el("div");
+        titles.appendChild(el("h4", "node-title", b.name));
+        titles.appendChild(el("p", "node-desc", b.desc));
+        head.appendChild(titles);
+        node.appendChild(head);
+
+        var foot = el("div", "node-foot");
+        var t = TYPE_BADGE[b.type];
+        foot.appendChild(el("span", "badge " + t[0], t[1]));
+        if (b.shared > 1) {
+          var sh = el("span", "badge badge-shared");
+          sh.appendChild(icon("link"));
+          sh.appendChild(document.createTextNode("In " + b.shared + " roadmaps"));
+          sh.title = "Shared: ticking this here ticks it in " + b.shared + " roadmaps";
+          foot.appendChild(sh);
+        }
+        foot.appendChild(el("span", "node-id", b.id));
+        node.appendChild(foot);
+        row.appendChild(node);
+
+        if (b.subs.length) {
+          var ul = el("ul", "children");
+          ul.setAttribute("aria-label", b.name + " topics");
+          b.subs.forEach(function (s) {
+            var li = el("li", "child status-" + s.status.toLowerCase() + " kind-" + s.kind);
+            li.dataset.id = s.id;
+            li.appendChild(tick(s.id, "Mark " + s.label + " as done"));
+            li.appendChild(el("span", "child-label", s.label));
+            var meta = el("span", "child-meta");
+            if (s.shared > 1) {
+              var m = el("span", "shared-mini", "↔" + s.shared);
+              m.title = "Shared with " + (s.shared - 1) + " other roadmap" + (s.shared > 2 ? "s" : "");
+              meta.appendChild(m);
+            }
+            var dot = el("i", "dot dot-" + s.status.toLowerCase());
+            dot.title = s.status;
+            meta.appendChild(dot);
+            li.appendChild(meta);
+            ul.appendChild(li);
+          });
+          row.appendChild(ul);
+        }
+        section.appendChild(row);
+      });
+      flow.appendChild(section);
+    });
+    paint();
+  }
+
+  /* reflect the done set everywhere an ID appears (a link and its block share one ID) */
+  function paint() {
+    document.querySelectorAll("#flow input[data-id]").forEach(function (input) {
+      var on = done.has(input.dataset.id);
+      input.checked = on;
+      var holder = input.closest(".child, .node");
+      holder.classList.toggle("is-done", on);
+    });
+    document.querySelectorAll("#flow .row").forEach(function (row) {
+      row.classList.toggle("done", done.has(row.dataset.id));
+    });
+
+    var counted = [];
+    DATA[branch].stages.forEach(function (s) {
+      s.blocks.forEach(function (b) { if (b.type !== "Optional") counted.push(b.id); });
+    });
+    var n = counted.filter(function (id) { return done.has(id); }).length;
+    var pct = counted.length ? Math.round((n / counted.length) * 100) : 0;
+    document.getElementById("progress-fill").style.width = pct + "%";
+    var bar = document.getElementById("progressbar");
+    bar.setAttribute("aria-valuemax", String(counted.length));
+    bar.setAttribute("aria-valuenow", String(n));
+    document.getElementById("progress-label").innerHTML = "<strong>" + n + " / " + counted.length + "</strong> core blocks · " + pct + "%";
+
+    document.getElementById("metric-value").textContent = done.size + (done.size === 1 ? " topic" : " topics");
+    document.getElementById("metric-ring").style.setProperty("--p", String(pct));
+  }
+
+  document.getElementById("flow").addEventListener("change", function (e) {
+    var id = e.target.dataset && e.target.dataset.id;
+    if (!id) return;
+    if (e.target.checked) done.add(id); else done.delete(id);
+    save();
+    paint();
+  });
+
+  document.querySelectorAll(".segmented button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      branch = btn.dataset.branch;
+      document.querySelectorAll(".segmented button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      renderFlow();
+    });
+  });
+
+  document.getElementById("show-optional").addEventListener("change", function (e) {
+    document.getElementById("flow").classList.toggle("hide-optional", !e.target.checked);
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    done.clear(); save(); paint();
+  });
+
+  /* jump (no smooth scrolling) to the first core block not yet done */
+  document.getElementById("continue").addEventListener("click", function () {
+    var rows = document.querySelectorAll("#flow .row:not(.type-optional)");
+    for (var i = 0; i < rows.length; i++) {
+      if (!done.has(rows[i].dataset.id)) {
+        rows[i].scrollIntoView({ block: "center" });
+        var input = rows[i].querySelector(".node input");
+        if (input) input.focus({ preventScroll: true });
+        return;
+      }
+    }
+  });
+
+  renderCatalog();
+  renderFlow();
+})();
+</script>
+</body>
+</html>

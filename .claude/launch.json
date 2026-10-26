@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mark-1",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4173", "--bind", "127.0.0.1", "--directory", "design/design-mocks/mark-1"],
+      "port": 4173
+    },
+    {
+      "name": "mark-2",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4174", "--bind", "127.0.0.1", "--directory", "design/design-mocks/mark-2"],
+      "port": 4174
+    }
+  ]
+}

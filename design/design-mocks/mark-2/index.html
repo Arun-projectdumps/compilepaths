@@ -1,0 +1,1675 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CompilePaths · mark-2</title>
+  <meta name="description" content="CompilePaths design mock mark-2: shelves, branches and every roadmap on a central spine.">
+  <!-- apply the saved theme before the first paint, so the dark theme never flashes light -->
+  <script>try { if (localStorage.getItem("compilepaths-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
+  <link rel="stylesheet" href="styles.css?v=3"><!-- bump ?v= when styles.css changes, so browsers drop their cached copy -->
+</head>
+<body>
+
+<!-- icon sprite: one stroke weight (1.6) everywhere -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-binary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="7" rx="3"/><path d="M17 4v7M14 13h0M17 13v7M7 13v7M4 20h6M14 20h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 5-6"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6M8.5 10.5a5 5 0 0 1 7 0M5.5 7.5a9 9 0 0 1 13 0"/><circle cx="12" cy="14" r="1"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L14.5 13h-5l-1.1 1.8A3 3 0 0 1 3 13v-1a4 4 0 0 1 4-4z"/><path d="M8 10.5v2M7 11.5h2M16 11h0M17.5 12.5h0"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10.5-10.5a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
+    <symbol id="i-atom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="5" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/><path d="M6.5 9v3.5a2 2 0 0 0 2 2H17.5V15"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.2 3.2 0 0 1 0 6.4M17.5 14.2A6 6 0 0 1 21 20"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></symbol>
+    <symbol id="i-link" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1"/></symbol>
+    <symbol id="i-back" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a5 5 0 1 0 1.5-3.5M3 3v2.5h2.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  </defs>
+</svg>
+
+<div class="camera" id="camera">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#/" style="text-decoration:none">
+      <span class="brand-title">Compile<span class="accent">Paths</span></span>
+      <span class="brand-tagline">Every software career, mapped. Free courses with certificates, in your language.</span>
+    </a>
+    <div class="header-side">
+      <p class="header-info"><strong id="header-counts">15 shelves</strong><br><span id="header-ids">one progress across every roadmap</span></p>
+      <div class="metric-pill" role="status" aria-live="polite">
+        <div class="metric-ring" id="metric-ring" aria-hidden="true"></div>
+        <div class="metric-text">
+          <span class="metric-value" id="metric-value">0 topics</span>
+          <span class="metric-label">Completed</span>
+        </div>
+      </div>
+      <button type="button" class="btn theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">
+        <svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- view 1: the 15 shelves -->
+  <section class="section view" id="view-shelves" aria-labelledby="shelves-title">
+    <div class="wrap">
+      <div class="view-head">
+        <div>
+          <h1 class="section-title" id="shelves-title">Library</h1>
+          <p class="section-sub">Pick a shelf to see its roadmaps.</p>
+        </div>
+      </div>
+      <ul class="catalog-grid" id="catalog"></ul>
+    </div>
+  </section>
+
+  <!-- view 2: the branches of one shelf -->
+  <section class="section view" id="view-branches" aria-labelledby="branches-title" hidden>
+    <div class="wrap">
+      <nav aria-label="Breadcrumb"><ol class="crumbs" id="branches-crumbs"></ol></nav>
+      <div class="view-head">
+        <div>
+          <h1 class="section-title" id="branches-title"></h1>
+          <p class="section-sub" id="branches-sub"></p>
+        </div>
+      </div>
+      <ul class="branch-list" id="branch-list"></ul>
+    </div>
+  </section>
+
+  <!-- view 3: one roadmap -->
+  <section class="section view" id="view-roadmap" aria-labelledby="roadmap-title" hidden>
+    <div class="wrap">
+      <nav aria-label="Breadcrumb"><ol class="crumbs" id="roadmap-crumbs"></ol></nav>
+      <div class="view-head">
+        <div>
+          <h1 class="section-title" id="roadmap-title"></h1>
+          <p class="section-sub">Topics marked <span class="shared-mark">↔</span> are shared: tick them once and every roadmap that uses them updates.</p>
+        </div>
+      </div>
+
+      <details class="why">
+        <summary>Why this order <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <ul id="why-list"></ul>
+      </details>
+
+      <div class="roadmap-stage">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <label class="select-wrap">
+              <span class="sr-only">Video language</span>
+              <select class="select" id="language">
+                <option>Hindi</option>
+                <option selected>English</option>
+                <option>Tamil</option>
+                <option>Telugu</option>
+                <option>Bengali</option>
+                <option>Marathi</option>
+                <option>Spanish</option>
+              </select>
+              <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="show-optional" checked>
+              <span class="toggle-track" aria-hidden="true"></span>
+              Optional topics
+            </label>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn" id="reset"><svg aria-hidden="true"><use href="#i-reset"/></svg>Reset this roadmap</button>
+            <button type="button" class="btn btn-primary" id="continue">Continue<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="progress">
+            <div class="progress-trough" role="progressbar" aria-label="Core blocks completed" aria-valuemin="0" id="progressbar"><div class="progress-fill" id="progress-fill"></div></div>
+            <span class="progress-label" id="progress-label"></span>
+          </div>
+        </div>
+
+        <div class="legend" aria-label="Legend">
+          <span><span class="badge badge-core">Core</span></span>
+          <span><span class="badge badge-choice">Pick one</span></span>
+          <span><span class="badge badge-optional">Optional</span></span>
+          <span><span class="badge badge-checkpoint">Project</span></span>
+          <span><i class="dot dot-required"></i>Required</span>
+          <span><i class="dot dot-recommended"></i>Recommended</span>
+          <span><i class="dot dot-alternative"></i>Alternative</span>
+          <span><i class="dot dot-optional"></i>Optional</span>
+        </div>
+
+        <div class="flow" id="flow"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">CompilePaths · design mock mark-2 · data generated from <code>scripts/shelves/</code></div>
+</footer>
+</div>
+
+<div class="focus-layer" id="focus-layer" hidden></div>
+<button type="button" class="btn zoom-back" id="zoom-back" aria-label="Zoom back out to the roadmap" hidden><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var SHELVES = window.COMPILEPATHS.shelves;
+  var TOTAL_IDS = window.COMPILEPATHS.totalIds;
+
+  /* presentation only: glyph, two tints (muted stone, slate, sage and teal-grey tones, lit softly behind the glass) and a
+     short summary per shelf */
+  var LOOK = {
+    1: ["code", "rgba(120,135,128,.48)", "rgba(160,150,130,.22)", "Frontend, Backend, Mobile +4"],
+    2: ["binary", "rgba(95,105,110,.50)", "rgba(110,120,70,.20)", "Fundamentals, DSA, CP"],
+    3: ["check", "rgba(140,155,120,.42)", "rgba(190,165,120,.20)", "Architecture, QA, SDET"],
+    4: ["data", "rgba(70,95,90,.50)", "rgba(150,155,140,.22)", "Analysis, Science, Engineering +2"],
+    5: ["spark", "rgba(105,118,125,.50)", "rgba(140,155,120,.20)", "ML, Deep Learning, GenAI +6"],
+    6: ["cloud", "rgba(150,140,125,.40)", "rgba(95,105,110,.22)", "DevOps, SRE, Platform +5"],
+    7: ["shield", "rgba(85,105,70,.52)", "rgba(120,128,124,.24)", "AppSec, SOC, DFIR +10"],
+    8: ["cpu", "rgba(105,105,98,.52)", "rgba(85,105,70,.20)", "Systems, Kernel, Compilers +3"],
+    9: ["signal", "rgba(145,150,135,.44)", "rgba(110,120,70,.22)", "Embedded, IoT, FPGA +4"],
+    10: ["game", "rgba(135,125,110,.46)", "rgba(70,95,90,.22)", "Game Dev, Design, Graphics +1"],
+    11: ["pen", "rgba(170,160,140,.42)", "rgba(120,135,128,.22)", "UI, UX, Research, Product"],
+    12: ["atom", "rgba(70,95,90,.42)", "rgba(140,155,120,.22)", "Blockchain, XR, Robotics +4"],
+    13: ["flow", "rgba(190,185,170,.38)", "rgba(95,110,108,.22)", "ERP/CRM, RPA, Low-Code"],
+    14: ["globe", "rgba(110,120,70,.46)", "rgba(70,95,90,.20)", "Quant, Health, GIS, Science"],
+    15: ["people", "rgba(128,118,112,.44)", "rgba(95,105,110,.22)", "Management, PM, DevRel, Writing"]
+  };
+
+  /* ---------- progress store: one set of permanent IDs for the whole site ---------- */
+  var STORE_KEY = "compilepaths-progress";
+  var done = (function () {
+    try { return new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]")); }
+    catch (e) { return new Set(); }
+  })();
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(Array.from(done))); } catch (e) { /* storage blocked: keep in memory */ }
+  }
+
+  /* ---------- lookups ---------- */
+  var bySlug = {};
+  SHELVES.forEach(function (s) { s.branches.forEach(function (b) { bySlug[b.slug] = { shelf: s, branch: b }; }); });
+  var liveCount = Object.keys(bySlug).filter(function (k) { return !bySlug[k].branch.comingSoon; }).length;
+
+  /* the IDs that count toward a roadmap's progress: every non-optional parent block */
+  function countedIds(branch) {
+    var ids = [];
+    branch.stages.forEach(function (st) { st[1].forEach(function (b) { if (b[2] !== "Optional") ids.push(b[0]); }); });
+    return ids;
+  }
+  function stats(branch) {
+    var blocks = 0, topics = 0;
+    branch.stages.forEach(function (st) { blocks += st[1].length; st[1].forEach(function (b) { topics += b[5].length; }); });
+    return { stages: branch.stages.length, blocks: blocks, topics: topics };
+  }
+  function pct(ids) {
+    var n = ids.filter(function (id) { return done.has(id); }).length;
+    return { n: n, total: ids.length, pct: ids.length ? Math.round((n / ids.length) * 100) : 0 };
+  }
+
+  /* ---------- tiny DOM helpers ---------- */
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function icon(id, cls) {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("aria-hidden", "true");
+    if (cls) svg.setAttribute("class", cls);
+    var use = document.createElementNS(ns, "use");
+    use.setAttribute("href", "#i-" + id);
+    svg.appendChild(use);
+    return svg;
+  }
+  function tick(id, label) {
+    var wrap = el("span", "tick");
+    var input = el("input");
+    input.type = "checkbox";
+    input.dataset.id = id;
+    input.setAttribute("aria-label", label);
+    wrap.appendChild(input);
+    wrap.appendChild(icon("tick"));
+    return wrap;
+  }
+  function crumbs(list, items) {
+    list.textContent = "";
+    items.forEach(function (it, i) {
+      var li = el("li");
+      if (i === items.length - 1) { var cur = el("span", null, it[0]); cur.setAttribute("aria-current", "page"); li.appendChild(cur); }
+      else { var a = el("a", null, it[0]); a.href = it[1]; li.appendChild(a); }
+      list.appendChild(li);
+    });
+  }
+
+  /* ---------- view 1: shelves ---------- */
+  function renderShelves() {
+    var list = document.getElementById("catalog");
+    list.textContent = "";
+    SHELVES.forEach(function (s) {
+      var look = LOOK[s.n];
+      var li = el("li", "shelf");
+      var a = el("a", "shelf-canvas");
+      a.href = "#/shelf/" + s.n;
+      a.setAttribute("aria-label", s.name + ", " + s.branches.length + " roadmaps");
+      a.style.setProperty("--a", look[1]);
+      a.style.setProperty("--b", look[2]);
+      a.appendChild(el("span", "shelf-chip number", String(s.n).padStart(2, "0")));
+      a.appendChild(el("span", "shelf-chip count", s.branches.length + " roadmaps"));
+      a.appendChild(icon(look[0], "shelf-glyph"));
+      li.appendChild(a);
+      var meta = el("div", "shelf-meta");
+      meta.appendChild(el("p", "shelf-name", s.name));
+      meta.appendChild(el("p", "shelf-desc", look[3]));
+      li.appendChild(meta);
+      list.appendChild(li);
+    });
+  }
+
+  /* ---------- view 2: branches of a shelf ---------- */
+  function branchesHead(shelf) {
+    crumbs(document.getElementById("branches-crumbs"), [["Library", "#/"], [shelf.name]]);
+    document.getElementById("branches-title").textContent = shelf.name;
+    document.getElementById("branches-sub").textContent = "Shelf " + shelf.n + " · " + shelf.branches.length + " roadmaps. Pick one to open it.";
+  }
+  function renderBranches(shelf) {
+    var look = LOOK[shelf.n];
+    branchesHead(shelf);
+    var list = document.getElementById("branch-list");
+    list.textContent = "";
+    shelf.branches.forEach(function (b) {
+      var li = el("li");
+      var card = el(b.comingSoon ? "div" : "a", "branch-card" + (b.comingSoon ? " soon" : ""));
+      card.style.setProperty("--a", look[1]);
+      card.style.setProperty("--b", look[2]);
+      if (b.comingSoon) {
+        card.appendChild(el("span", "shelf-chip", "Coming soon"));
+        card.appendChild(el("h2", "branch-name", b.name));
+        card.appendChild(el("p", "branch-note", "This roadmap has not been written yet."));
+      } else {
+        card.href = "#/roadmap/" + b.slug;
+        var st = stats(b);
+        var p = pct(countedIds(b));
+        card.appendChild(el("span", "shelf-chip", st.stages + " stages · " + st.blocks + " blocks · " + st.topics + " topics"));
+        card.appendChild(el("h2", "branch-name", b.name));
+        card.appendChild(el("p", "branch-note", b.notes[0]));
+        var foot = el("div", "branch-foot");
+        var trough = el("div", "progress-trough");
+        var fill = el("div", "progress-fill");
+        fill.style.width = p.pct + "%";
+        trough.appendChild(fill);
+        foot.appendChild(trough);
+        foot.appendChild(el("span", null, p.n + " / " + p.total));
+        card.appendChild(foot);
+      }
+      li.appendChild(card);
+      list.appendChild(li);
+    });
+  }
+
+  /* ---------- view 3: one roadmap on a central spine ---------- */
+  var TYPE_BADGE = { Core: ["badge-core", "Core"], Choice: ["badge-choice", "Pick one"], Optional: ["badge-optional", "Optional"], Checkpoint: ["badge-checkpoint", "Project"] };
+  var current = null;
+  var PHONE = window.matchMedia("(max-width: 699px)");
+  PHONE.addEventListener("change", function () {
+    var v = document.getElementById("view-roadmap");
+    if (current && !zoom && !v.hidden && !v.classList.contains("is-sketch")) renderRoadmap(current);
+  });
+
+  function childList(subs, side, parentName) {
+    var ul = el("ul", "children side-" + side);
+    ul.setAttribute("aria-label", parentName + " topics. Press Enter to zoom in.");
+    ul.tabIndex = 0;
+    subs.forEach(function (s) {
+      var id = s[0], label = s[1], status = s[2], kind = s[3], uses = s[4];
+      var li = el("li", "child status-" + status.toLowerCase() + " kind-" + kind);
+      li.dataset.id = id;
+      li.appendChild(el("span", "child-label", label));
+      var meta = el("span", "child-meta");
+      if (uses > 1) {
+        var m = el("span", "shared-mini", "↔" + uses);
+        m.title = "In " + uses + " roadmaps";
+        meta.appendChild(m);
+      }
+      var dot = el("i", "dot dot-" + status.toLowerCase());
+      dot.title = status;
+      meta.appendChild(dot);
+      li.appendChild(meta);
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
+  function roadmapHead(entry) {
+    current = entry;
+    crumbs(document.getElementById("roadmap-crumbs"), [["Library", "#/"], [entry.shelf.name, "#/shelf/" + entry.shelf.n], [entry.branch.name]]);
+    document.getElementById("roadmap-title").textContent = entry.branch.name;
+  }
+  function renderRoadmap(entry) {
+    unsketch();
+    roadmapHead(entry);
+    var branch = entry.branch;
+    var why = document.getElementById("why-list");
+    why.textContent = "";
+    branch.notes.forEach(function (n) { why.appendChild(el("li", null, n)); });
+
+    var flow = document.getElementById("flow");
+    flow.textContent = "";
+    var turn = 0; /* alternates which side a parent's topics branch out to */
+
+    branch.stages.forEach(function (stage, si) {
+      var section = el("section", "stage");
+      section.setAttribute("aria-label", "Stage " + (si + 1) + ": " + stage[0]);
+      var label = el("h2", "stage-label");
+      label.appendChild(el("span", "num", String(si + 1).padStart(2, "0")));
+      label.appendChild(el("span", null, stage[0]));   /* its own box, so it can roll in when filled in */
+      section.appendChild(label);
+
+      stage[1].forEach(function (b) {
+        var id = b[0], name = b[1], type = b[2], desc = b[3], uses = b[4], subs = b[5];
+        var row = el("div", "row type-" + type.toLowerCase());
+        row.dataset.id = id;
+
+        var node = el("article", "node type-" + type.toLowerCase());
+        var head = el("div", "node-head");
+        head.appendChild(tick(id, "Mark " + name + " as done"));
+        var titles = el("div");
+        titles.appendChild(el("h3", "node-title", name));
+        titles.appendChild(el("p", "node-desc", desc));
+        head.appendChild(titles);
+        node.appendChild(head);
+        var foot = el("div", "node-foot");
+        var t = TYPE_BADGE[type];
+        foot.appendChild(el("span", "badge " + t[0], t[1]));
+        if (uses > 1) {
+          var sh = el("span", "badge badge-shared");
+          sh.appendChild(icon("link"));
+          sh.appendChild(document.createTextNode("In " + uses + " roadmaps"));
+          foot.appendChild(sh);
+        }
+        node.appendChild(foot);
+        row.appendChild(node);
+
+        if (PHONE.matches && subs.length > 1) {
+          /* phones: the list splits into a left and a right card under the parent */
+          var half = Math.ceil(subs.length / 2);
+          row.appendChild(childList(subs.slice(0, half), "left", name));
+          row.appendChild(childList(subs.slice(half), "right", name));
+        } else if (subs.length) {
+          row.appendChild(childList(subs, turn % 2 === 0 ? "right" : "left", name));
+          turn++;
+        }
+        section.appendChild(row);
+      });
+      flow.appendChild(section);
+    });
+    paint();
+  }
+
+  /* reflect the done set on every element carrying an ID, then update the counters */
+  function paint() {
+    document.querySelectorAll("#flow input[data-id], #focus-layer input[data-id]").forEach(function (input) {
+      var on = done.has(input.dataset.id);
+      input.checked = on;
+      input.closest(".node, .child").classList.toggle("is-done", on);
+    });
+    document.querySelectorAll("#flow .child[data-id]").forEach(function (li) {
+      li.classList.toggle("is-done", done.has(li.dataset.id));
+    });
+    document.querySelectorAll("#flow .row").forEach(function (row) {
+      row.classList.toggle("done", done.has(row.dataset.id));
+    });
+
+    var ringPct = Math.min(100, Math.round((done.size / TOTAL_IDS) * 100));
+    if (current && !document.getElementById("view-roadmap").hidden) {
+      var p = pct(countedIds(current.branch));
+      document.getElementById("progress-fill").style.width = p.pct + "%";
+      var bar = document.getElementById("progressbar");
+      bar.setAttribute("aria-valuemax", String(p.total));
+      bar.setAttribute("aria-valuenow", String(p.n));
+      document.getElementById("progress-label").innerHTML = "<strong>" + p.n + " / " + p.total + "</strong> core blocks · " + p.pct + "%";
+      ringPct = p.pct;
+    }
+    document.getElementById("metric-value").textContent = done.size + (done.size === 1 ? " topic" : " topics");
+    document.getElementById("metric-ring").style.setProperty("--p", String(ringPct));
+  }
+
+  /* ---------- zooming into a topic card ----------
+     Clicking a topic card moves the camera in on it in three beats (timings in ZOOM_IN):
+       1. Part and travel. The whole page splits in two at the card, background and roadmap panel
+          included, and the halves slide apart like doors: everything above goes up and off the
+          screen as one piece, everything below goes down. Anything level with the card (its
+          parent block) slides out sideways. Nothing fades. Behind the page is a full-screen
+          backdrop with its own colour fields, centred on the card. A beat after the split, a copy
+          of the card glides, still at its own size, to where its centre will finally be.
+       2. Grow. The copy grows in place, and its edge brightens.
+       3. Unfold. The rows widen to make room, then each row's checkbox and dropdown arrow
+          slide out from under the card's edges, one row after another.
+     The copy is laid out at its zoomed size from the start (every size inside it is in em, so
+     lines never re-wrap) and shown scaled down to the card's size; travel and growth are one
+     transform. Transforms run on the compositor, so the card, the blocks and the page halves share
+     one clock and cannot drift apart, and Chrome draws a scaled-down layer from its full-size
+     raster, so the text stays sharp. Before anything moves, the start state (identical to the page)
+     is drawn once: that first frame is the costly one, and animations started before it would
+     skip ahead. Zooming out plays the beats backwards, a little faster. */
+  var camera = document.getElementById("camera");
+  var layer = document.getElementById("focus-layer");
+  var backBtn = document.getElementById("zoom-back");
+  var flowEl = document.getElementById("flow");
+  var stageEl = flowEl.closest(".roadmap-stage");
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* each part: [start ms, duration ms, easing] */
+  var ZOOM_IN = {
+    exit:   [0, 220, "cubic-bezier(0.4, 0, 0.7, 0.2)"],    /* leave fast, accelerating */
+    travel: [40, 240, "cubic-bezier(0.55, 0, 0.2, 1)"],    /* a beat later, glide to the centre */
+    grow:   [280, 300, "cubic-bezier(0.3, 0, 0, 1)"],      /* grow and settle */
+    room:   [580, 140, "cubic-bezier(0.3, 0, 0.1, 1)"],    /* rows widen */
+    unfold: [620, 180, "cubic-bezier(0.2, 0.8, 0.2, 1)"],  /* controls slide out, staggered */
+    label:  [580, 240, "cubic-bezier(0.2, 0.8, 0.2, 1)"]   /* heading and back button */
+  };
+  var ZOOM_OUT = {
+    fold:   [0, 140, "cubic-bezier(0.5, 0, 0.8, 0.3)"],
+    label:  [0, 160, "cubic-bezier(0.5, 0, 0.8, 0.3)"],
+    room:   [60, 140, "cubic-bezier(0.45, 0, 0.25, 1)"],
+    /* these start once the rows have actually closed up (about 200ms in) */
+    shrink: [0, 240, "cubic-bezier(0.45, 0, 0.2, 1)"],
+    travel: [240, 240, "cubic-bezier(0.25, 0, 0.1, 1)"],
+    enter:  [240, 240, "cubic-bezier(0.2, 0.7, 0.3, 1)"]   /* blocks come back, decelerating */
+  };
+  var STAGGER_IN = [16, 100], STAGGER_OUT = [8, 50]; /* per row, and the most in total */
+  var SLOT = 1.45;          /* width of the checkbox and arrow slots in em: matches .focus-card .tick */
+  var HEAD = 36;            /* room above the zoomed card for its heading */
+  var CHROME = ".site-header, #view-roadmap .crumbs, #view-roadmap .view-head, #view-roadmap .why, .roadmap-stage > .toolbar, .roadmap-stage > .legend, .site-footer";
+  var zoom = null;          /* everything about the current zoom, while zoomed */
+  var busy = false;         /* true while a zoom is in flight */
+
+  function ms(n) { return REDUCED.matches ? 0 : n; }
+  function num(v) { return parseFloat(v) || 0; }
+  function viewport() { return { w: document.documentElement.clientWidth, h: document.documentElement.clientHeight }; }
+  function topMin() { return PHONE.matches ? 112 : 84; } /* keeps the heading clear of the back button */
+
+  /* start one animation of the choreography and keep it in `list`. With `until`, it holds its end
+     state until then instead of finishing (see moving between pages) */
+  function run(list, target, frames, part, opts) {
+    opts = opts || {};
+    var delay = part[0] + (opts.lag || 0), duration = part[1], easing = part[2];
+    if (opts.until > delay + duration) {
+      frames = [Object.assign({ offset: 0 }, frames[0]), Object.assign({ offset: delay / opts.until, easing: easing }, frames[0]),
+        Object.assign({ offset: (delay + duration) / opts.until }, frames[1]), Object.assign({ offset: 1 }, frames[1])];
+      delay = 0; duration = opts.until; easing = "linear";
+    }
+    var a = target.animate(frames, {
+      delay: ms(delay),
+      duration: ms(duration),
+      easing: easing,
+      fill: opts.fill || "forwards",
+      pseudoElement: opts.pseudo
+    });
+    list.push(a);
+    return a;
+  }
+  /* start a batch of new animations together, only after the costly frame that sets them up has
+     been drawn (paused on their first frame meanwhile), so none of them skips ahead; resolves when
+     all have finished, or stays pending if the zoom (or page move) was reset meanwhile. `started`
+     runs once they are actually under way. */
+  function together(list, z, started) {
+    list.forEach(function (a) { a.pause(); });
+    return new Promise(function (resolve, reject) {
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        if (zoom !== z && move !== z && filling !== z) return;
+        list.forEach(function (a) { a.play(); });
+        if (started) list[0].ready.then(function () { if (zoom === z || move === z || filling === z) started(); }, function () { /* cancelled */ });
+        Promise.all(list.map(function (a) { return a.finished; })).then(resolve, reject);
+      }); });
+    });
+  }
+  function stagger(n, s) { return n > 1 ? Math.min(s[0], s[1] / (n - 1)) : 0; }
+  function shift(dx, dy) { return "translate(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px)"; }
+  function shrunk(dx, dy, g) { return shift(dx, dy) + " scale(" + g.kx.toFixed(5) + ", " + g.ky.toFixed(5) + ")"; }
+  var WHOLE = "translate(0px, 0px) scale(1, 1)";
+
+  /* the backdrop behind the page: a full-screen room, and two sheets that copy the page's own
+     background and the roadmap panel exactly, cut at y0, so the page can part in two */
+  function buildBackdrop(y0, vp) {
+    var bs = getComputedStyle(document.body), ss = getComputedStyle(stageEl);
+    var P = stageEl.getBoundingClientRect();
+    var root = el("div", "zoom-backdrop");
+    root.appendChild(el("div", "zoom-room"));
+    /* soft shadows the two halves cast on the room; each starts hidden under the other half */
+    var shades = ["down", "up"].map(function (dir) {
+      var sh = el("div", "zoom-shade " + dir);
+      sh.style.top = y0 + "px";
+      root.appendChild(sh);
+      return sh;
+    });
+    var halves = [[0, y0], [y0, vp.h - y0]].map(function (h) {
+      var sheet = el("div", "zoom-sheet");
+      Object.assign(sheet.style, {
+        top: h[0] + "px", height: h[1] + "px",
+        backgroundColor: bs.backgroundColor, backgroundImage: bs.backgroundImage,
+        backgroundSize: vp.w + "px " + vp.h + "px", backgroundPosition: "0 " + -h[0] + "px" /* the page's background is fixed to the screen */
+      });
+      var panel = el("div", "zoom-panel");
+      Object.assign(panel.style, {
+        left: P.left + "px", top: P.top - h[0] + "px", width: P.width + "px", height: P.height + "px",
+        backgroundColor: ss.backgroundColor, backgroundImage: ss.backgroundImage,
+        boxShadow: ss.boxShadow, borderRadius: ss.borderTopLeftRadius
+      });
+      sheet.appendChild(panel);
+      root.appendChild(sheet);
+      return sheet;
+    });
+    return { el: root, upper: halves[0], lower: halves[1], shades: shades };
+  }
+
+  /* where the card goes: every number the choreography needs, measured from the real card */
+  function plan(card) {
+    var rows = Array.prototype.filter.call(card.querySelectorAll(".child"), function (li) { return li.getClientRects().length; });
+    if (!rows.length) return null;
+    var vp = viewport();
+    var R = card.getBoundingClientRect();
+    var rs = getComputedStyle(rows[0]), cs = getComputedStyle(card);
+    var f0 = num(getComputedStyle(rows[0].querySelector(".child-label")).fontSize);
+    var em = function (v) { return num(v) / f0; };
+    var dot = card.querySelector(".dot"), mini = card.querySelector(".shared-mini");
+    var lines = 2;                                   /* px that do not scale: card borders and row hairlines */
+    rows.forEach(function (li) { lines += num(getComputedStyle(li).borderTopWidth); });
+
+    var w0 = (R.width - 2) / f0;                     /* inner width in em, so lines wrap the same at every size */
+    var gap = em(rs.columnGap);
+    var slot = SLOT + gap;                           /* room each control needs */
+    var maxW = Math.min(660, vp.w - 32);
+    var s = Math.min(PHONE.matches ? 1.45 : 1.7, (maxW - 2) / ((w0 + 2 * slot) * f0), (vp.h - topMin() - 32 - lines) / (R.height - lines));
+    s = Math.max(1.1, s);
+    return {
+      vp: vp, R: R, f0: f0, F: f0 * s, rows: rows.length, k: 2 * slot,
+      vars: {
+        "--w0": w0 + "em", "--k": 2 * slot + "em", "--slot": slot + "em",
+        "--pad": em(cs.paddingTop) + "em", "--radius": em(cs.borderTopLeftRadius) + "em",
+        "--py": em(rs.paddingTop) + "em", "--px": em(rs.paddingLeft) + "em",
+        "--gap": gap + "em", "--minh": em(rs.minHeight) + "em",
+        "--dot": (dot ? em(getComputedStyle(dot).width) : 0.6) + "em",
+        "--mgap": em(getComputedStyle(card.querySelector(".child-meta")).columnGap) + "em",
+        "--mini": (mini ? em(getComputedStyle(mini).fontSize) : 0.78) + "em",
+        "--mini-display": mini ? getComputedStyle(mini).display : "inline"
+      },
+      px: em(rs.paddingLeft),
+      look: { borderColor: cs.borderRightColor, borderTopColor: cs.borderTopColor, boxShadow: cs.boxShadow }
+    };
+  }
+
+  /* the lines a label is drawn on, so the copy can keep exactly the same line breaks at every size */
+  function labelLines(label) {
+    var text = label.firstChild, range = document.createRange();
+    var lines = [], start = 0, top = null;
+    for (var i = 0; i < text.length; i++) {
+      range.setStart(text, i);
+      range.setEnd(text, i + 1);
+      var rects = range.getClientRects();
+      if (!rects.length) continue;
+      if (top === null) top = rects[0].top;
+      else if (rects[0].top > top + 2) { lines.push(text.data.slice(start, i)); start = i; top = rects[0].top; }
+    }
+    lines.push(text.data.slice(start));
+    /* a link's arrow (generated, so not in the text) may sit on a line of its own */
+    var drawn = Math.round(label.getBoundingClientRect().height / num(getComputedStyle(label).lineHeight));
+    if (drawn > lines.length) lines.push("");
+    return lines;
+  }
+
+  /* the copy that zooms: rows hidden in the original stay hidden; controls wait under the edges */
+  function buildClone(card, g) {
+    var clone = card.cloneNode(true);
+    var orig = card.querySelectorAll(".child");
+    clone.removeAttribute("tabindex");
+    clone.setAttribute("aria-label", card.closest(".row").querySelector(".node-title").textContent + " topics");
+    clone.className = "children focus-card";
+    clone.querySelectorAll(".child").forEach(function (li, i) {
+      if (!orig[i].getClientRects().length) { li.style.display = "none"; return; }
+      var label = li.querySelector(".child-label");
+      labelLines(orig[i].querySelector(".child-label")).forEach(function (line, n) {
+        if (n) label.appendChild(el("br"));
+        else label.textContent = "";
+        label.appendChild(document.createTextNode(line.replace(/\s+$/, "")));
+      });
+      var t = tick(li.dataset.id, "Mark " + orig[i].querySelector(".child-label").textContent + " as done");
+      t.querySelector("input").checked = done.has(li.dataset.id);
+      li.insertBefore(t, li.firstChild);
+      var chev = el("span", "row-chevron");
+      chev.setAttribute("aria-hidden", "true"); /* design only for now: not interactive */
+      chev.appendChild(icon("chevron"));
+      li.appendChild(chev);
+    });
+    Object.keys(g.vars).forEach(function (k) { clone.style.setProperty(k, g.vars[k]); });
+    clone.style.fontSize = g.F + "px";             /* laid out at its zoomed size from the start */
+    return clone;
+  }
+
+  /* what leaves, and where to: one slab up, one slab down, and whatever is level with the card sideways */
+  function plotExits(card, g) {
+    var R = g.R, vp = g.vp, row = card.closest(".row");
+    var y0 = R.top + R.height / 2;                   /* the spine splits here */
+    var up = [], down = [], moved = [];
+    var nodeDx = 0;
+    function sort(n) {
+      var r = n.getBoundingClientRect();
+      if (!r.height || r.bottom < -120 || r.top > vp.h + 40) return; /* off screen: stays where it is */
+      if (r.bottom <= R.top + 1) up.push([n, r]);
+      else if (r.top >= R.bottom - 1) down.push([n, r]);
+      else {
+        var dx = r.left + r.width / 2 < R.left + R.width / 2 ? -(r.right + 70) : vp.w - r.left + 70;
+        if (n.classList.contains("node")) nodeDx = dx;
+        moved.push({ target: n, dx: dx, dy: 0 });
+      }
+    }
+    camera.querySelectorAll(CHROME).forEach(sort);
+    flowEl.querySelectorAll(".stage-label, .row").forEach(function (n) { if (n !== row) sort(n); });
+    row.querySelectorAll(".node, .children").forEach(function (n) { if (n !== card) sort(n); });
+
+    var lift = y0 + 24, drop = vp.h - y0 + 24;      /* far enough for the shadows to clear too */
+    up.forEach(function (u) { lift = Math.max(lift, u[1].bottom + 100); });
+    down.forEach(function (d) { drop = Math.max(drop, vp.h - d[1].top + 40); });
+    up.forEach(function (u) { moved.push({ target: u[0], dx: 0, dy: -lift }); });
+    down.forEach(function (d) { moved.push({ target: d[0], dx: 0, dy: drop }); });
+
+    flowEl.style.setProperty("--split", (y0 - flowEl.getBoundingClientRect().top).toFixed(1) + "px");
+    var backdrop = buildBackdrop(y0, vp);
+    moved.push({ target: backdrop.upper, dx: 0, dy: -lift });
+    moved.push({ target: backdrop.lower, dx: 0, dy: drop });
+    moved.push({ target: backdrop.shades[0], dx: 0, dy: -lift });
+    moved.push({ target: backdrop.shades[1], dx: 0, dy: drop });
+    moved.push({ target: flowEl, pseudo: "::before", dx: 0, dy: -lift });
+    moved.push({ target: flowEl, pseudo: "::after", dx: 0, dy: drop });
+    if (row.classList.contains("done")) {
+      row.classList.add("is-split");
+      row.style.setProperty("--split", (y0 - row.getBoundingClientRect().top).toFixed(1) + "px");
+      moved.push({ target: row, pseudo: "::before", dx: 0, dy: -lift });
+      moved.push({ target: row, pseudo: "::after", dx: 0, dy: drop });
+    }
+    /* the card's own dotted branch leaves with its parent block, or with the spine on phones */
+    moved.push({ target: card, pseudo: "::before", dx: nodeDx, dy: nodeDx ? 0 : -lift });
+    return { moved: moved, backdrop: backdrop.el };
+  }
+
+  function zoomInto(card) {
+    if (zoom || busy) return;
+    var g = plan(card);
+    if (!g) return;
+    busy = true;
+    var R = g.R, vp = g.vp;
+
+    /* the copy, laid out at its zoomed size and centred */
+    var clone = buildClone(card, g);
+    clone.style.visibility = "hidden";
+    layer.appendChild(clone);
+    layer.hidden = false;
+    var W = clone.offsetWidth, H = clone.offsetHeight;
+    g.L = Math.round((vp.w - W) / 2);
+    g.T = Math.round(Math.max(topMin(), (vp.h - HEAD - H) / 2 + HEAD));
+    clone.style.left = g.L + "px";
+    clone.style.top = g.T + "px";
+    /* shown scaled to exactly the card's box: first over the card, then at the centre */
+    g.kx = R.width / W; g.ky = R.height / H;
+    g.dx = R.left + R.width / 2 - (g.L + W / 2);
+    g.dy = R.top + R.height / 2 - (g.T + H / 2);
+    clone.style.transform = shrunk(g.dx, g.dy, g);
+    var W3 = W + g.k * g.F;                        /* once the rows have made room */
+
+    var heading = el("p", "focus-heading");
+    var headText = el("span");
+    headText.appendChild(el("strong", null, card.closest(".row").querySelector(".node-title").textContent));
+    headText.appendChild(document.createTextNode(" · " + g.rows + (g.rows === 1 ? " topic" : " topics")));
+    heading.appendChild(headText);
+    heading.style.cssText = "left:" + (vp.w - W3) / 2 + "px;top:" + (g.T - HEAD) + "px;width:" + W3 + "px";
+    headText.style.transform = "translateY(110%)";
+    layer.appendChild(heading);
+
+    /* the landed look, read from the stylesheet, then the copy starts as a double of the card */
+    clone.classList.add("is-landed");
+    var cl = getComputedStyle(clone);
+    var landed = { borderColor: cl.borderRightColor, borderTopColor: cl.borderTopColor, boxShadow: cl.boxShadow };
+    clone.classList.remove("is-landed");
+    Object.keys(g.look).forEach(function (k) { clone.style[k] = g.look[k]; });
+    clone.style.visibility = "";
+
+    var plot = plotExits(card, g), moved = plot.moved;
+    camera.insertBefore(plot.backdrop, camera.firstChild);
+    card.style.visibility = "hidden";
+    card.classList.add("is-zoom-source");
+    flowEl.classList.add("is-parting");            /* promotes the moving layers now, in the still frame */
+    moved.forEach(function (m) { if (!m.pseudo) m.target.style.willChange = "transform"; });
+    document.documentElement.classList.add("zoom-lock"); /* also hides the real panel's background: the sheets draw it now */
+    backBtn.style.transform = "translateX(-90px)";
+    backBtn.hidden = false;
+
+    var z = zoom = { card: card, clone: clone, heading: heading, backdrop: plot.backdrop, g: g,
+      moved: moved, exits: [], ui: [], out: [], phone: PHONE.matches };
+
+    /* Everything is created paused on its first frame, which looks exactly like the page. The
+       frames that set all this up are the costly ones; only once they have been drawn does the
+       clock start, so no part of the motion is skipped. */
+    requestAnimationFrame(function () {
+      if (zoom !== z) return;                      /* reset by a route change meanwhile */
+      var ui = z.ui, exits = z.exits;
+
+      /* 1. part and travel */
+      moved.forEach(function (m) {
+        run(exits, m.target, [{ transform: "translate(0px, 0px)" }, { transform: shift(m.dx, m.dy) }], ZOOM_IN.exit, { pseudo: m.pseudo });
+      });
+      run(ui, clone, [{ transform: shrunk(g.dx, g.dy, g) }, { transform: shrunk(0, 0, g) }], ZOOM_IN.travel, { fill: "both" });
+
+      /* 2. grow: the same transform, scaling up to the copy's real size */
+      run(ui, clone, [{ transform: shrunk(0, 0, g) }, { transform: WHOLE }], ZOOM_IN.grow);
+      run(ui, clone, [g.look, landed], ZOOM_IN.grow);
+
+      /* 3. unfold: rows make room, controls slide out from under the edges, one row after another.
+         These change layout, so they run on the main thread together. */
+      run(ui, clone, [{ "--room": 0 }, { "--room": 1 }], ZOOM_IN.room);
+      var step = stagger(g.rows, STAGGER_IN), hide = (g.px + SLOT + 0.3).toFixed(3), lag = 0;
+      clone.querySelectorAll(".child").forEach(function (li) {
+        if (li.style.display === "none") return;
+        run(ui, li.querySelector(".tick"), [{ marginLeft: "-" + hide + "em" }, { marginLeft: "0em" }], ZOOM_IN.unfold, { lag: lag, fill: "both" });
+        run(ui, li.querySelector(".row-chevron"), [{ marginRight: "-" + hide + "em" }, { marginRight: "0em" }], ZOOM_IN.unfold, { lag: lag, fill: "both" });
+        lag += step;
+      });
+      run(ui, headText, [{ transform: "translateY(110%)" }, { transform: "translateY(0)" }], ZOOM_IN.label, { fill: "both" });
+      run(ui, backBtn, [{ transform: "translateX(-90px)" }, { transform: "translateX(0)" }], ZOOM_IN.label, { fill: "both" });
+
+      together(ui.concat(exits), z).then(function () {
+        if (zoom === z) land(z);
+      }, function () { /* cancelled by a route change */ });
+    });
+  }
+
+  /* landed: commit the end state, freeze the page behind */
+  function land(z) {
+    var c = z.clone, g = z.g;
+    c.style.transform = "";
+    c.style.setProperty("--room", "1");
+    z.heading.firstChild.style.transform = "";
+    backBtn.style.transform = "";
+    c.style.borderColor = c.style.borderTopColor = c.style.boxShadow = "";
+    c.classList.add("is-landed");
+    z.ui.forEach(function (a) { a.cancel(); });
+    z.ui = [];
+    flowEl.classList.remove("is-parting");
+    z.moved.forEach(function (m) { if (!m.pseudo) m.target.style.willChange = ""; });
+    camera.classList.add("is-frozen");
+    camera.inert = true;
+    if (c.getBoundingClientRect().bottom > g.vp.h - 16) layer.style.overflow = "auto"; /* a very long list scrolls */
+    busy = false;
+    backBtn.focus({ preventScroll: true });
+  }
+
+  function zoomOut() {
+    if (!zoom || busy) return;
+    busy = true;
+    var z = zoom, g = z.g, c = z.clone, out = z.out;
+    if (layer.scrollTop) {
+      c.style.top = (num(c.style.top) - layer.scrollTop) + "px";
+      z.heading.style.top = (num(z.heading.style.top) - layer.scrollTop) + "px";
+      layer.scrollTop = 0;
+    }
+    layer.style.overflow = "";
+    camera.classList.remove("is-frozen");          /* everything visible is still off screen */
+    var landedLook = getComputedStyle(c);
+    landedLook = { borderColor: landedLook.borderRightColor, borderTopColor: landedLook.borderTopColor, boxShadow: landedLook.boxShadow };
+
+    /* 1. fold: controls slide back under the edges, rows close up (layout, so main thread) */
+    var step = stagger(g.rows, STAGGER_OUT), hide = (g.px + SLOT + 0.3).toFixed(3), lag = 0;
+    c.querySelectorAll(".child").forEach(function (li) {
+      if (li.style.display === "none") return;
+      run(out, li.querySelector(".tick"), [{ marginLeft: "0em" }, { marginLeft: "-" + hide + "em" }], ZOOM_OUT.fold, { lag: lag });
+      run(out, li.querySelector(".row-chevron"), [{ marginRight: "0em" }, { marginRight: "-" + hide + "em" }], ZOOM_OUT.fold, { lag: lag });
+      lag += step;
+    });
+    run(out, z.heading.firstChild, [{ transform: "translateY(0)" }, { transform: "translateY(110%)" }], ZOOM_OUT.label);
+    run(out, backBtn, [{ transform: "translateX(0)" }, { transform: "translateX(-90px)" }], ZOOM_OUT.label);
+    run(out, c, [{ "--room": 1 }, { "--room": 0 }], ZOOM_OUT.room);
+
+    /* 2 and 3 only once the rows have really closed up, so the card never shrinks with its
+       gutters still open: shrink, then travel home while the page closes around it */
+    together(out.slice(), z).then(function () {
+      if (zoom !== z) return;
+      var R = z.card.getBoundingClientRect();      /* hidden, but still laid out in its slot */
+      var W = c.offsetWidth, H = c.offsetHeight;
+      g.kx = R.width / W; g.ky = R.height / H;
+      var dx = R.left + R.width / 2 - (num(c.style.left) + W / 2);
+      var dy = R.top + R.height / 2 - (num(c.style.top) + H / 2);
+      run(out, c, [{ transform: WHOLE }, { transform: shrunk(0, 0, g) }], ZOOM_OUT.shrink);
+      run(out, c, [landedLook, g.look], ZOOM_OUT.shrink);
+      run(out, c, [{ transform: shrunk(0, 0, g) }, { transform: shrunk(dx, dy, g) }], ZOOM_OUT.travel);
+      z.moved.forEach(function (m) {
+        run(out, m.target, [{ transform: shift(m.dx, m.dy) }, { transform: "translate(0px, 0px)" }], ZOOM_OUT.enter, { pseudo: m.pseudo, fill: "both" });
+      });
+      var later = out.slice(-(z.moved.length + 3));  /* the ones just made */
+      z.exits.forEach(function (a) { a.cancel(); });
+      z.exits = [];
+      return together(later, z);
+    }).then(function () {
+      if (zoom === z) finishZoomOut(z);
+    }, function () { /* cancelled by a route change */ });
+  }
+
+  function finishZoomOut(z) {
+    z.exits.concat(z.ui, z.out).forEach(function (a) { a.cancel(); });
+    z.card.style.visibility = "";
+    z.card.classList.remove("is-zoom-source");
+    z.card.closest(".row").classList.remove("is-split");
+    z.card.closest(".row").style.removeProperty("--split");
+    z.backdrop.remove();
+    flowEl.style.removeProperty("--split");
+    flowEl.classList.remove("is-parting");
+    z.moved.forEach(function (m) { if (!m.pseudo) m.target.style.willChange = ""; });
+    backBtn.style.transform = "";
+    layer.textContent = "";
+    layer.hidden = true;
+    layer.style.overflow = "";
+    backBtn.hidden = true;
+    camera.inert = false;
+    camera.classList.remove("is-frozen");
+    document.documentElement.classList.remove("zoom-lock");
+    zoom = null;
+    busy = false;
+    if (PHONE.matches !== z.phone) renderRoadmap(current); /* crossed the phone width while zoomed */
+    else z.card.focus({ preventScroll: true });
+  }
+
+  /* instant reset, used when the route changes */
+  function resetZoom() {
+    if (zoom) finishZoomOut(zoom);
+  }
+
+  /* landed and the window changes size: keep the card centred */
+  window.addEventListener("resize", function () {
+    if (!zoom || busy) return;
+    var c = zoom.clone, vp = viewport(), r = c.getBoundingClientRect();
+    var dx = (vp.w - r.width) / 2 - r.left;
+    var dy = Math.max(topMin(), (vp.h - HEAD - r.height) / 2 + HEAD) - r.top - layer.scrollTop;
+    [c, zoom.heading].forEach(function (n) {
+      n.style.left = (num(n.style.left) + dx) + "px";
+      n.style.top = (num(n.style.top) + dy) + "px";
+    });
+  });
+
+  flowEl.addEventListener("click", function (e) {
+    if (zoom || busy) return;
+    var card = e.target.closest(".children");
+    if (card) zoomInto(card);
+  });
+  flowEl.addEventListener("keydown", function (e) {
+    if (zoom || (e.key !== "Enter" && e.key !== " ")) return;
+    if (e.target.classList && e.target.classList.contains("children")) { e.preventDefault(); zoomInto(e.target); }
+  });
+  layer.addEventListener("change", function (e) {
+    var id = e.target.dataset && e.target.dataset.id;
+    if (!id) return;
+    if (e.target.checked) done.add(id); else done.delete(id);
+    save();
+    paint();
+  });
+  backBtn.addEventListener("click", zoomOut);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") zoomOut(); });
+  /* a click anywhere outside the zoomed card also zooms back out */
+  document.addEventListener("click", function (e) {
+    if (zoom && !busy && !zoom.clone.contains(e.target) && !backBtn.contains(e.target)) zoomOut();
+  });
+
+  /* ---------- moving between pages ----------
+     Opening a shelf tile or a roadmap card takes you inside it, in three beats (timings in OPEN):
+       1. Part. Everything else on the page leaves fast, accelerating, and nothing fades: what is
+          above the tile goes up and off the screen as one piece, what is below goes down, and what
+          is level with it slides out sideways. The tile's own labels slide out under its edges.
+       2. Fill. A beat later the tile's frame grows until it fills the screen. Its four corners ride
+          outwards and its edges stretch between them, so the rim stays one hairline and the corners
+          keep their radius; its glass grows with it. It ends just past every edge of the screen, and
+          its glass, now the size of the screen, stays as the next page's background (its room).
+       3. Close in. Once the frame covers the whole screen, the next page closes in inside it, like
+          the zoom's doors in reverse: its top half comes down from above, its bottom half up from
+          below, both slowing as they land.
+     Going back (BACK) plays it backwards, faster: the page parts from the middle of the screen, the
+     frame shrinks into the tile you came from, and the page around the tile closes back in as the
+     frame lands on it.
+     Meanwhile the page you come from, or go back to, is lifted out of the flow into a fixed layer
+     under the frame, exactly where it was (or will be) on screen, so the real page on top can be
+     scrolled where it belongs. Every moving part is a compositor animation (transforms, and the
+     frame's clip-path) on one clock, created paused and started once its first frame, identical to
+     the page, has been drawn. Text is only ever moved, never scaled, so it stays sharp. */
+  var OPEN = {
+    part:  [0, 220, "cubic-bezier(0.4, 0, 0.7, 0.2)"],    /* leave fast, accelerating */
+    slip:  [0, 200, "cubic-bezier(0.4, 0, 0.7, 0.2)"],    /* the tile's labels, out under its edges */
+    fill:  [40, 420, "cubic-bezier(0.55, 0, 0.25, 1)"],   /* a beat later, the frame fills the screen */
+    close: [null, 360, "cubic-bezier(0.2, 0.7, 0.3, 1)"]  /* starts so it shows just as the frame holds the screen */
+  };
+  var BACK = {
+    part:   [0, 200, "cubic-bezier(0.4, 0, 0.7, 0.2)"],
+    shrink: [null, 380, "cubic-bezier(0.45, 0, 0.2, 1)"], /* starts as the page clears the screen; the page
+                                                             around the tile closes in with it, in step */
+    slip:   [null, 180, "cubic-bezier(0.2, 0.7, 0.3, 1)"]  /* lands with the frame */
+  };
+  var OUTSET = 8;           /* the frame ends this far past every edge of the screen: rim and corners off it */
+  var move = null;          /* everything about the page move in flight */
+  var shown = null;         /* the route on screen */
+  var scrolls = {};         /* how far each page was scrolled when it was left, so going back returns there */
+
+  /* an easing curve, so the script can tell when a moving part reaches a given point */
+  function curve(css) {
+    var k = css.match(/[\d.]+/g).map(Number);
+    function b(s, p1, p2) { return 3 * p1 * s * (1 - s) * (1 - s) + 3 * p2 * s * s * (1 - s) + s * s * s; }
+    function solve(v, p1, p2) {
+      var lo = 0, hi = 1;
+      for (var i = 0; i < 32; i++) { var m = (lo + hi) / 2; if (b(m, p1, p2) < v) lo = m; else hi = m; }
+      return hi;
+    }
+    return { when: function (p) { return b(solve(p, k[1], k[3]), k[0], k[2]); } }; /* time (0–1) at which progress p is reached */
+  }
+  function frameT(dx, dy, sx, sy) { return shift(dx, dy) + " scale(" + sx.toFixed(5) + ", " + sy.toFixed(5) + ")"; }
+  function put(n, l, t, w, h) { n.style.left = l + "px"; n.style.top = t + "px"; n.style.width = w + "px"; n.style.height = h + "px"; }
+
+  /* the parts a page moves in: the header, each block of the view, each tile, the footer */
+  function piecesOf(view, header, footer) {
+    return [header].concat(Array.prototype.slice.call(view.querySelectorAll(".crumbs, .view-head, .why, .roadmap-stage, .catalog-grid > li, .branch-list > li")), [footer]);
+  }
+  function onScreen(r, vp) { return r.height && r.bottom > 0 && r.top < vp.h; }
+
+  /* where the page around a tile goes: up as one piece if it is above the tile, down if below,
+     sideways if level with it; pieces off the screen stay where they are */
+  function around(pieces, R, vp) {
+    var g = { up: [], down: [], left: [], right: [] }, out = [], m;
+    pieces.forEach(function (n) {
+      var r = n.getBoundingClientRect();
+      if (!onScreen(r, vp)) return;
+      g[r.bottom <= R.top + 1 ? "up" : r.top >= R.bottom - 1 ? "down" : r.left + r.width / 2 < R.left + R.width / 2 ? "left" : "right"].push([n, r]);
+    });
+    /* far enough for their shadows to clear too */
+    m = 0; g.up.forEach(function (p) { m = Math.max(m, p[1].bottom + 60); });
+    g.up.forEach(function (p) { out.push({ el: p[0], dx: 0, dy: -m }); });
+    m = 0; g.down.forEach(function (p) { m = Math.max(m, vp.h - p[1].top + 40); });
+    g.down.forEach(function (p) { out.push({ el: p[0], dx: 0, dy: m }); });
+    m = 0; g.left.forEach(function (p) { m = Math.max(m, p[1].right + 40); });
+    g.left.forEach(function (p) { out.push({ el: p[0], dx: -m, dy: 0 }); });
+    m = 0; g.right.forEach(function (p) { m = Math.max(m, vp.w - p[1].left + 40); });
+    g.right.forEach(function (p) { out.push({ el: p[0], dx: m, dy: 0 }); });
+    return out;
+  }
+
+  /* the page inside the frame parts from the middle of the screen: what shows above the middle goes
+     up, the rest down. `gone` is how far along that move it has all cleared the screen, `seen` how
+     far it has to come in before any of it shows, and `left`/`right` how wide it is. */
+  function halves(pieces, vp) {
+    var up = [], down = [], out = [], lift = 0, drop = 0, left = vp.w, right = 0;
+    pieces.forEach(function (n) {
+      var r = n.getBoundingClientRect();
+      if (!onScreen(r, vp)) return;
+      var t = Math.max(r.top, 0), b = Math.min(r.bottom, vp.h);
+      var wrap = n.querySelector(":scope > .wrap");  /* the header and footer only draw inside it */
+      var w = wrap ? wrap.getBoundingClientRect() : r, pad = wrap ? num(getComputedStyle(wrap).paddingLeft) : 0;
+      left = Math.min(left, w.left + pad); right = Math.max(right, w.right - pad);
+      if ((t + b) / 2 < vp.h / 2) { up.push(n); lift = Math.max(lift, b + 60); }
+      else { down.push(n); drop = Math.max(drop, vp.h - t + 40); }
+    });
+    up.forEach(function (n) { out.push({ el: n, dx: 0, dy: -lift }); });
+    down.forEach(function (n) { out.push({ el: n, dx: 0, dy: drop }); });
+    return { moves: out, left: left, right: right,
+      gone: Math.max(lift ? (lift - 30) / lift : 0, drop ? (drop - 40) / drop : 0),
+      seen: Math.min(lift ? 60 / lift : 1, drop ? 40 / drop : 1) };
+  }
+
+  /* the tile's rim as three clip paths around a box b with corner radius r, each the difference of
+     two rounded boxes (Chrome runs only that kind of path on the compositor): the whole 1px edge;
+     its top, which lies over it in a brighter white (border-top); and the 1px sheen just inside
+     the top. Each keeps its shape at every size. */
+  function rims(b, r) {
+    function n(v) { return v.toFixed(2); }
+    function box(x, y, w, h, q) {
+      var a = "A" + n(q) + " " + n(q) + " 0 0 1 ";
+      return "M" + n(x + q) + " " + n(y) + "H" + n(x + w - q) + a + n(x + w) + " " + n(y + q) + "V" + n(y + h - q) + a + n(x + w - q) + " " + n(y + h) +
+        "H" + n(x + q) + a + n(x) + " " + n(y + h - q) + "V" + n(y + q) + a + n(x + q) + " " + n(y) + "Z";
+    }
+    function cut(p, q) { return 'path(evenodd, "' + p + q + '")'; }
+    var x = b.l, y = b.t, w = b.w, h = b.h;
+    return {
+      side: cut(box(x, y, w, h, r), box(x + 1, y + 1, w - 2, h - 2, r - 1)),
+      top: cut(box(x, y, w, h, r), box(x, y + 1, w, h - 1, r)),
+      sheen: cut(box(x + 1, y + 1, w - 2, h - 2, r - 1), box(x + 1, y + 2, w - 2, h - 3, r - 1))
+    };
+  }
+  /* the white that, laid over the edge colour, gives the brighter top edge */
+  function overWhite(top, side) {
+    var t = top.match(/[\d.]+/g), s = side.match(/[\d.]+/g);
+    if (!t || !s || t.length < 4 || s.length < 4 || +s[3] >= 1) return top;
+    return "rgba(255, 255, 255, " + Math.max(0, 1 - (1 - t[3]) / (1 - s[3])).toFixed(3) + ")";
+  }
+
+  /* the tile's frame, from its own parts. T is the tile's box, F the screen plus OUTSET. The glass
+     and the rim are clip paths (they move as one, in step); the glass's colour fields and the
+     shadow are laid out at one size and moved and stretched onto the other. `coverFor(span)` is how
+     far along the fill the frame first holds everything the page inside it can show: its top and
+     bottom edges are off the screen, and its corners clear of the page's sides. */
+  function buildFrame(tile, R, vp, kind, roomKind, onRoom) {
+    var O = OUTSET, cs = getComputedStyle(tile), r = num(cs.borderTopLeftRadius);
+    var T = { l: Math.round(R.left), t: Math.round(R.top) };
+    T.w = Math.round(R.right) - T.l; T.h = Math.round(R.bottom) - T.t;
+    var F = { l: -O, t: -O, w: vp.w + 2 * O, h: vp.h + 2 * O };
+    var f = { root: el("div", "page-frame"), parts: [], clips: [] };
+    f.root.setAttribute("aria-hidden", "true");
+    f.root.style.setProperty("--frame-top", overWhite(cs.borderTopColor, cs.borderLeftColor)); /* as drawn now, hover included */
+    f.root.style.setProperty("--frame-side", cs.borderLeftColor);
+
+    var shadow = el("div", "frame-shadow");
+    put(shadow, T.l, T.t, T.w, T.h);
+    shadow.style.borderRadius = r + "px";
+    f.root.appendChild(shadow);
+    f.parts.push({ el: shadow, tile: WHOLE, full: frameT(F.l - T.l, F.t - T.t, F.w / T.w, F.h / T.h) });
+
+    /* the glass, clipped to the frame. Behind it, the page's own background, fixed to the screen
+       (and the room of the shelf page a roadmap card sat on). The tile's glass also saturates what
+       it sees a little; the copy leaves that out (filtering the whole background costs frames), a
+       difference of about 1% in tone. */
+    f.pane = el("div", "frame-pane");
+    put(f.pane, F.l, F.t, F.w, F.h);
+    f.clips.push({ el: f.pane, tile: "inset(" + (T.t + O) + "px " + (F.w - O - T.l - T.w) + "px " + (F.h - O - T.t - T.h) + "px " + (T.l + O) + "px round " + r + "px)",
+      full: "inset(0px 0px 0px 0px round " + r + "px)" });
+    f.behind = el("div", "frame-behind");
+    put(f.behind, O, O, vp.w, vp.h);
+    f.pane.appendChild(f.behind);
+    if (onRoom) {                                 /* the room of the shelf page the card sat on */
+      f.under = el("div", "frame-under");
+      put(f.under, 0, 0, vp.w, vp.h);
+      f.behind.appendChild(f.under);
+    }
+    function glass(k) {
+      var g = el("div", "frame-glass is-" + k);
+      put(g, 0, 0, F.w, F.h);
+      f.pane.appendChild(g);
+      f.parts.push({ el: g, tile: frameT(T.l + O, T.t + O, T.w / F.w, T.h / F.h), full: WHOLE });
+      return g;
+    }
+    f.glass = glass(kind);
+    if (roomKind !== kind) f.room = glass(roomKind); /* opening a roadmap's room from a shelf tile: one glass becomes the other */
+    f.root.appendChild(f.pane);
+
+    /* the rim, over the glass */
+    var onTile = rims(T, r), onFull = rims(F, r);
+    ["side", "top", "sheen"].forEach(function (k) {
+      var n = el("div", "frame-rim " + k);
+      f.root.appendChild(n);
+      f.clips.push({ el: n, tile: onTile[k], full: onFull[k] });
+    });
+
+    /* the edges move linearly with the fill's progress, so solve for each and take the last */
+    f.coverFor = function (span) {
+      function reach(from, to, at) { return from === to ? 1 : Math.min(1, Math.max(0, (at - from) / (to - from))); }
+      return Math.max(reach(T.t, F.t, -1), reach(T.t + T.h, F.t + F.h, vp.h + 1),
+        reach(T.l, F.l, Math.min(-1, span.left - r)), reach(T.l + T.w, F.l + F.w, Math.max(vp.w + 1, span.right + r)));
+    };
+    return f;
+  }
+
+  /* the tile's labels, on its glass: they slide out under its edges, the top ones up, the rest down */
+  function buildCopy(tile, R, vp, pane) {
+    var copy = tile.cloneNode(true);
+    copy.removeAttribute("href");
+    Object.assign(copy.style, {
+      position: "absolute", left: R.left + OUTSET + "px", top: R.top + OUTSET + "px", width: R.width + "px", height: R.height + "px",
+      margin: "0", background: "none", borderColor: "transparent", boxShadow: "none", backdropFilter: "none", webkitBackdropFilter: "none"
+    });
+    pane.appendChild(copy);
+    return Array.prototype.map.call(copy.children, function (n) {
+      var r = n.getBoundingClientRect();
+      return { el: n, dx: 0, dy: r.top + r.height / 2 < R.top + R.height / 2 ? -(r.bottom + 24) : vp.h - r.top + 24 };
+    });
+  }
+
+  function parse() {
+    var h = location.hash.replace(/^#\/?/, "").split("/");
+    if (h[0] === "shelf") {
+      var shelf = SHELVES.filter(function (s) { return String(s.n) === h[1]; })[0];
+      if (shelf) return { kind: "shelf", shelf: shelf, key: "#/shelf/" + shelf.n };
+    }
+    if (h[0] === "roadmap" && bySlug[h[1]] && !bySlug[h[1]].branch.comingSoon) {
+      return { kind: "roadmap", shelf: bySlug[h[1]].shelf, entry: bySlug[h[1]], key: "#/roadmap/" + h[1] };
+    }
+    return { kind: "library", key: "#/" };
+  }
+  function viewOf(r) { return document.getElementById(r.kind === "shelf" ? "view-branches" : r.kind === "roadmap" ? "view-roadmap" : "view-shelves"); }
+
+  /* which move takes you from one page to the other, and through which tile; other jumps (an edited
+     address, say) have none */
+  function planMove(a, b) {
+    if (a.kind === "library" && b.kind === "shelf") return { open: true, parent: a, child: b, tile: b.key };
+    if (a.kind === "shelf" && b.kind === "roadmap" && b.shelf === a.shelf) return { open: true, parent: a, child: b, tile: b.key };
+    if (a.kind === "shelf" && b.kind === "library") return { open: false, parent: b, child: a, tile: a.key };
+    if (a.kind === "roadmap" && b.kind === "shelf" && b.shelf === a.shelf) return { open: false, parent: b, child: a, tile: a.key };
+    if (a.kind === "roadmap" && b.kind === "library") return { open: false, parent: b, child: a, tile: "#/shelf/" + a.shelf.n };
+    return null;
+  }
+
+  /* the page's room: a shelf's page sits on its tile's glass, a roadmap on its card's */
+  function tones(shelf) {
+    var look = LOOK[shelf.n];
+    document.documentElement.style.setProperty("--room-a", look[1]);
+    document.documentElement.style.setProperty("--room-b", look[2]);
+  }
+  function setRoom(r) {
+    if (r.kind === "library") { delete document.documentElement.dataset.room; return; }
+    tones(r.shelf);
+    document.documentElement.dataset.room = r.kind === "shelf" ? "shelf" : "branch";
+  }
+  /* the header as the library and shelf pages show it: overall progress */
+  function overall(header) {
+    header.querySelector(".metric-value").textContent = done.size + (done.size === 1 ? " topic" : " topics");
+    header.querySelector(".metric-ring").style.setProperty("--p", String(Math.min(100, Math.round((done.size / TOTAL_IDS) * 100))));
+  }
+  function copyOf(n) {
+    var c = n.cloneNode(true);
+    c.querySelectorAll("[id]").forEach(function (x) { x.removeAttribute("id"); });
+    return c;
+  }
+
+  /* run a move; false if there is no tile on screen to move through */
+  function moveTo(p) {
+    var vp = viewport();
+    var parentView = viewOf(p.parent), childView = viewOf(p.child);
+    var header = camera.querySelector(".site-header"), footer = camera.querySelector(".site-footer");
+    var holder = parentView.parentNode, slot = parentView.nextSibling;
+    var tile, R, Y, inside;
+
+    if (p.open) {
+      tile = parentView.querySelector('a[href="' + p.tile + '"]');
+      R = tile && tile.getBoundingClientRect();
+      if (!R || !onScreen(R, vp)) return false;
+      Y = window.scrollY;
+    } else {
+      inside = halves(piecesOf(childView, header, footer), vp); /* measured where the page is now */
+      if (p.parent.kind === "shelf") renderBranches(p.parent.shelf); else renderShelves();
+      tile = parentView.querySelector('a[href="' + p.tile + '"]');
+      if (!tile) return false;
+      Y = scrolls[p.parent.key] || 0;
+    }
+
+    /* lift the outer page out of the flow, under the frame, with copies of the header and footer */
+    var headerCopy = copyOf(header), footerCopy = copyOf(footer);
+    if (!p.open) overall(headerCopy);
+    var under = el("div", "page-under"), inner = el("div", "page-under-inner"), body = el("div");
+    under.setAttribute("aria-hidden", "true");
+    under.inert = true;
+    put(under, 0, 0, vp.w, vp.h);
+    inner.appendChild(headerCopy);
+    body.appendChild(parentView);
+    inner.appendChild(body);
+    inner.appendChild(footerCopy);
+    under.appendChild(inner);
+    document.body.insertBefore(under, camera);
+    parentView.hidden = false;
+    inner.style.top = -Y + "px";
+    if (!p.open) {                                 /* going back: the place it was left, with the tile in view */
+      var maxY = Math.max(0, inner.offsetHeight - vp.h);
+      Y = Math.min(Y, maxY);
+      inner.style.top = -Y + "px";
+      R = tile.getBoundingClientRect();
+      if (R.top < 0 || R.bottom > vp.h) {
+        Y = Math.round(Math.max(0, Math.min(maxY, Y + R.top + R.height / 2 - vp.h / 2)));
+        inner.style.top = -Y + "px";
+      }
+      R = tile.getBoundingClientRect();
+    }
+    var outer = around(piecesOf(parentView, headerCopy, footerCopy).filter(function (n) { return n !== tile.closest("li"); })
+      .concat(Array.prototype.slice.call(tile.closest("li").querySelectorAll(".shelf-meta"))), R, vp);
+
+    tones(p.child.shelf);
+    /* opening: the page inside is drawn once the move is under way (see arrive); until then the
+       real header and footer, which belong to it, are hidden, their copies showing in their place */
+    if (p.open) camera.style.visibility = "hidden";
+    else setRoom(p.parent);                        /* behind the full frame, so not seen yet */
+
+    var kind = tile.classList.contains("shelf-canvas") ? "shelf" : "branch";
+    var frame = buildFrame(tile, R, vp, kind, p.child.kind === "shelf" ? "shelf" : "branch", p.parent.kind === "shelf");
+    document.body.appendChild(frame.root);
+    var slips = buildCopy(tile, R, vp, frame.pane);
+    tile.style.visibility = "hidden";
+
+    var moving = outer.concat(slips, inside ? inside.moves : []);
+    moving.forEach(function (m) { m.el.style.willChange = "transform"; });
+    document.documentElement.classList.add("page-moving");
+
+    var fx = move = { p: p, anims: [], under: under, frame: frame.root, tile: tile, view: parentView, holder: holder, slot: slot, Y: Y, moving: moving };
+    var A = fx.anims, still = "translate(0px, 0px)";
+    function frameTo(part, open, held) {
+      frame.parts.forEach(function (f) { run(A, f.el, [{ transform: open ? f.tile : f.full }, { transform: open ? f.full : f.tile }], part, held); });
+      frame.clips.forEach(function (f) { run(A, f.el, [{ clipPath: open ? f.tile : f.full }, { clipPath: open ? f.full : f.tile }], part, held); });
+      /* what the frame stands on, and its glass, become the next page's room as it fills */
+      if (frame.under) run(A, frame.under, [{ opacity: open ? 1 : 0 }, { opacity: open ? 0 : 1 }], part, held);
+      if (frame.room) {
+        run(A, frame.glass, [{ opacity: open ? 1 : 0 }, { opacity: open ? 0 : 1 }], part, held);
+        run(A, frame.room, [{ opacity: open ? 0 : 1 }, { opacity: open ? 1 : 0 }], part, held);
+      }
+    }
+    /* Nothing finishes before the whole move does: whatever is done sooner holds its end state
+       until then (run's `until`). When an animation finishes, Chrome takes its layer apart, and doing
+       that mid-move costs frames; it also stops running the frame's clip on the compositor for a
+       frame, so the glass would lag its rim. */
+    if (p.open) {
+      var held = { until: OPEN.fill[0] + OPEN.fill[1] + OPEN.close[1], fill: "both" };
+      outer.forEach(function (m) { run(A, m.el, [{ transform: still }, { transform: shift(m.dx, m.dy) }], OPEN.part, held); });
+      slips.forEach(function (m) { run(A, m.el, [{ transform: still }, { transform: shift(m.dx, m.dy) }], OPEN.slip, held); });
+      frameTo(OPEN.fill, true, held);
+      together(A, fx, function () { whenReady(fx, frame, childView, header, footer, vp); }).catch(function () { /* cut short */ });
+      return true;
+    } else {
+      /* the frame starts shrinking so that its rim comes on screen just as the page has left it */
+      var gone = BACK.part[0] + BACK.part[1] * curve(BACK.part[2]).when(inside.gone);
+      var from = Math.max(0, gone - BACK.shrink[1] * curve(BACK.shrink[2]).when(1 - frame.coverFor(inside)));
+      var lands = from + BACK.shrink[1], end = { until: lands, fill: "both" };
+      inside.moves.forEach(function (m) { run(A, m.el, [{ transform: still }, { transform: shift(m.dx, m.dy) }], BACK.part, end); });
+      frameTo([from, BACK.shrink[1], BACK.shrink[2]], false, end);
+      /* in step with the frame, so nothing coming back ever reaches the frame before it has shrunk past */
+      outer.forEach(function (m) {
+        run(A, m.el, [{ transform: shift(m.dx, m.dy) }, { transform: still }], [from, BACK.shrink[1], BACK.shrink[2]], end);
+      });
+      slips.forEach(function (m) {
+        run(A, m.el, [{ transform: shift(m.dx, m.dy) }, { transform: still }], [lands - BACK.slip[1], BACK.slip[1], BACK.slip[2]], end);
+      });
+    }
+    together(A, fx).then(function () {
+      if (move === fx) settle(fx);
+    }, function () { /* cancelled by another route change */ });
+    return true;
+  }
+
+  /* ---------- waiting for the next page ----------
+     The mock has every page on hand, so pages open at once. A real site may wait on the network:
+     then the page closes in at once all the same, but as empty glass in its own shapes (sketch*),
+     each piece running a shimmer that cascades down the page; what the tile already told us (the
+     header, breadcrumb and title) is real from the start. Once the page has arrived, it fills the
+     placeholders in place (fillInPlace). Going back is never slowed: that page is still on hand.
+     To see it here, add ?slow=3000 to the address: every page opened then takes that many ms. */
+  var SLOW = Math.max(0, parseInt(new URLSearchParams(location.search).get("slow"), 10) || 0);
+  var FILL = {
+    drop: [0, 200, "cubic-bezier(0.4, 0, 0.7, 0.2)"], /* placeholders with no real piece, out */
+    rise: [0, 380, "cubic-bezier(0.2, 0.7, 0.3, 1)"], /* real pieces with no placeholder, in */
+    stagger: [30, 120]                                /* per piece, and the most in total */
+  };
+  var FILL_IN = {
+    out:   [0, 180, "cubic-bezier(0.4, 0, 0.7, 0.2)"],  /* the bars roll up and out of each card's top edge */
+    in:    [60, 340, "cubic-bezier(0.2, 0.7, 0.3, 1)"], /* its real content rolls up in from below */
+    grow:  [0, 380, "cubic-bezier(0.3, 0, 0.1, 1)"],    /* and the card takes its real height */
+    stagger: [25, 100],                                  /* per line inside a card, and the most */
+    cards: [20, 120]                                     /* per card down the page, and the most */
+  };
+  function whenReady(fx, frame, view, header, footer, vp) {
+    if (move !== fx) return;
+    arrive(fx, frame, view, header, footer, vp, SLOW > 0);
+    if (SLOW) fillLater(fx.p.child, SLOW);         /* "the page has arrived" */
+  }
+
+  /* placeholders: the page's own shapes, empty */
+  function sk(cls) { return el("span", "sk" + (cls ? " " + cls : "")); }
+  function sketchBranches(shelf) {
+    var look = LOOK[shelf.n], list = document.getElementById("branch-list");
+    branchesHead(shelf);
+    list.textContent = "";
+    shelf.branches.forEach(function (b, i) {
+      var li = el("li"), card = el("div", "branch-card is-sketch"), foot = el("div", "branch-foot");
+      card.style.setProperty("--a", look[1]);
+      card.style.setProperty("--b", look[2]);
+      card.style.setProperty("--sk-delay", (i * 0.09).toFixed(2) + "s");
+      ["sk-chip", "sk-title", "sk-line", "sk-line sk-short"].forEach(function (c) { card.appendChild(sk(c)); });
+      foot.appendChild(sk("sk-bar"));
+      foot.appendChild(sk("sk-count"));
+      card.appendChild(foot);
+      li.appendChild(card);
+      list.appendChild(li);
+    });
+  }
+  function sketchRoadmap(entry) {
+    var view = document.getElementById("view-roadmap");
+    unsketch();
+    roadmapHead(entry);
+    view.classList.add("is-sketch");
+    var why = el("div", "why-sketch");
+    why.appendChild(sk("sk-why"));
+    view.querySelector(".why").after(why);
+    var stage = el("div", "stage-sketch"), row = el("div", "sk-toolbar"), legend = el("div", "sk-legend");
+    ["sk-pill", "sk-pill sk-wide", "sk-gap", "sk-pill sk-wide", "sk-pill"].forEach(function (c) { row.appendChild(c === "sk-gap" ? el("span", c) : sk(c)); });
+    stage.appendChild(row);
+    stage.appendChild(sk("sk-progress"));
+    for (var i = 0; i < 8; i++) legend.appendChild(sk());
+    stage.appendChild(legend);
+    var flow = el("div", "flow"), turn = 0, delay = 0;
+    for (var st = 0; st < 2; st++) {
+      var section = el("div", "stage"), label = el("div", "stage-label");
+      label.appendChild(sk());
+      section.appendChild(label);
+      for (var b = 0; b < 2; b++) {
+        var r = el("div", "row"), node = el("div", "node is-sketch"), badges = el("div", "sk-badges");
+        node.style.setProperty("--sk-delay", (delay += 0.09).toFixed(2) + "s");
+        ["sk-head", "sk-line", "sk-line sk-short"].forEach(function (c) { node.appendChild(sk(c)); });
+        badges.appendChild(sk());
+        badges.appendChild(sk("sk-wide"));
+        node.appendChild(badges);
+        r.appendChild(node);
+        (PHONE.matches ? ["left", "right"] : [turn++ % 2 ? "left" : "right"]).forEach(function (side) {
+          var ul = el("ul", "children is-sketch side-" + side);
+          ul.style.setProperty("--sk-delay", (delay + 0.05).toFixed(2) + "s");
+          for (var k = 0; k < 4; k++) { var li = el("li", "child"); li.appendChild(sk()); li.appendChild(el("i", "dot sk-dot")); ul.appendChild(li); }
+          r.appendChild(ul);
+        });
+        section.appendChild(r);
+      }
+      flow.appendChild(section);
+    }
+    stage.appendChild(flow);
+    view.querySelector(".roadmap-stage").prepend(stage);
+    paint();
+  }
+  function unsketch() {
+    var view = document.getElementById("view-roadmap");
+    view.classList.remove("is-sketch");
+    view.querySelectorAll(".why-sketch, .stage-sketch").forEach(function (n) { n.remove(); });
+  }
+
+  var filling = null;
+  function fillLater(r, delay) {
+    var f = filling = { r: r, anims: [], moved: [], undo: [] };
+    f.timer = setTimeout(function () { fillIn(f); }, delay);
+  }
+  function fillIn(f) {
+    if (filling !== f) return;
+    if (move) { f.timer = setTimeout(function () { fillIn(f); }, 100); return; } /* still landing */
+    fillInPlace(f);
+  }
+  /* the page has arrived, and fills its placeholders in place. Each placeholder is
+     paired with the real piece that takes its place (the n-th card with the n-th card, the n-th
+     block with the n-th block, and so on). The real page is drawn with each of those pieces held at
+     its placeholder's height, so at first it lies exactly where the placeholders were. A copy of
+     the placeholder's bars sits in it; then, clipped by the piece's top and bottom edges, the bars
+     roll up and out, the real content rolls up in, a line at a time, and the piece grows to its
+     real height, the pieces below making way. Real pieces with no placeholder on screen rise in
+     from below (FILL.rise); placeholders with no real piece drop out (FILL.drop). Growing is a change of
+     layout, so it runs on the main thread, alongside. */
+  var PAIRS = {
+    shelf: [[".branch-card.is-sketch", ".branch-list .branch-card"]],
+    roadmap: [[".why-sketch", ".why"], [".sk-toolbar", ".roadmap-stage > .toolbar:not(:has(.progress))"], [".sk-progress", ".roadmap-stage > .toolbar:has(.progress)"],
+      [".sk-legend", ".roadmap-stage > .legend"], [".stage-sketch .stage-label", "#flow .stage-label"], [".node.is-sketch", "#flow .node"], [".children.is-sketch", "#flow .children"]]
+  };
+  function fillInPlace(f) {
+    var vp = viewport(), view = viewOf(f.r), A = f.anims, still = "translate(0px, 0px)";
+    var kinds = PAIRS[f.r.kind], old = [], oldOn = [];
+    view.classList.add("sk-still");                /* the shimmer holds still from here */
+    kinds.forEach(function (k, i) {
+      old[i] = Array.prototype.map.call(view.querySelectorAll(k[0]), function (n) {
+        var r = n.getBoundingClientRect(), g = n.cloneNode(true);
+        g.classList.add("sk-ghost");
+        if (/branch-card|node|children|stage-label/.test(n.className)) g.classList.add("sk-ghost-frame");
+        Object.assign(g.style, { position: "absolute", left: "0px", top: "0px", width: r.width + "px", height: r.height + "px", margin: "0px" });
+        return { ghost: g, rect: r, on: onScreen(r, vp) };
+      });
+    });
+    if (f.r.kind === "shelf") { renderBranches(f.r.shelf); paint(); } else renderRoadmap(f.r.entry);
+    f.rendered = true;
+    document.documentElement.classList.add("page-filling");
+    var held = [], card = 0, rest = [];
+    kinds.forEach(function (k, i) {
+      var real = view.querySelectorAll(k[1]);
+      Array.prototype.forEach.call(real, function (n, j) {
+        var o = old[i][j];
+        if (!o) { rest.push(n); return; }
+        held.push({ el: n, o: o, h: n.getBoundingClientRect().height }); /* its real height, measured before holding it */
+      });
+      old[i].slice(real.length).forEach(function (o) { if (o.on) oldOn.push(o); });
+    });
+    held.forEach(function (p) {                  /* hold every pair at its placeholder's height first, so the page lies as before */
+      var n = p.el, s = n.style;
+      f.undo.push([n, s.cssText]);
+      if (getComputedStyle(n).position === "static") s.position = "relative";
+      s.height = p.o.rect.height + "px";
+      s.clipPath = "inset(0px -400px 0px -400px)"; /* top and bottom only: a topic card's dotted branch reaches sideways */
+      n.appendChild(p.o.ghost);
+    });
+    var i = 0;
+    held.forEach(function (p) {
+      var n = p.el;
+      if (!onScreen(n.getBoundingClientRect(), vp)) return;
+      var lag = Math.min(card++ * FILL_IN.cards[0], FILL_IN.cards[1]), h0 = p.o.rect.height;
+      run(A, p.o.ghost, [{ transform: still }, { transform: shift(0, -h0 - 8) }], FILL_IN.out, { lag: lag });
+      Array.prototype.filter.call(n.children, function (c) { return c !== p.o.ghost; }).forEach(function (c, k) {
+        c.style.willChange = "transform"; f.moved.push(c);
+        run(A, c, [{ transform: shift(0, h0 + 8) }, { transform: still }], FILL_IN.in, { lag: lag + Math.min(k * FILL_IN.stagger[0], FILL_IN.stagger[1]), fill: "both" });
+      });
+      if (Math.abs(p.h - h0) > 0.5) run(A, n, [{ height: h0 + "px" }, { height: p.h + "px" }], FILL_IN.grow, { lag: lag, fill: "both" });
+    });
+    /* real pieces with no placeholder that show: they rise in from below */
+    var top = vp.h, up = rest.filter(function (n) { var r = n.getBoundingClientRect(); if (onScreen(r, vp)) { top = Math.min(top, Math.max(0, r.top)); return true; } });
+    up.forEach(function (n, k) {
+      n.style.willChange = "transform"; f.moved.push(n);
+      run(A, n, [{ transform: shift(0, vp.h - top + 40) }, { transform: still }], FILL.rise, { lag: Math.min(k * FILL.stagger[0], FILL.stagger[1]), fill: "both" });
+    });
+    /* placeholders with no real piece that showed: copies drop out where they were */
+    oldOn.forEach(function (o) {
+      var g = o.ghost;
+      g.classList.remove("sk-ghost-frame");
+      Object.assign(g.style, { position: "fixed", left: o.rect.left + "px", top: o.rect.top + "px", zIndex: "5" });
+      document.body.appendChild(g);
+      f.undo.push([g, null]);
+      run(A, g, [{ transform: still }, { transform: shift(0, vp.h - o.rect.top + 40) }], FILL.drop);
+    });
+    together(A, f).then(function () {
+      if (filling === f) endFill(f);
+    }, function () { /* cut short */ });
+  }
+
+  /* done, or cut short by a route change: whatever is showing (placeholders, or the page) stays */
+  function endFill(f) {
+    clearTimeout(f.timer);
+    f.anims.forEach(function (a) { a.cancel(); });
+    f.undo.forEach(function (u) {                  /* the in-place pieces go back to themselves */
+      if (u[1] === null) { u[0].remove(); return; }
+      u[0].style.cssText = u[1];
+      u[0].querySelectorAll(":scope > .sk-ghost").forEach(function (g) { g.remove(); });
+    });
+    f.moved.forEach(function (n) { n.style.willChange = ""; });
+    viewOf(f.r).classList.remove("sk-still");
+    document.documentElement.classList.remove("page-filling");
+    filling = null;
+  }
+  /* opening, once the parting and the fill are running on their own: draw the page inside (a
+     roadmap takes a while, which would otherwise hold up the first frame), hidden above and below
+     the screen, and start it closing in on the same clock, so that its first pixels show just as
+     the frame holds the screen. If drawing it took longer than that, it starts at once. */
+  function arrive(fx, frame, view, header, footer, vp, sketch) {
+    present(fx.p.child, sketch);
+    fx.view.hidden = false;                        /* present() hid the page being left */
+    fx.arrived = true;
+    var inside = halves(piecesOf(view, header, footer), vp), still = "translate(0px, 0px)", C = [];
+    var at = Math.max(OPEN.fill[0], OPEN.fill[0] + OPEN.fill[1] * curve(OPEN.fill[2]).when(frame.coverFor(inside)) - OPEN.close[1] * curve(OPEN.close[2]).when(inside.seen));
+    inside.moves.forEach(function (m) {
+      m.el.style.willChange = "transform";
+      run(C, m.el, [{ transform: shift(m.dx, m.dy) }, { transform: still }], [at, OPEN.close[1], OPEN.close[2]], { fill: "both" });
+    });
+    var start = Math.max(fx.anims[0].startTime, document.timeline.currentTime - at);
+    C.forEach(function (a) { a.startTime = start; });
+    camera.style.visibility = "";
+    fx.moving = fx.moving.concat(inside.moves);
+    fx.anims = fx.anims.concat(C);
+    Promise.all(fx.anims.map(function (a) { return a.finished; })).then(function () {
+      if (move === fx) settle(fx);
+    }, function () { /* cancelled by another route change */ });
+  }
+
+  /* the move is over (or cut short by another route change): commit its end state at once */
+  function settle(fx) {
+    var p = fx.p;
+    fx.anims.forEach(function (a) { a.cancel(); });
+    fx.moving.forEach(function (m) { m.el.style.willChange = ""; });
+    fx.tile.style.visibility = "";
+    fx.holder.insertBefore(fx.view, fx.slot);
+    fx.under.remove();
+    fx.frame.remove();
+    if (p.open) {
+      if (!fx.arrived) present(p.child);
+      camera.style.visibility = "";
+      fx.view.hidden = true;
+      setRoom(p.child);
+    } else {
+      viewOf(p.child).hidden = true;
+      fx.view.hidden = false;
+      if (p.parent.kind === "library") current = null;
+      paint();
+      window.scrollTo(0, fx.Y);
+    }
+    document.documentElement.classList.remove("page-moving");
+    move = null;
+    if (!p.open) fx.tile.focus({ preventScroll: true });
+  }
+
+  /* ---------- routing: #/  ·  #/shelf/N  ·  #/roadmap/slug ---------- */
+  function show(id) {
+    ["view-shelves", "view-branches", "view-roadmap"].forEach(function (v) {
+      document.getElementById(v).hidden = v !== id;
+    });
+    window.scrollTo(0, 0);
+  }
+  /* draw a page at once */
+  function present(r, sketch) {
+    if (r.kind === "shelf") { (sketch ? sketchBranches : renderBranches)(r.shelf); show("view-branches"); paint(); }
+    else if (r.kind === "roadmap") { show("view-roadmap"); (sketch ? sketchRoadmap : renderRoadmap)(r.entry); }
+    else { current = null; renderShelves(); show("view-shelves"); paint(); }
+  }
+  function route() {
+    resetZoom();
+    if (move) settle(move);                        /* a move still running jumps to its end */
+    if (filling) endFill(filling);                 /* and placeholders waiting for their page stay as they are */
+    var next = parse(), prev = shown;
+    shown = next;
+    if (prev) scrolls[prev.key] = window.scrollY;
+    var p = prev && planMove(prev, next);
+    if (p && !REDUCED.matches && moveTo(p)) return;
+    present(next);
+    setRoom(next);
+    if (p && !p.open) window.scrollTo(0, scrolls[next.key] || 0); /* back without motion keeps the place too */
+  }
+
+  /* ---------- events ---------- */
+  document.getElementById("flow").addEventListener("change", function (e) {
+    var id = e.target.dataset && e.target.dataset.id;
+    if (!id) return;
+    if (e.target.checked) done.add(id); else done.delete(id);
+    save();
+    paint();
+  });
+  document.getElementById("show-optional").addEventListener("change", function (e) {
+    document.getElementById("flow").classList.toggle("hide-optional", !e.target.checked);
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    if (!current) return;
+    current.branch.stages.forEach(function (st) {
+      st[1].forEach(function (b) { done.delete(b[0]); b[5].forEach(function (s) { done.delete(s[0]); }); });
+    });
+    save();
+    paint();
+  });
+  /* jump (no smooth scrolling) to the first counted block not yet done */
+  document.getElementById("continue").addEventListener("click", function () {
+    var rows = document.querySelectorAll("#flow .row:not(.type-optional)");
+    for (var i = 0; i < rows.length; i++) {
+      if (!done.has(rows[i].dataset.id)) {
+        rows[i].scrollIntoView({ block: "center" });
+        var input = rows[i].querySelector(".node input");
+        if (input) input.focus({ preventScroll: true });
+        return;
+      }
+    }
+  });
+  window.addEventListener("hashchange", route);
+  /* the moves put each page back where it was left; the browser's own restoring would scroll the
+     page being left before it moves */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  /* two-finger swipes on a trackpad. Safari answers a sideways swipe with its own picture of the last
+     page sliding across, then plays the move as well. It only does that when the page leaves the
+     gesture alone, so the page takes it: a sideways wheel gesture that nothing under the pointer can
+     scroll goes back (or forward) once it has travelled SWIPE px, and the move plays as for the
+     browser's own buttons. After a swipe the trackpad keeps sending momentum steps that die away,
+     so the next swipe cannot wait for a pause: it is told apart by its direction, or, the same way,
+     by steps that grow again after nearly stopping (to 2px, or 10% of the last swipe's fastest).
+     Momentum dies away like that, and a new swipe cutting it short starts that small; one long
+     swipe speeds up and slows down as it goes, but does not stop. */
+  var SWIPE = 120;
+  var swipe = { x: 0, done: false, at: 0, peak: 0, low: 0, timer: 0 };
+  function scrollsSideways(n, dx) {
+    for (; n && n.nodeType === 1 && n !== document.documentElement; n = n.parentElement) {
+      var ox = getComputedStyle(n).overflowX;
+      if ((ox === "auto" || ox === "scroll") && n.scrollWidth > n.clientWidth &&
+          (dx < 0 ? n.scrollLeft > 0 : n.scrollLeft + n.clientWidth < n.scrollWidth)) return true;
+    }
+    return false;
+  }
+  window.addEventListener("wheel", function (e) {
+    /* ctrl is a pinch, shift turns a mouse wheel sideways; neither is a swipe */
+    if (e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) <= 2 * Math.abs(e.deltaY)) return;
+    if (scrollsSideways(e.target, e.deltaX)) return;
+    e.preventDefault();
+    clearTimeout(swipe.timer);                     /* the gesture, momentum included, ends after a pause */
+    swipe.timer = setTimeout(function () { swipe.x = 0; swipe.done = false; }, 200);
+    var step = Math.abs(e.deltaX);
+    if (swipe.done) {
+      var dying = swipe.low <= Math.max(2, swipe.peak * 0.1);
+      if ((e.deltaX < 0) !== (swipe.x < 0) || (dying && step > 2 * swipe.low + 6 && e.timeStamp - swipe.at > 150)) {
+        swipe.x = 0; swipe.done = false;           /* fingers again */
+      } else {
+        if (dying) swipe.low = Math.min(swipe.low, step);
+        else { swipe.peak = Math.max(swipe.peak, step); swipe.low = step; }
+        return;
+      }
+    }
+    swipe.x += e.deltaX;
+    if (Math.abs(swipe.x) < SWIPE) return;
+    swipe.done = true;                             /* once per gesture */
+    swipe.at = e.timeStamp; swipe.peak = swipe.low = step;
+    if (swipe.x < 0) history.back(); else history.forward();
+  }, { passive: false });
+
+  /* light (Stone) is the default; dark (Graphite) is remembered once chosen */
+  var themeBtn = document.getElementById("theme-toggle");
+  function labelTheme() {
+    themeBtn.setAttribute("aria-label", document.documentElement.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  }
+  themeBtn.addEventListener("click", function () {
+    var dark = document.documentElement.dataset.theme !== "dark";
+    if (dark) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem("compilepaths-theme", dark ? "dark" : "light"); } catch (e) { /* storage blocked: this visit only */ }
+    labelTheme();
+  });
+  labelTheme();
+
+  document.getElementById("header-counts").textContent = SHELVES.length + " shelves · " + liveCount + " roadmaps";
+  document.getElementById("header-ids").textContent = TOTAL_IDS.toLocaleString("en-IN") + " tracked topics, one progress";
+  route();
+})();
+</script>
+</body>
+</html>

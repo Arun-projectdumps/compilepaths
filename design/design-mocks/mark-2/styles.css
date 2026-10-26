@@ -1,0 +1,899 @@
+/* CompilePaths · mark-2
+   Frosted glass over soft light, in two themes:
+     Stone     (default, light)  milky glass on soft stone, lit by pale stone, sage and teal-grey; pine accent
+     Graphite  (dark)            smoky neutral glass on near-black, lit by two soft grey pools; sage accent
+   One material everywhere, in three thicknesses: parent blocks are the thickest pane, topic cards
+   and tiles a step thinner, controls the thinnest. The accent is used only for progress and for
+   things that are done. No gradient text, no coloured glows, no blue or violet.
+   Every colour lives in the theme tokens below; the rules only use tokens.
+   No animation or transition anywhere except moving between pages and zooming into a topic card,
+   and only on request. */
+
+/* ---------------------------------------------------------------- Stone: the default, light */
+:root {
+  color-scheme: light;
+
+  --canvas: #e3e1dc;
+  /* the lights behind the glass: a few soft, separate pools of colour, fixed to the screen, so the
+     glass picks up different tones as it scrolls past them */
+  --lights:
+    radial-gradient(760px 620px at 4% 4%, rgba(168, 172, 164, 0.45), transparent 66%),
+    radial-gradient(680px 620px at 96% 22%, rgba(159, 176, 154, 0.55), transparent 66%),
+    radial-gradient(560px 480px at 34% 62%, rgba(208, 204, 192, 0.55), transparent 66%),
+    radial-gradient(860px 640px at 60% 104%, rgba(140, 160, 150, 0.45), transparent 66%);
+
+  --text-strong: #191714;
+  --text: #2a2723;
+  --text-soft: #5d574f;          /* descriptions */
+  --text-muted: #6b655c;
+  --text-faint: #9a9388;
+
+  --accent: #2f5d4a;             /* pine */
+  --accent-rgb: 47 93 74;
+  --accent-hover: #386c57;
+  --accent-ink: #f4f1ea;         /* text and ticks on the accent */
+  --shared: #6f6a5f;             /* ↔ counts */
+  --alt: #6f8c74;                /* "alternative" dots */
+  --choice: #7d8a5a;
+  --project: #8a7568;
+  --on-label: #ffffff;           /* text on the Pick one and Project badges */
+  --core-bg: #1d1b18;
+  --core-fg: #f4f1ea;
+
+  /* glass */
+  --glass: rgba(255, 255, 255, 0.42);
+  --glass-thin: rgba(255, 255, 255, 0.50);
+  --glass-hover: rgba(255, 255, 255, 0.66);
+  --glass-thick: linear-gradient(165deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.44) 60%, rgba(255, 255, 255, 0.38) 100%);
+  --glass-landed: rgba(255, 255, 255, 0.58);
+  --glass-optional: rgba(255, 255, 255, 0.26);
+  --chip: rgba(255, 255, 255, 0.52);
+  --chip-edge: rgba(255, 255, 255, 0.80);
+  --edge: rgba(255, 255, 255, 0.70);
+  --edge-top: rgba(255, 255, 255, 0.95);   /* light from above */
+  --edge-hover: rgba(255, 255, 255, 0.95);
+  --sheen-color: rgba(255, 255, 255, 0.80);
+  --sheen: inset 0 1px 0 var(--sheen-color);
+  --reflection: linear-gradient(150deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 42%); /* light catching the pane's top-left */
+  --blur: blur(24px) saturate(110%);
+  --shadow-pane: 0 24px 48px -26px rgba(40, 42, 40, 0.30), 0 2px 6px rgba(40, 42, 40, 0.07);
+  --shadow-card: 0 16px 32px -20px rgba(40, 42, 40, 0.26), 0 1px 3px rgba(40, 42, 40, 0.05);
+  --shadow-control: 0 6px 16px -10px rgba(40, 42, 40, 0.26);
+  --shadow-landed: 0 40px 80px -30px rgba(40, 42, 40, 0.40), 0 4px 12px rgba(40, 42, 40, 0.09);
+  --line: 36 36 33;              /* spine, hairlines and outlines, as an rgb triplet */
+  --well: rgba(40, 40, 36, 0.08);          /* recessed: troughs, unticked boxes, toggle tracks */
+  --panel: rgba(255, 255, 255, 0.18);
+  --panel-edge: rgba(255, 255, 255, 0.55);
+  --pill: rgba(255, 255, 255, 0.55);       /* stage markers */
+  --ring-hole: #efebe4;
+  --knob: #ffffff;
+  --glyph: rgba(42, 39, 35, 0.62);
+  --shade: rgba(40, 40, 36, 0.06);         /* the shadow each half of the page casts while it parts; faint, as dark shadows look dirty on light */
+  --menu: #f4f1ea;
+  --sketch: rgb(36 36 33 / 0.07);          /* placeholders, while a page loads */
+  --shimmer: rgba(255, 255, 255, 0.55);    /* the light that sweeps across them */
+
+  --radius-canvas: 20px;
+  --radius-node: 16px;
+  --radius-control: 11px;
+
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* rooms: a shelf's page is drawn inside its tile, and a roadmap inside its roadmap card, so the
+     tile's glass, at the size of the screen, is that page's background. These two copy the glass of
+     .shelf-canvas and .branch-card exactly (keep them in step); --room-a and --room-b are the
+     shelf's two tones, set by the script */
+  --room-a: transparent;
+  --room-b: transparent;
+  --shelf-glass:
+    var(--reflection),
+    radial-gradient(120% 95% at 0% 100%, var(--room-a), transparent 62%),
+    radial-gradient(90% 80% at 100% 0%, var(--room-b), transparent 65%);
+  --branch-glass:
+    var(--reflection),
+    radial-gradient(110% 120% at 0% 120%, var(--room-a), transparent 60%),
+    radial-gradient(80% 100% at 100% 0%, var(--room-b), transparent 65%);
+  --page-room: none;
+}
+:root:not([data-theme="dark"]) {
+  --shelf-glass:
+    var(--reflection),
+    radial-gradient(120% 95% at 0% 100%, var(--room-a), transparent 62%),
+    radial-gradient(120% 95% at 0% 100%, var(--room-a), transparent 62%),
+    radial-gradient(90% 80% at 100% 0%, var(--room-b), transparent 65%),
+    radial-gradient(90% 80% at 100% 0%, var(--room-b), transparent 65%);
+}
+:root[data-room="shelf"] { --page-room: var(--shelf-glass), linear-gradient(var(--glass), var(--glass)); }
+:root[data-room="branch"] { --page-room: var(--branch-glass), linear-gradient(var(--glass), var(--glass)); }
+
+/* ---------------------------------------------------------------- Graphite: the dark theme */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: #08090a;
+  /* two distinct neutral pools with dark space between, so the glass clearly picks up light */
+  --lights:
+    radial-gradient(900px 640px at 18% -8%, rgba(205, 208, 214, 0.55), transparent 68%),
+    radial-gradient(820px 640px at 100% 100%, rgba(165, 170, 178, 0.50), transparent 68%);
+
+  --text-strong: #e4e4e1;
+  --text: #b9babd;
+  --text-soft: #b9babd;
+  --text-muted: #9a9ca0;
+  --text-faint: #9a9ca0;
+
+  --accent: #8cc4a2;
+  --accent-rgb: 140 196 162;
+  --accent-hover: #a6d4b8;
+  --accent-ink: #111214;
+  --shared: #b9bcc2;
+  --alt: #9aa39b;
+  --choice: #a3a89a;
+  --project: #c98f73;
+  --on-label: #111214;
+  --core-bg: #f4f4f2;
+  --core-fg: #101113;
+
+  /* depth comes from each glass level being a step lighter, not from bright outlines */
+  --glass: rgba(255, 255, 255, 0.11);
+  --glass-thin: rgba(255, 255, 255, 0.14);
+  --glass-hover: rgba(255, 255, 255, 0.18);
+  --glass-thick: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --glass-landed: rgba(255, 255, 255, 0.14);
+  --glass-optional: rgba(255, 255, 255, 0.035);
+  --chip: rgba(255, 255, 255, 0.10);
+  --chip-edge: rgba(255, 255, 255, 0.16);
+  --edge: rgba(255, 255, 255, 0.03);
+  --edge-top: rgba(255, 255, 255, 0.05);
+  --edge-hover: rgba(255, 255, 255, 0.14);
+  --sheen-color: rgba(255, 255, 255, 0.04);
+  --sheen: inset 0 1px 0 var(--sheen-color);
+  --reflection: linear-gradient(150deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 40%);
+  --blur: blur(24px) saturate(120%);
+  --shadow-pane: 0 12px 32px -20px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 10px 24px -18px rgba(0, 0, 0, 0.30);
+  --shadow-control: 0 4px 10px -8px rgba(0, 0, 0, 0.30);
+  --shadow-landed: 0 24px 56px -28px rgba(0, 0, 0, 0.45);
+  --line: 255 255 255;
+  --well: rgba(0, 0, 0, 0.35);
+  --panel: rgba(255, 255, 255, 0.025);
+  --panel-edge: rgba(255, 255, 255, 0.08);
+  --pill: rgba(28, 29, 32, 0.55);
+  --ring-hole: #1b1c1f;
+  --knob: #d6d6d2;
+  --glyph: rgba(255, 255, 255, 0.72);
+  --shade: rgba(0, 0, 0, 0.45);
+  --menu: #1b1c1f;
+  --sketch: rgba(255, 255, 255, 0.06);
+  --shimmer: rgba(255, 255, 255, 0.13);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--canvas);
+  background-image: var(--page-room), var(--lights);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------------------------------------------------------------- header */
+
+.site-header { padding: 36px 0 28px; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+.brand { display: flex; flex-direction: column; gap: 4px; }
+.brand-title {
+  margin: 0;
+  font-size: clamp(30px, 4.2vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text-strong);
+}
+.brand-title .accent { color: var(--accent); }
+.brand-tagline { margin: 0; color: var(--text-muted); font-size: 15px; }
+
+.header-side { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.header-info { text-align: right; color: var(--text-muted); font-size: 13px; line-height: 1.45; }
+.header-info strong { color: var(--text); font-weight: 600; }
+
+.metric-pill {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 999px;
+  background: var(--glass);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--edge);
+  border-top-color: var(--edge-top);
+  box-shadow: var(--shadow-control), var(--sheen);
+}
+.metric-ring {
+  --p: 0;
+  width: 34px; height: 34px; border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--ring-hole) 74%, transparent 76% 100%),
+    conic-gradient(var(--accent) calc(var(--p) * 1%), rgb(var(--line) / 0.12) 0);
+}
+.metric-text { display: flex; flex-direction: column; line-height: 1.15; }
+.metric-value { font-size: 16px; font-weight: 700; color: var(--text-strong); font-variant-numeric: tabular-nums; }
+.metric-label { font-size: 11px; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* light / dark switch: a round glass control showing the theme you would switch to */
+.theme-toggle { width: 42px; height: 42px; padding: 0; justify-content: center; border-radius: 999px; }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .i-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+
+/* ---------------------------------------------------------------- section titles */
+
+.section { padding: 28px 0 40px; }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.section-title { margin: 0; font-size: 22px; font-weight: 700; color: var(--text-strong); letter-spacing: -0.01em; }
+.section-sub { margin: 4px 0 0; color: var(--text-muted); font-size: 14px; }
+.shared-mark { color: var(--shared); }
+
+/* ---------------------------------------------------------------- the library: one glass tile per shelf */
+
+.catalog-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 28px 20px;
+}
+.shelf { display: flex; flex-direction: column; gap: 12px; }
+
+/* each shelf is lit from inside by its own two earth tones (--a, --b, set inline) */
+.shelf-canvas {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-canvas);
+  overflow: hidden;
+  text-decoration: none;
+  background-color: var(--glass);
+  background-image:
+    var(--reflection),
+    radial-gradient(120% 95% at 0% 100%, var(--a), transparent 62%),
+    radial-gradient(90% 80% at 100% 0%, var(--b), transparent 65%);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--edge);
+  border-top-color: var(--edge-top);
+  box-shadow: var(--shadow-card), var(--sheen);
+}
+.shelf-canvas:hover { border-color: var(--edge-hover); }
+/* on milky light glass a single tint washes out, so the light theme lays each one down twice */
+:root:not([data-theme="dark"]) .shelf-canvas {
+  background-image:
+    var(--reflection),
+    radial-gradient(120% 95% at 0% 100%, var(--a), transparent 62%),
+    radial-gradient(120% 95% at 0% 100%, var(--a), transparent 62%),
+    radial-gradient(90% 80% at 100% 0%, var(--b), transparent 65%),
+    radial-gradient(90% 80% at 100% 0%, var(--b), transparent 65%);
+}
+
+/* chips sit on the tile: a thinner pane of the same glass */
+.shelf-chip {
+  position: absolute; z-index: 1;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: var(--text-strong);
+  background: var(--chip);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--chip-edge);
+  box-shadow: var(--sheen);
+}
+.shelf-chip.count { left: 14px; bottom: 14px; }
+.shelf-chip.number { right: 14px; top: 14px; font-family: var(--mono); font-weight: 500; color: var(--text); }
+.shelf-glyph {
+  position: absolute; z-index: 1; right: 16px; bottom: 14px;
+  width: 30px; height: 30px; color: var(--glyph);
+}
+
+.shelf-meta { text-align: center; }
+.shelf-name { margin: 0; font-size: 14px; font-weight: 600; color: var(--text); }
+.shelf-desc { margin: 2px 0 0; font-size: 12px; color: var(--text-faint); }
+
+/* ---------------------------------------------------------------- the roadmap panel */
+
+/* a large, very faint pane: no blur of its own, so the blocks on it still see the lights behind */
+.roadmap-stage {
+  position: relative;
+  border-radius: 28px;
+  padding: 28px;
+  background-color: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--panel-edge), var(--sheen);
+}
+
+/* ---------------------------------------------------------------- controls: the thinnest glass */
+
+.toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+.toolbar-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.btn, .segmented, .select {
+  font: inherit;
+  color: var(--text);
+  background: var(--glass-thin);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--edge);
+  border-top-color: var(--edge-top);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-control), var(--sheen);
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 38px; padding: 0 14px;
+  font-size: 13.5px; font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: var(--glass-hover); }
+.btn:active { box-shadow: inset 0 2px 4px rgb(var(--line) / 0.18); }
+.btn svg { width: 16px; height: 16px; flex: none; }
+/* the one solid control: the accent, flat, no glow */
+.btn-primary {
+  background: var(--accent);
+  border-color: rgb(var(--accent-rgb) / 0.6);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-control);
+}
+.btn-primary:hover { background: var(--accent-hover); }
+
+.segmented { display: inline-flex; padding: 3px; gap: 3px; height: 38px; }
+.segmented button {
+  font: inherit; font-size: 13.5px; font-weight: 600;
+  border: 0; background: transparent; color: var(--text-muted);
+  padding: 0 14px; border-radius: 8px; cursor: pointer;
+}
+.segmented button:hover { color: var(--text); }
+.segmented button[aria-pressed="true"] { color: var(--text-strong); background: var(--glass-hover); }
+
+.select-wrap { position: relative; display: inline-flex; align-items: center; }
+.select {
+  appearance: none; -webkit-appearance: none;
+  height: 38px; padding: 0 34px 0 14px;
+  font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.select option { background: var(--menu); color: var(--text); }
+.select-wrap svg { position: absolute; right: 12px; width: 14px; height: 14px; pointer-events: none; color: var(--text-muted); }
+
+.toggle { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: var(--text); cursor: pointer; }
+.toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.toggle-track {
+  width: 38px; height: 22px; border-radius: 999px; position: relative;
+  background: var(--well);
+  box-shadow: inset 0 1px 2px rgb(var(--line) / 0.25), inset 0 0 0 1px rgb(var(--line) / 0.10);
+}
+.toggle-track::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--knob);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.toggle input:checked + .toggle-track { background: var(--accent); box-shadow: none; }
+.toggle input:checked + .toggle-track::after { left: 19px; background: var(--accent-ink); }
+.toggle input:focus-visible + .toggle-track { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* progress: a recessed trough with a flat accent fill */
+.progress { display: flex; align-items: center; gap: 12px; min-width: 240px; }
+.progress-trough {
+  flex: 1; height: 8px; border-radius: 999px; overflow: hidden;
+  background: var(--well);
+  box-shadow: inset 0 1px 2px rgb(var(--line) / 0.2);
+}
+.progress-fill { height: 100%; width: 0; background: var(--accent); border-radius: 999px; }
+.progress-label { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.progress-label strong { color: var(--text-strong); }
+
+/* ---------------------------------------------------------------- legend */
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: -8px 0 26px; font-size: 12px; color: var(--text-muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---------------------------------------------------------------- flowchart: one central spine */
+
+.flow { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 6px; --split: 100%; }
+
+/* the spine runs down the middle of the whole roadmap, behind every parent block.
+   It is drawn twice, cut at --split: zooming moves the upper half up and the lower half down.
+   Normally the cut is at the very bottom, so the lower copy is empty. */
+.flow::before, .flow::after {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px;
+  background: linear-gradient(180deg, transparent, rgb(var(--line) / 0.15) 48px, rgb(var(--line) / 0.15) calc(100% - 48px), transparent);
+}
+.flow::before { clip-path: inset(0 0 calc(100% - var(--split)) 0); }
+.flow::after { clip-path: inset(var(--split) 0 0 0); }
+
+.stage { position: relative; display: flex; flex-direction: column; gap: 26px; padding: 8px 0 22px; }
+
+/* stage marker: a small glass pill sitting on the spine */
+.stage-label {
+  position: relative; z-index: 1; align-self: center;
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 0; padding: 5px 14px 5px 6px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--pill);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 0 0 1px var(--edge), var(--shadow-control);
+}
+.stage-label .num {
+  font-family: var(--mono); font-weight: 500; color: var(--text);
+  padding: 1px 8px; border-radius: 999px; background: rgb(var(--line) / 0.07);
+}
+
+/* one row = left branch | parent on the spine | right branch */
+.row {
+  --gap: 56px; /* distance from the parent to its branches; connectors are sized from it */
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 300px) minmax(0, 1fr);
+  column-gap: var(--gap);
+  align-items: start;
+}
+.row > .node { grid-column: 2; grid-row: 1; z-index: 1; }
+/* a done block colours its own stretch of the spine (while its card is zoomed, drawn twice and
+   cut at --split, like the spine itself) */
+.row.done::before, .row.done.is-split::after {
+  content: ""; position: absolute; left: 50%; margin-left: -1px; width: 2px; top: -26px; bottom: -26px;
+  background: linear-gradient(180deg, rgb(var(--accent-rgb) / 0), rgb(var(--accent-rgb) / 0.85) 30%, rgb(var(--accent-rgb) / 0.85) 70%, rgb(var(--accent-rgb) / 0));
+}
+.row.done.is-split::before { clip-path: inset(-30px -20px calc(100% - 26px - var(--split)) -20px); }
+.row.done.is-split::after { clip-path: inset(calc(var(--split) + 26px) -20px -30px -20px); }
+
+/* ---------------------------------------------------------------- parent blocks: the thickest glass */
+
+.node {
+  position: relative;
+  border-radius: var(--radius-node);
+  background: var(--glass-thick);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--edge);
+  border-top-color: var(--edge-top);
+  box-shadow: var(--shadow-pane), var(--sheen);
+  padding: 16px 16px 14px;
+}
+
+.node-head { display: flex; align-items: flex-start; gap: 12px; }
+.node-title { margin: 0; font-size: 16.5px; font-weight: 700; color: var(--text-strong); letter-spacing: -0.01em; line-height: 1.25; }
+.node-desc { margin: 6px 0 0; font-size: 13px; color: var(--text-soft); line-height: 1.45; }
+.node-foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+/* checkbox: a small recessed well that fills with the accent */
+.tick {
+  position: relative; flex: none;
+  width: 22px; height: 22px; margin-top: 1px;
+  border-radius: 7px;
+  background: var(--well);
+  border: 1px solid rgb(var(--line) / 0.30);
+  box-shadow: inset 0 1px 2px rgb(var(--line) / 0.15);
+  cursor: pointer;
+}
+.tick input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.tick svg { position: absolute; inset: 3px; width: 14px; height: 14px; color: var(--accent-ink); opacity: 0; pointer-events: none; } /* clicks reach the checkbox */
+.tick:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tick:has(input:checked) { background: var(--accent); border-color: var(--accent); box-shadow: none; }
+.tick:has(input:checked) svg { opacity: 1; }
+
+/* done: the pane takes a tint of the accent and its edge turns the accent colour */
+.node.is-done, .node.type-checkpoint.is-done {
+  background: linear-gradient(165deg, rgb(var(--accent-rgb) / 0.20) 0%, rgb(var(--accent-rgb) / 0.08) 60%, rgb(var(--accent-rgb) / 0.05) 100%), var(--glass);
+  border-color: rgb(var(--accent-rgb) / 0.45);
+  border-top-color: rgb(var(--accent-rgb) / 0.65);
+}
+
+/* block types: the same pane, labelled by a faint tint and by the badge */
+.node.type-optional { border-style: dashed; background: var(--glass-optional); }
+.node.type-choice { background: linear-gradient(165deg, color-mix(in srgb, var(--choice) 22%, transparent) 0%, color-mix(in srgb, var(--choice) 6%, transparent) 60%), var(--glass); }
+.node.type-checkpoint { background: linear-gradient(165deg, color-mix(in srgb, var(--project) 24%, transparent) 0%, color-mix(in srgb, var(--project) 7%, transparent) 60%), var(--glass); }
+
+/* badges: small, flat, earth-toned */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 21px; padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.badge-core { background: var(--core-bg); color: var(--core-fg); }
+.badge-choice { background: var(--choice); color: var(--on-label); }
+.badge-optional { background: transparent; color: var(--text-soft); box-shadow: inset 0 0 0 1px rgb(var(--line) / 0.32); }
+.badge-checkpoint { background: var(--project); color: var(--on-label); }
+.badge-shared { background: var(--chip); color: var(--shared); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--shared) 40%, transparent); font-weight: 600; }
+.badge-shared svg { width: 11px; height: 11px; }
+.node-id { font-family: var(--mono); font-size: 10.5px; color: var(--text-faint); margin-left: auto; }
+
+/* ---------------------------------------------------------------- topic cards, branching left and right */
+
+/* each parent's topics are one glass card: a list, not separate tiles; a thinner pane than its parent */
+.children {
+  position: relative;
+  list-style: none; margin: 0;
+  width: 100%;
+  max-width: 330px;
+  padding: 4px 0;
+  border-radius: var(--radius-node);
+  background: var(--glass);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--edge);
+  border-top-color: var(--edge-top);
+  box-shadow: var(--shadow-card), var(--sheen);
+}
+.children.side-left { grid-column: 1; grid-row: 1; justify-self: end; }
+.children.side-right { grid-column: 3; grid-row: 1; justify-self: start; }
+
+/* one dotted branch from the spine side of the parent to the card */
+.children::before {
+  content: ""; position: absolute; top: 24px; width: calc(var(--gap) - 4px); height: 0;
+  border-top: 2px dotted rgb(var(--line) / 0.26);
+}
+.children.side-right::before { left: calc(-1 * var(--gap) - 1px); }
+.children.side-left::before { right: calc(-1 * var(--gap) - 1px); }
+.row.done .children::before { border-top-color: rgb(var(--accent-rgb) / 0.85); }
+.row.done .children { border-color: rgb(var(--accent-rgb) / 0.32); border-top-color: rgb(var(--accent-rgb) / 0.5); }
+
+/* rows inside the card: no surfaces of their own, just hairline dividers */
+.child {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 40px;
+  padding: 9px 14px;
+}
+.child + .child { border-top: 1px solid rgb(var(--line) / 0.08); }
+.child-label { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 13.5px; font-weight: 500; color: var(--text); line-height: 1.3; }
+.child-meta { display: flex; align-items: center; gap: 6px; }
+
+/* status dots: flat, no glow */
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.dot-required { background: var(--text-strong); }
+.dot-recommended { background: var(--accent); }
+.dot-alternative { background: var(--alt); }
+.dot-optional { background: transparent; box-shadow: inset 0 0 0 1.5px rgb(var(--line) / 0.45); }
+:root[data-theme="dark"] .dot-recommended { background: var(--project); } /* the sage accent would sit too close to the sage-grey "alternative" */
+
+.child.status-optional .child-label { color: var(--text-muted); }
+.child.kind-link .child-label::after { content: " ↗"; color: var(--shared); }
+.shared-mini { font-size: 10.5px; font-weight: 600; color: var(--shared); font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- zooming into a topic card */
+
+/* with moving between pages, the only motion on the site, and only on request. The choreography
+   lives in index.html; this is only what each piece looks like. */
+@property --room { syntax: "<number>"; inherits: true; initial-value: 0; } /* 0 → 1 as the rows make room */
+
+/* locking scroll must not shift the layout; sideways swipes are the page's own (see index.html) */
+html { scrollbar-gutter: stable; overscroll-behavior-x: none; }
+html.zoom-lock, html.zoom-lock body { overflow: hidden; }
+
+/* zoomed out: cards invite a click */
+.children { cursor: zoom-in; }
+.children:hover { border-color: var(--edge-hover); }
+.children:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* the real card stays in its slot, hidden; its dotted branch stays so it can leave with its parent */
+.children.is-zoom-source::before { visibility: visible; }
+
+/* while the page parts, its moving pieces get their own layers before anything moves */
+.flow.is-parting::before, .flow.is-parting::after,
+.flow.is-parting .row.is-split::before, .flow.is-parting .row.is-split::after,
+.flow.is-parting .children.is-zoom-source::before { will-change: transform; }
+
+/* landed: the page behind is inert and not painted at all */
+.camera.is-frozen { visibility: hidden; }
+
+/* the layer the zoomed card lives in, above everything: full screen, scrolls only if a list is very tall */
+.focus-layer { position: fixed; inset: 0; z-index: 40; overflow: hidden; }
+.focus-layer[hidden] { display: none; }
+
+/* behind the page while zoomed (z-index -1: above the page's own background, below all its
+   content). Two sheets copy the page's background and the roadmap panel exactly, cut where the
+   card sits, and slide apart with the content; the room behind them is the same lit backdrop,
+   with nothing on it. The real panel drops its background meanwhile. */
+.zoom-backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.camera.is-frozen .zoom-backdrop { visibility: visible; }
+html.zoom-lock .roadmap-stage { background: none; box-shadow: none; }
+.zoom-sheet { position: absolute; left: 0; width: 100%; overflow: hidden; background-repeat: no-repeat; }
+.zoom-panel { position: absolute; }
+.zoom-shade { position: absolute; left: 0; width: 100%; height: 56px; }
+.zoom-shade.down { background: linear-gradient(180deg, var(--shade), transparent); }
+.zoom-shade.up { margin-top: -56px; background: linear-gradient(0deg, var(--shade), transparent); }
+.zoom-room {
+  position: absolute; inset: 0;
+  background-color: var(--canvas);
+  /* the lit backdrop under the panel's own veil, so the gap that opens matches the panel around it */
+  background-image: linear-gradient(var(--panel), var(--panel)), var(--page-room), var(--lights);
+}
+
+/* the zoomed copy of a card. The script copies the card's own sizes into em variables (--py,
+   --px, --gap, ...) and lays the copy out at its zoomed size; its width is in em as well, so no
+   line ever re-wraps. --room adds two control slots (--slot each) to the width and to the rows'
+   padding together, so the labels stay where they are while the card opens up around them. */
+.focus-card {
+  position: absolute;
+  max-width: none;
+  margin: 0;
+  margin-left: calc(var(--room) * var(--k) * -0.5); /* widens evenly about its centre */
+  width: calc(var(--w0) + var(--room) * var(--k) + 2px);
+  padding: var(--pad) 0;
+  border-radius: var(--radius);
+  cursor: default;
+}
+.focus-card::before { display: none; }
+.focus-card .child {
+  position: relative; overflow: hidden; /* controls wait under the card's edges */
+  min-height: var(--minh); gap: var(--gap);
+  padding: var(--py) calc(var(--px) + var(--room) * var(--slot));
+}
+.focus-card .child-label { font-size: 1em; white-space: nowrap; } /* line breaks are copied from the card */
+.focus-card .child-meta { gap: var(--mgap); }
+.focus-card .shared-mini { display: var(--mini-display); font-size: var(--mini); }
+.focus-card .dot { width: var(--dot); height: var(--dot); }
+.focus-card .child.is-done { background-color: rgb(var(--accent-rgb) / calc(var(--room) * 0.10)); }
+
+/* row controls: one slot each side, out of the layout flow */
+.focus-card .tick, .row-chevron { position: absolute; top: 50%; width: 1.45em; height: 1.45em; margin: -0.725em 0 0; }
+.focus-card .tick { left: var(--px); border-radius: 0.45em; }
+.focus-card .tick svg { inset: auto; left: 50%; top: 50%; width: 0.92em; height: 0.92em; margin: -0.46em 0 0 -0.46em; }
+.row-chevron {
+  right: var(--px);
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 0.45em;
+  color: var(--text-muted);
+  background: var(--glass-thin);
+  border: 1px solid var(--edge);
+  border-top-color: var(--edge-top);
+}
+.row-chevron svg { width: 0.85em; height: 0.85em; }
+
+/* once landed: a slightly thicker pane with a brighter edge and a deeper shadow */
+.focus-card.is-landed {
+  background: var(--glass-landed);
+  border-color: var(--edge-hover);
+  border-top-color: var(--edge-top);
+  box-shadow: var(--shadow-landed), var(--sheen);
+}
+
+/* the parent's name above the zoomed card: it rises out of, and drops back into, its own mask */
+.focus-heading {
+  position: absolute; margin: 0; overflow: hidden;
+  font-size: 13px; line-height: 20px; letter-spacing: 0.04em; color: var(--text-muted);
+  white-space: nowrap;
+}
+.focus-heading > span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.focus-heading strong { color: var(--text-strong); font-weight: 700; }
+
+/* back button: a glass control, fixed to the screen */
+.zoom-back {
+  position: fixed; z-index: 50; top: 20px; left: 20px;
+  width: 46px; height: 46px; padding: 0; justify-content: center;
+  border-radius: 14px;
+}
+.zoom-back svg { width: 20px; height: 20px; }
+.zoom-back[hidden] { display: none; }
+
+/* ---------------------------------------------------------------- moving between pages */
+
+/* Opening a shelf or a roadmap, and going back. The choreography lives in index.html; this is only
+   what each piece looks like. While a page moves, three layers are stacked: the page you came from
+   (lifted out of the flow, under everything), the frame of the tile you opened, and the page inside
+   it (the real page, on top). Each tile's frame is drawn from the tile's own parts: */
+html.page-moving, html.page-moving body, html.page-filling, html.page-filling body { overflow: hidden; }
+html.page-moving body { pointer-events: none; }
+html.page-moving .camera { position: relative; z-index: 3; }
+.page-under { position: fixed; left: 0; top: 0; z-index: 1; overflow: hidden; }
+.page-under-inner { position: absolute; left: 0; width: 100%; }
+.page-frame { position: fixed; inset: 0; z-index: 2; overflow: hidden; }
+.page-frame > * { position: absolute; transform-origin: 0 0; }
+
+/* the tile's shadow, then its glass, clipped to the frame: the page background under it, the room
+   of the page the tile sat on, and the tile's own glass, which grows into the next page's room */
+.frame-shadow { box-shadow: var(--shadow-card); }
+.frame-pane > *, .frame-behind > * { position: absolute; transform-origin: 0 0; }
+.frame-behind { background-color: var(--canvas); background-image: var(--lights); }
+.frame-under { background-image: var(--shelf-glass), linear-gradient(var(--glass), var(--glass)); }
+.frame-glass { background-color: var(--glass); }
+.frame-glass.is-shelf { background-image: var(--shelf-glass); }
+.frame-glass.is-branch { background-image: var(--branch-glass); }
+
+/* its rim: the tile's border and sheen, each a full-screen fill cut to a hairline by a clip path,
+   so the rim stays one pixel and the corners keep their radius at every size */
+.frame-rim { inset: 0; }
+.frame-rim.top { background: var(--frame-top, var(--edge-top)); }
+.frame-rim.side { background: var(--frame-side, var(--edge)); }
+.frame-rim.sheen { background: var(--sheen-color); }
+
+/* placeholders, while a page loads (a slow network; ?slow=3000 shows it): empty glass in the page's
+   own shapes. Each bar runs a shimmer, a soft band of light sweeping across it and resting, delayed per
+   card (--sk-delay) so it cascades down the page. It is the one looping motion on the site.
+   The band is painted into the bar (a gradient three bars wide, slid along), not a layer of its
+   own: dozens of small moving layers made the cards move in stutters. It holds still once the
+   placeholders start to fill in (.sk-still). */
+.sk {
+  display: block; height: 12px; border-radius: 6px;
+  background: linear-gradient(90deg, var(--sketch) 40%, var(--shimmer) 50%, var(--sketch) 60%) 100% 0 / 300% 100% no-repeat, var(--sketch);
+  animation: shimmer 1.8s cubic-bezier(0.45, 0, 0.55, 1) var(--sk-delay, 0s) infinite;
+}
+@keyframes shimmer { 0% { background-position: 100% 0, 0 0; } 65%, 100% { background-position: 0% 0, 0 0; } }
+.sk-still .sk { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+
+/* no blur behind the placeholders: over the room it shows nothing, and blurring behind many moving
+   panes made them drop out in stutters */
+.branch-card.is-sketch, .node.is-sketch, .children.is-sketch { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.branch-card.is-sketch { gap: 10px; }
+.branch-card.is-sketch .sk-chip { width: 58%; height: 24px; border-radius: 999px; }
+.sk-title { width: 62%; height: 17px; margin-top: 2px; }
+.sk-head { width: 70%; height: 16px; }
+.sk-line { width: 100%; }
+.sk-short { width: 68%; }
+.branch-card.is-sketch .sk-bar { flex: 1; height: 6px; border-radius: 999px; }
+.sk-count { width: 34px; height: 10px; }
+
+#view-roadmap.is-sketch .why, #view-roadmap.is-sketch .roadmap-stage > :not(.stage-sketch) { display: none; }
+.stage-sketch { min-height: 100vh; }                  /* the panel's foot stays below the screen */
+.why-sketch { margin: 0 0 22px; }
+.sk-why { width: 132px; height: 34px; border-radius: var(--radius-control); }
+.sk-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
+.sk-pill { width: 96px; height: 38px; border-radius: var(--radius-control); }
+.sk-pill.sk-wide { width: 150px; }
+.sk-gap { flex: 1; }
+.sk-progress { width: 260px; max-width: 100%; height: 8px; border-radius: 999px; margin-bottom: 26px; }
+.sk-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: -8px 0 26px; }
+.sk-legend .sk { width: 64px; height: 18px; border-radius: 999px; }
+.stage-label .sk { width: 120px; }
+.node.is-sketch { display: flex; flex-direction: column; gap: 10px; min-height: 118px; }
+.sk-badges { display: flex; gap: 8px; margin-top: auto; }
+.sk-badges .sk { width: 46px; height: 21px; border-radius: 999px; }
+.sk-badges .sk.sk-wide { width: 104px; }
+.children.is-sketch { cursor: default; }
+.children.is-sketch .child .sk { flex: 1; }
+.sk-dot { background: var(--sketch); }
+@media (max-width: 760px) { .sk-pill, .sk-pill.sk-wide { width: 72px; } }
+
+/* filling in: a copy of a placeholder's bars, laid over the real piece that fills it
+   and rolling out of it (its frame is the real piece's own) */
+.sk-ghost { pointer-events: none; }
+.sk-ghost::before { display: none; }
+.sk-ghost.sk-ghost-frame { background: none; border-color: transparent; box-shadow: none; }
+
+/* hidden optional items */
+.flow.hide-optional .status-optional,
+.flow.hide-optional .row.type-optional { display: none; }
+
+/* ---------------------------------------------------------------- views & navigation */
+
+.view[hidden] { display: none; }
+
+.crumbs {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 0 0 14px; padding: 0; list-style: none;
+  font-size: 13px; color: var(--text-muted);
+}
+.crumbs a { color: var(--text-muted); text-decoration: none; }
+.crumbs a:hover { color: var(--text); }
+.crumbs li + li::before { content: "/"; margin-right: 8px; color: var(--text-faint); }
+.crumbs [aria-current="page"] { color: var(--text); font-weight: 600; }
+
+.view-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+
+/* branch list: glass panes lit by their shelf's tones */
+.branch-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px;
+}
+.branch-card {
+  position: relative;
+  display: flex; flex-direction: column; gap: 8px;
+  min-height: 168px; padding: 18px 18px 16px;
+  border-radius: 18px;
+  text-decoration: none; color: var(--text);
+  background-color: var(--glass);
+  background-image:
+    var(--reflection),
+    radial-gradient(110% 120% at 0% 120%, var(--a), transparent 60%),
+    radial-gradient(80% 100% at 100% 0%, var(--b), transparent 65%);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--edge);
+  border-top-color: var(--edge-top);
+  box-shadow: var(--shadow-card), var(--sheen);
+}
+a.branch-card:hover { border-color: var(--edge-hover); }
+.branch-card .shelf-chip { position: static; align-self: flex-start; }
+.branch-name { margin: 0; font-size: 17px; font-weight: 700; color: var(--text-strong); letter-spacing: -0.01em; }
+.branch-note { margin: 0; font-size: 13px; color: var(--text-soft); line-height: 1.45; }
+.branch-foot { margin-top: auto; display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.branch-foot .progress-trough { height: 6px; }
+.branch-card.soon { cursor: default; background-image: var(--reflection); }
+.branch-card.soon .branch-name { color: var(--text-muted); }
+
+/* "why this order": a glass control that opens a quiet panel, no motion */
+.why { margin: 0 0 22px; }
+.why summary {
+  display: inline-flex; align-items: center; gap: 8px; list-style: none;
+  height: 34px; padding: 0 12px; cursor: pointer;
+  font-size: 13px; font-weight: 600; color: var(--text);
+  background: var(--glass-thin);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--edge); border-top-color: var(--edge-top); border-radius: var(--radius-control);
+  box-shadow: var(--shadow-control), var(--sheen);
+}
+.why summary::-webkit-details-marker { display: none; }
+.why summary svg { width: 14px; height: 14px; color: var(--text-muted); }
+.why[open] summary svg { transform: rotate(180deg); }
+.why ul { margin: 12px 0 0; padding: 0 0 0 18px; color: var(--text-soft); font-size: 13.5px; line-height: 1.6; max-width: 820px; }
+
+/* ---------------------------------------------------------------- footer */
+
+.site-footer { padding: 28px 0 48px; color: var(--text-faint); font-size: 12.5px; text-align: center; }
+
+/* ---------------------------------------------------------------- narrower screens: the spine always stays in the middle */
+
+/* medium widths: same three columns, just tighter */
+@media (max-width: 1100px) {
+  .row { --gap: 32px; grid-template-columns: minmax(0, 1fr) minmax(190px, 240px) minmax(0, 1fr); }
+  .children { max-width: none; }
+  .node { padding: 14px 14px 12px; }
+  .node-title { font-size: 15px; }
+  .node-desc { font-size: 12.5px; }
+  .node-head { gap: 10px; }
+}
+
+/* phones: the parent sits on the spine, and its topics split into a left and a right card
+   underneath, each joined to the spine by a short dotted branch */
+@media (max-width: 699px) {
+  .row {
+    --gap: 24px;
+    grid-template-columns: minmax(0, 1fr) var(--gap) minmax(0, 1fr);
+    column-gap: 0; row-gap: 14px;
+  }
+  .row > .node { grid-column: 1 / -1; grid-row: 1; justify-self: center; width: min(100%, 320px); }
+  .children.side-left { grid-column: 1; grid-row: 2; justify-self: stretch; max-width: none; }
+  .children.side-right { grid-column: 3; grid-row: 2; justify-self: stretch; max-width: none; }
+  /* short stub from the spine (centre of the 24px gap) to each card */
+  .children::before { top: 22px; width: 12px; }
+  .children.side-right::before { left: -13px; }
+  .children.side-left::before { right: -13px; }
+  .child { min-height: 38px; padding: 8px 10px; gap: 8px; }
+  .child-label { font-size: 12.5px; }
+  .shared-mini { display: none; }
+}
+
+@media (max-width: 760px) {
+  .wrap { padding: 0 16px; }
+  .site-header { padding: 24px 0 16px; }
+  .header-side { width: 100%; justify-content: space-between; }
+  .header-info { text-align: left; }
+  .roadmap-stage { padding: 14px 10px; border-radius: 22px; }
+  .progress { min-width: 0; width: 100%; }
+  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .branch-list { grid-template-columns: minmax(0, 1fr); }
+}
