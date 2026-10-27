@@ -266,7 +266,7 @@ One cut is left in: at the very first frame a block's description and badges dro
 The site uses one material, frosted glass, over a softly lit background, in two themes. Every colour is a token at the top of `styles.css`; the rules only use tokens, and the two themes differ only in their token values. It deliberately avoids the look of generated sites: no blue-to-violet gradients, no gradient text, no glows.
 
 - **Stone (default, light).** Milky white glass on soft stone (`#e3e1dc`), lit by soft pools of pale stone, sage and teal-grey, with neutral grey shadows. Near-black text. The accent is pine green (`#2f5d4a`).
-- **Graphite (dark).** Smoky neutral glass on near-black (`#08090a`), lit by two distinct soft grey pools (top left, bottom right) with dark space between. Depth comes from each glass level being a step lighter, with near-invisible edges and light shadows. Three text greys. The accent is a muted sage (`#8cc4a2`).
+- **Graphite (dark).** Smoky neutral glass on near-black (`#08090a`), lit by two small, dim grey pools (top left, bottom right) with dark space between. Depth comes from each glass level being a step lighter, with near-invisible edges and light shadows. Three text greys. The accent is a muted sage (`#8cc4a2`).
 - **Switching.** The round sun/moon button in the header switches theme. The choice is saved in `localStorage` (`compilepaths-theme`). A small script in `<head>` applies it before the first paint, so the dark theme never flashes light.
 - **Glass.** Every surface is a frosted pane: a tint, `blur(24px)`, a 1px edge that is brighter along the top, and a soft shadow. It comes in three thicknesses:
   - **Thickest:** parent blocks.
