@@ -14,6 +14,7 @@ All 86 roadmaps are included. Red Teaming is listed as "Coming soon" because its
 | `index.html` | Markup for the three views, plus the script that renders them and keeps progress |
 | `styles.css` | The glass visual system, the spine layout and the navigation styles |
 | `data.js` | Every shelf, roadmap, block and topic, with their permanent IDs. Generated; do not edit. |
+| `news.js` | Sample headlines for the news strip. Hand-written placeholders (made-up sources, example.com links); edit freely. |
 
 To regenerate `data.js` after changing roadmap content:
 
@@ -175,6 +176,37 @@ All of it is done within about 0.9s, even for the longest list.
   - The page is not painted at all, apart from the backdrop.
   - The roadmap is never re-rendered.
   - A very long list scrolls inside the zoomed view.
+
+## The news strip
+
+A row of tech headlines on the library page, between the site header and the Library heading. It is meant to be there for anyone browsing without pulling attention from the shelves.
+
+- **Where:** the library page only. Roadmap pages are for focusing, so they have no news. The first row of shelves still shows without scrolling, on phones too.
+- **Look:** one faint panel, like the roadmap's, holding glass headline cards. Each card is text only (no thumbnails):
+  - the source and date in muted grey;
+  - the headline, at most 2 lines;
+  - a small tag in its shelf's own tone, linking to that shelf;
+  - a faint ↗, since the story opens in a new tab.
+  - a short summary, shown only when the strip is enlarged.
+- **How many show:** 3 whole cards at desktop width, 2 at medium widths, 1 on phones. At rest, only a thin, even sliver of the next card (28px, 30px on phones) shows at the edge, to show there is more. Cards are sized to fit exactly, so the strip never rests with a card cut in half. At the end, the sliver is on the left.
+- **Moving it:** it never moves on its own and has no autoplay, no dots and no "breaking" badges.
+  - Swipe it (touch or trackpad), or scroll it with the keyboard.
+  - On desktop, the ‹ › buttons step one screenful of whole cards at a time. They grey out at the ends.
+  - The strip always comes to rest on a card with a soft glide that eases out over 260–460ms (longer for longer trips). It is not the browser's snap jump.
+  - A counter shows which cards are in view, for example "4–6 of 8".
+- **Swipes:** the page drives trackpad swipes on the strip itself, step by step, momentum included.
+  - Left to the browser, Safari held a left-to-right swipe while it decided whether it was its own "back" gesture, so that direction felt stuck. Taking every step fixes that.
+  - Snapping is off while the steps come in. About 90ms after they stop, the strip glides onto a card in the direction of the swipe: past 30% of the way to the next card it goes on to it, otherwise it falls back. A swipe never ends pulled the other way, and a new swipe takes over from a glide where it is.
+  - At either end it simply stops, and never turns into a back or forward page swipe. Elsewhere on the page, sideways swipes still go back and forward.
+  - Touch swipes on phones are left to the browser's own scrolling.
+- **Enlarge (magnifier +):** each card unrolls a one- or two-sentence summary under its headline, and the cards widen and their text grows a little. Whole cards per view go from 3 to 2 at desktop width, and from 2 to 1 at medium widths; on phones there is still 1, with slightly larger text.
+  - The strip, and the shelves below it, grow with them in one 320ms motion: the summary's row opens from zero height, and nothing fades.
+  - The button becomes a magnifier − that rolls everything back up.
+  - The choice is remembered (`compilepaths-news-size`). A rolled-up summary is also hidden from screen readers.
+- **Hide:** folds the strip into a "Tech news 8" pill beside the Library heading. The choice is remembered in `localStorage` (`compilepaths-news`).
+- **Page moves:** the strip moves with the rest of the library page when you open a shelf or come back. Its tags never act as the tile a move expands from: opening a shelf from a tag expands from that shelf's tile in the grid, or opens without motion if the tile is off screen.
+
+The real site would fill `news.js` from RSS feeds on a schedule (a Cloudflare worker, for example). It would keep only the headline, source, date, link and shelf, never article text.
 
 ## The overview map
 

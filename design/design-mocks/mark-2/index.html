@@ -7,7 +7,7 @@
   <meta name="description" content="CompilePaths design mock mark-2: shelves, branches and every roadmap on a central spine.">
   <!-- apply the saved theme before the first paint, so the dark theme never flashes light -->
   <script>try { if (localStorage.getItem("compilepaths-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
-  <link rel="stylesheet" href="styles.css?v=4"><!-- bump ?v= when styles.css changes, so browsers drop their cached copy -->
+  <link rel="stylesheet" href="styles.css?v=10"><!-- bump ?v= when styles.css changes, so browsers drop their cached copy -->
 </head>
 <body>
 
@@ -38,6 +38,7 @@
     <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
     <symbol id="i-zoom-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6M15.5 15.5L20 20"/></symbol>
     <symbol id="i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6M10.5 7.5v6M15.5 15.5L20 20"/></symbol>
+    <symbol id="i-out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h6.5V10M12.5 3.5L4 12"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
   </defs>
 </svg>
@@ -70,11 +71,25 @@
   <!-- view 1: the 15 shelves -->
   <section class="section view" id="view-shelves" aria-labelledby="shelves-title">
     <div class="wrap">
+      <section class="news" id="news" aria-labelledby="news-title">
+        <div class="news-head">
+          <h2 class="news-title" id="news-title">Tech news</h2>
+          <div class="news-tools">
+            <span class="news-count" id="news-count" aria-live="polite"></span>
+            <button type="button" class="btn news-nav" id="news-prev" aria-label="Previous headlines"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+            <button type="button" class="btn news-nav" id="news-next" aria-label="Next headlines"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="btn news-nav news-size" id="news-size" aria-pressed="false" aria-label="Show summaries"><svg aria-hidden="true"><use href="#i-zoom-in"/></svg></button>
+            <button type="button" class="news-hide" id="news-hide">Hide</button>
+          </div>
+        </div>
+        <ul class="news-track" id="news-track" aria-label="Headlines. Scroll sideways for more."></ul>
+      </section>
       <div class="view-head">
         <div>
           <h1 class="section-title" id="shelves-title">Library</h1>
           <p class="section-sub">Pick a shelf to see its roadmaps.</p>
         </div>
+        <button type="button" class="btn news-pill" id="news-show" hidden>Tech news<span class="news-pill-count" id="news-pill-count"></span></button>
       </div>
       <ul class="catalog-grid" id="catalog"></ul>
     </div>
@@ -173,6 +188,7 @@
 <button type="button" class="btn ov-btn" id="overview-btn" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#i-zoom-out"/></svg><span>Overview</span></button>
 
 <script src="data.js"></script>
+<script src="news.js"></script>
 <script>
 (function () {
   "use strict";
@@ -290,6 +306,7 @@
       li.appendChild(meta);
       list.appendChild(li);
     });
+    if (NEWS.length) labelNews();
   }
 
   /* ---------- view 2: branches of a shelf ---------- */
@@ -1335,7 +1352,7 @@
 
   /* the parts a page moves in: the header, each block of the view, each tile, the footer */
   function piecesOf(view, header, footer) {
-    return [header].concat(Array.prototype.slice.call(view.querySelectorAll(".crumbs, .view-head, .why, .roadmap-stage, .catalog-grid > li, .branch-list > li")), [footer]);
+    return [header].concat(Array.prototype.slice.call(view.querySelectorAll(".news, .crumbs, .view-head, .why, .roadmap-stage, .catalog-grid > li, .branch-list > li")), [footer]);
   }
   function onScreen(r, vp) { return r.height && r.bottom > 0 && r.top < vp.h; }
 
@@ -1543,14 +1560,14 @@
     var tile, R, Y, inside;
 
     if (p.open) {
-      tile = parentView.querySelector('a[href="' + p.tile + '"]');
+      tile = parentView.querySelector('a[href="' + p.tile + '"]:not(.news-tag)');
       R = tile && tile.getBoundingClientRect();
       if (!R || !onScreen(R, vp)) return false;
       Y = window.scrollY;
     } else {
       inside = halves(piecesOf(childView, header, footer), vp); /* measured where the page is now */
       if (p.parent.kind === "shelf") renderBranches(p.parent.shelf); else renderShelves();
-      tile = parentView.querySelector('a[href="' + p.tile + '"]');
+      tile = parentView.querySelector('a[href="' + p.tile + '"]:not(.news-tag)');
       if (!tile) return false;
       Y = scrolls[p.parent.key] || 0;
     }
@@ -1982,6 +1999,7 @@
   window.addEventListener("wheel", function (e) {
     /* ctrl is a pinch, shift turns a mouse wheel sideways; neither is a swipe */
     if (e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) <= 2 * Math.abs(e.deltaY)) return;
+    if (e.target.closest && e.target.closest(".news-track")) { wheelNews(e); return; } /* the strip's own */
     if (scrollsSideways(e.target, e.deltaX)) return;
     e.preventDefault();
     clearTimeout(swipe.timer);                     /* the gesture, momentum included, ends after a pause */
@@ -2004,6 +2022,164 @@
     if (swipe.x < 0) history.back(); else history.forward();
   }, { passive: false });
 
+  /* ---------- the news strip (library page) ----------
+     A row of headline cards in one faint panel, above the shelves. It never moves on its own: you
+     swipe it, scroll it with a trackpad or the arrow keys, or step it with the ‹ › buttons, and
+     at either end it simply stops (a sideways swipe on it never changes the page). Each card links
+     out to its story in a new tab; its tag opens the shelf it belongs to. The magnifier enlarges
+     the strip: each card unrolls a short summary under its headline, and the cards (and the page
+     below) grow with it; the same button, now a minus, rolls them back up. "Hide" folds the strip
+     into a pill by the Library heading. Both choices are remembered. */
+  var NEWS = window.COMPILEPATHS_NEWS || [];
+  var NEWS_KEY = "compilepaths-news", NEWS_SIZE_KEY = "compilepaths-news-size";
+  var newsEl = document.getElementById("news"), track = document.getElementById("news-track");
+  var newsPrev = document.getElementById("news-prev"), newsNext = document.getElementById("news-next");
+  var newsShow = document.getElementById("news-show");
+
+  function renderNews() {
+    NEWS.forEach(function (n) {
+      var shelf = SHELVES.filter(function (s) { return s.n === n.shelf; })[0];
+      var card = el("li", "news-card");
+      var meta = el("p", "news-meta");
+      meta.appendChild(el("span", "news-source", n.source));
+      meta.appendChild(el("span", null, n.date));
+      card.appendChild(meta);
+      var h = el("h3", "news-headline"), a = el("a", null, n.title);
+      a.href = n.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      h.appendChild(a);
+      card.appendChild(h);
+      if (n.summary) {                             /* shown when the strip is enlarged */
+        var sum = el("div", "news-summary");
+        sum.appendChild(el("p", null, n.summary));
+        card.appendChild(sum);
+      }
+      var foot = el("div", "news-foot");
+      if (shelf) {
+        var tag = el("a", "news-tag", shelf.name);
+        tag.href = "#/shelf/" + shelf.n;
+        tag.style.setProperty("--a", LOOK[shelf.n][1]);
+        foot.appendChild(tag);
+      }
+      foot.appendChild(icon("out", "news-out"));
+      card.appendChild(foot);
+      track.appendChild(card);
+    });
+    document.getElementById("news-pill-count").textContent = String(NEWS.length);
+  }
+  /* which cards are fully in view, for the counter and the buttons. Measured in the strip's own
+     layout (not on screen), so it holds while the page is moving between pages */
+  function newsInView() {
+    var pad = num(getComputedStyle(track).paddingLeft), from = track.scrollLeft + pad - 2, to = track.scrollLeft + track.clientWidth - pad + 2;
+    var first = -1, last = -1;
+    Array.prototype.forEach.call(track.children, function (c, i) {
+      if (c.offsetLeft >= from && c.offsetLeft + c.offsetWidth <= to) { if (first < 0) first = i; last = i; }
+    });
+    return { first: first, last: last, step: track.children.length > 1 ? track.children[1].offsetLeft - track.children[0].offsetLeft : 0 };
+  }
+  function labelNews() {
+    var v = newsInView(), n = track.children.length;
+    if (v.first < 0 || !track.clientWidth) return;   /* not laid out: another page is showing */
+    document.getElementById("news-count").textContent = (v.first === v.last ? v.first + 1 : (v.first + 1) + "–" + (v.last + 1)) + " of " + n;
+    newsPrev.disabled = track.scrollLeft <= 1;
+    newsNext.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+  }
+  /* where the strip can come to rest: each card's start, the last ones held at the strip's end */
+  function newsStops() {
+    var pad = num(getComputedStyle(track).paddingLeft), max = track.scrollWidth - track.clientWidth;
+    return Array.prototype.map.call(track.children, function (c) { return Math.round(Math.min(max, Math.max(0, c.offsetLeft - pad))); });
+  }
+  /* a soft glide to a resting place, easing out over 260–460ms (longer trips take longer). Snapping
+     is off meanwhile; it comes back on (for touch) once the strip rests exactly on a card, so it has
+     nothing left to correct. A new swipe or click takes over from a glide where it is. */
+  var newsGlide = 0;
+  function glideNews(to) {
+    var id = ++newsGlide, from = track.scrollLeft, d = to - from, t0 = null;
+    track.classList.add("is-wheeling");
+    function end() { if (newsGlide !== id) return; track.scrollLeft = to; track.classList.remove("is-wheeling"); }
+    if (Math.abs(d) < 1 || REDUCED.matches) { end(); return; }
+    var dur = Math.min(460, 260 + Math.abs(d) * 0.35);
+    requestAnimationFrame(function step(now) {
+      if (newsGlide !== id) return;
+      if (t0 === null) t0 = now;
+      var p = Math.min(1, (now - t0) / dur);
+      track.scrollLeft = from + d * (1 - Math.pow(1 - p, 3));
+      if (p < 1) requestAnimationFrame(step); else end();
+    });
+  }
+  /* the ‹ › buttons: a screenful of whole cards at a time */
+  function stepNews(dir) {
+    var v = newsInView(), shown = Math.max(1, v.last - v.first + 1), stops = newsStops();
+    glideNews(stops[Math.max(0, Math.min(stops.length - 1, Math.max(0, v.first) + dir * shown))]);
+  }
+  /* a sideways trackpad swipe on the strip: the page scrolls the strip itself, step by step,
+     momentum included, then glides it onto a card. Left to the browser, Safari holds a
+     left-to-right swipe while it decides whether it is its own "back" gesture, so the strip stuck
+     going that way; taking every step also stops it dead at its ends, without changing page. */
+  var newsWheel = 0, newsDir = 0, newsSwiping = false;
+  function wheelNews(e) {
+    e.preventDefault();
+    clearTimeout(newsWheel);
+    newsGlide++;                                   /* takes over from a glide */
+    if (!newsSwiping) newsDir = 0;                 /* a new swipe */
+    newsSwiping = true;
+    track.classList.add("is-wheeling");
+    var dx = e.deltaMode === 1 ? e.deltaX * 16 : e.deltaX;
+    newsDir += dx;
+    track.scrollLeft += dx;
+    newsWheel = setTimeout(function () {
+      /* rest on a card in the direction of the swipe: past 30% of the way to the next card goes on
+         to it, less falls back, so a swipe never ends pulled the other way */
+      newsSwiping = false;
+      var stops = newsStops(), s = track.scrollLeft, to = stops[0];
+      for (var i = 0; i < stops.length - 1; i++) {
+        if (s >= stops[i] && s <= stops[i + 1]) {
+          var f = stops[i + 1] > stops[i] ? (s - stops[i]) / (stops[i + 1] - stops[i]) : 0;
+          to = newsDir >= 0 ? (f > 0.3 ? stops[i + 1] : stops[i]) : (f < 0.7 ? stops[i] : stops[i + 1]);
+          break;
+        }
+        if (s > stops[i + 1]) to = stops[i + 1];
+      }
+      glideNews(to);
+    }, 90);
+  }
+  function setNewsLarge(large) {
+    var btn = document.getElementById("news-size");
+    newsEl.classList.toggle("is-large", large);
+    btn.setAttribute("aria-pressed", large ? "true" : "false");
+    btn.setAttribute("aria-label", large ? "Hide summaries" : "Show summaries");
+    btn.querySelector("use").setAttribute("href", large ? "#i-zoom-out" : "#i-zoom-in");
+  }
+  function setNewsHidden(hidden) {
+    newsEl.hidden = hidden;
+    newsShow.hidden = !hidden;
+    try { localStorage.setItem(NEWS_KEY, hidden ? "hidden" : "shown"); } catch (e) { /* storage blocked: this visit only */ }
+  }
+
+  if (NEWS.length) {
+    renderNews();
+    var newsHidden = false;
+    try { newsHidden = localStorage.getItem(NEWS_KEY) === "hidden"; } catch (e) { /* storage blocked */ }
+    newsEl.hidden = newsHidden;
+    newsShow.hidden = !newsHidden;
+    try { setNewsLarge(localStorage.getItem(NEWS_SIZE_KEY) === "large"); } catch (e) { /* storage blocked */ }
+    document.getElementById("news-size").addEventListener("click", function () {
+      var large = !newsEl.classList.contains("is-large");
+      setNewsLarge(large);
+      try { localStorage.setItem(NEWS_SIZE_KEY, large ? "large" : "small"); } catch (e) { /* storage blocked: this visit only */ }
+      setTimeout(labelNews, REDUCED.matches ? 0 : 340); /* the cards change width: count again once they have (320ms in styles.css) */
+    });
+    track.addEventListener("scroll", labelNews, { passive: true });
+    window.addEventListener("resize", labelNews);
+    newsPrev.addEventListener("click", function () { stepNews(-1); });
+    newsNext.addEventListener("click", function () { stepNews(1); });
+    document.getElementById("news-hide").addEventListener("click", function () { setNewsHidden(true); newsShow.focus(); });
+    newsShow.addEventListener("click", function () { setNewsHidden(false); labelNews(); newsPrev.focus(); });
+  } else {
+    newsEl.hidden = true;
+  }
+
   /* light (Stone) is the default; dark (Graphite) is remembered once chosen */
   var themeBtn = document.getElementById("theme-toggle");
   function labelTheme() {
@@ -2020,6 +2196,7 @@
   document.getElementById("header-counts").textContent = SHELVES.length + " shelves · " + liveCount + " roadmaps";
   document.getElementById("header-ids").textContent = TOTAL_IDS.toLocaleString("en-IN") + " tracked topics, one progress";
   route();
+  if (NEWS.length) labelNews();
 })();
 </script>
 </body>
