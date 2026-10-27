@@ -67,7 +67,9 @@
   --pill: rgba(255, 255, 255, 0.55);       /* stage markers */
   --ring-hole: #efebe4;
   --knob: #ffffff;
-  --glyph: rgba(42, 39, 35, 0.62);
+  --glyph-ink: rgba(36, 36, 33, 0.30);    /* an engraved shelf symbol: the groove, */
+  --glyph-lit: rgba(255, 255, 255, 0.85); /* the light on its lower lip, */
+  --glyph-dim: rgba(36, 36, 33, 0.16);    /* and the shadow on its upper one */
   --shade: rgba(40, 40, 36, 0.06);         /* the shadow each half of the page casts while it parts; faint, as dark shadows look dirty on light */
   --menu: #f4f1ea;
   --sketch: rgb(36 36 33 / 0.07);          /* placeholders, while a page loads */
@@ -162,7 +164,9 @@
   --pill: rgba(28, 29, 32, 0.55);
   --ring-hole: #1b1c1f;
   --knob: #d6d6d2;
-  --glyph: rgba(255, 255, 255, 0.72);
+  --glyph-ink: rgba(0, 0, 0, 0.42);
+  --glyph-lit: rgba(255, 255, 255, 0.12);
+  --glyph-dim: rgba(0, 0, 0, 0.55);
   --shade: rgba(0, 0, 0, 0.45);
   --menu: #1b1c1f;
   --sketch: rgba(255, 255, 255, 0.06);
@@ -308,9 +312,17 @@ a { color: inherit; }
 }
 .shelf-chip.count { left: 14px; bottom: 14px; }
 .shelf-chip.number { right: 14px; top: 14px; font-family: var(--mono); font-weight: 500; color: var(--text); }
+/* the shelf's symbol, large in the middle of the tile and pressed into the glass like an
+   engraving: a fine line a shade darker than the pane, lit on its lower lip and shadowed on its
+   upper one, as light from above falls into a groove. Its line weight is set here (the sprite
+   leaves it out for these symbols), so it stays fine at this size. */
 .shelf-glyph {
-  position: absolute; z-index: 1; right: 16px; bottom: 14px;
-  width: 30px; height: 30px; color: var(--glyph);
+  position: absolute; z-index: 1; left: 50%; top: 50%;
+  width: 64px; height: 64px; margin: -32px 0 0 -32px;
+  stroke-width: 0.9;
+  color: var(--glyph-ink);
+  filter: drop-shadow(0 1px 0 var(--glyph-lit)) drop-shadow(0 -1px 0 var(--glyph-dim));
+  pointer-events: none;
 }
 
 .shelf-meta { text-align: center; }
@@ -1110,5 +1122,6 @@ a.branch-card:hover { border-color: var(--edge-hover); }
   .roadmap-stage { padding: 14px 10px; border-radius: 22px; }
   .progress { min-width: 0; width: 100%; }
   .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .shelf-glyph { width: 38px; height: 38px; margin: -29px 0 0 -19px; stroke-width: 1.1; } /* a little above centre, clear of the count chip */
   .branch-list { grid-template-columns: minmax(0, 1fr); }
 }

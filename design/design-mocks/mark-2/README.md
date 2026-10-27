@@ -253,6 +253,11 @@ The site uses one material, frosted glass, over a softly lit background, in two 
   - The roadmap panel is a very faint pane with no blur, so the blocks on it still see the lights behind.
 - **Accent.** It is used only for progress and for things that are done: ticks, done blocks with their spine and connectors, the progress bar and ring, and the Continue button.
 - **Labels.** These are flat muted tones: Pick one is olive, Project is dusty clay-grey in light and clay in dark, shared counts (↔) are taupe-grey in light and grey in dark. Each shelf is lit by two muted tones of its own, from one stone, slate, sage and teal-grey family (`LOOK` in `index.html`). In the light theme each tint is laid down twice so it does not wash out.
+- **Shelf symbols.** Each shelf tile's symbol sits large in its middle (64px, 38px on phones and set a little high to clear the count chip). It is drawn as an engraving pressed into the glass, rather than printed on it:
+  - a fine line (stroke 0.9) a shade darker than the pane;
+  - a 1px highlight on its lower lip and a 1px shadow on its upper one, as light from above falls into a groove.
+  - The tokens are `--glyph-ink`, `--glyph-lit` and `--glyph-dim`. In dark mode the groove is darker still.
+  - These 15 symbols leave out their stroke width in the sprite, so `.shelf-glyph` sets it; every other icon keeps 1.6.
 
 ## Progress
 
