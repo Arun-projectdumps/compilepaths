@@ -169,13 +169,35 @@ All of it is done within about 0.9s, even for the longest list.
 
 - Each row has a checkbox and a dropdown arrow.
   - The checkboxes work and use the same permanent IDs as everywhere else.
-  - The dropdown arrow is a design placeholder for now and is not interactive.
+  - The dropdown arrow opens the topic's courses and videos (below).
 - The rest of the page freezes:
   - The page is `inert` (no clicks, no keyboard focus). This is set only once the card has landed, so restyling the page doesn't add to the cost of the first frames.
   - Scrolling is locked.
   - The page is not painted at all, apart from the backdrop.
   - The roadmap is never re-rendered.
   - A very long list scrolls inside the zoomed view.
+
+**A topic's courses and videos**
+
+Clicking a row's dropdown arrow opens two blocks of suggestions for that topic, branching off the zoomed card:
+
+- **Free courses** (with certificates).
+- **Playlists & one-shots** (videos, in the language picked in the toolbar).
+
+How it opens (timings in `RES_OPEN` in `index.html`; about 0.67s in all, and folding takes about 0.47s). Nothing fades:
+
+| Beat | When | What moves |
+|---|---|---|
+| **Make room** | 0–224 | The arrow turns to point right and its row is marked. The card, with its heading, glides left so the card and the blocks together sit centred on the screen. |
+| **Line** | from 196 | A dotted line, like the roadmap's branches, draws out from the card's right edge, exactly level with the arrow. Then a spine draws up and down from where the line ends, and a short stub draws into each block. |
+| **Blocks** | from 427 | The two blocks wipe in from the line's side and settle 12px, the second 42ms after the first. They sit above and below the line, kept inside the screen. |
+
+- **Only one row is open at a time.** Another row's arrow folds the open one away (blocks, then stubs, spine and line, in reverse) and draws out its own. The card stays where it is meanwhile.
+- **Closing:** the same arrow, Esc, the back button or a click outside all fold it away (`RES_CLOSE`), and the card glides back to the middle. Esc and the back button close the blocks first, and the back button then zooms out as usual. Clicks on the blocks themselves don't zoom out.
+- **Narrow screens:** when the blocks don't fit beside the card (they need at least 250px), the card moves up to the top instead. The line goes out a few pixels past its right edge and runs down that side, and the two blocks sit under the card, joined from the right. If they run past the bottom of the screen, the zoomed view scrolls just enough to show them while keeping the open row on screen.
+- **Resizing the window** while a row is open folds it away at once, with no motion.
+- **The arrow** is a real button (`aria-expanded`), and each block is a labelled region.
+- **The suggestions are samples:** made-up course and channel names, built from the topic's name, with lengths that vary by topic and links to example.com. Real picks (free certificate courses, YouTube playlists and one-shots per language) still need choosing.
 
 ## The news strip
 

@@ -7,7 +7,7 @@
   <meta name="description" content="CompilePaths design mock mark-2: shelves, branches and every roadmap on a central spine.">
   <!-- apply the saved theme before the first paint, so the dark theme never flashes light -->
   <script>try { if (localStorage.getItem("compilepaths-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
-  <link rel="stylesheet" href="styles.css?v=12"><!-- bump ?v= when styles.css changes, so browsers drop their cached copy -->
+  <link rel="stylesheet" href="styles.css?v=15"><!-- bump ?v= when styles.css changes, so browsers drop their cached copy -->
 </head>
 <body>
 
@@ -40,6 +40,8 @@
     <symbol id="i-zoom-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6M15.5 15.5L20 20"/></symbol>
     <symbol id="i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6M10.5 7.5v6M15.5 15.5L20 20"/></symbol>
     <symbol id="i-out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h6.5V10M12.5 3.5L4 12"/></symbol>
+    <symbol id="i-course" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6L8 3l6.5 3L8 9z"/><path d="M4.5 7.6v3c1 1 2.2 1.4 3.5 1.4s2.5-.4 3.5-1.4v-3M14.5 6v3.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="13" height="10" rx="2.5"/><path d="M6.5 6v4l3.5-2z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
   </defs>
 </svg>
@@ -682,8 +684,11 @@
       var t = tick(li.dataset.id, "Mark " + orig[i].querySelector(".child-label").textContent + " as done");
       t.querySelector("input").checked = done.has(li.dataset.id);
       li.insertBefore(t, li.firstChild);
-      var chev = el("span", "row-chevron");
-      chev.setAttribute("aria-hidden", "true"); /* design only for now: not interactive */
+      li.dataset.label = orig[i].querySelector(".child-label").textContent;
+      var chev = el("button", "row-chevron");      /* opens the topic's courses and videos */
+      chev.type = "button";
+      chev.setAttribute("aria-expanded", "false");
+      chev.setAttribute("aria-label", "Courses and videos for " + li.dataset.label);
       chev.appendChild(icon("chevron"));
       li.appendChild(chev);
     });
@@ -850,6 +855,7 @@
 
   function zoomOut() {
     if (!zoom || busy) return;
+    if (zoom.res) { closeRes(true, zoomOut); return; } /* fold the courses and videos away first */
     busy = true;
     var z = zoom, g = z.g, c = z.clone, out = z.out;
     if (layer.scrollTop) {
@@ -927,9 +933,224 @@
     if (zoom) finishZoomOut(zoom);
   }
 
+  /* ---------- a topic's courses and videos (inside the zoomed card) ----------
+     Each row of the zoomed card has a dropdown arrow. Clicking it turns the arrow to point right,
+     and the card glides to the left of the screen to make room (its heading goes with it). A
+     dotted line then draws out from the card's right edge, level with the arrow, and splits in
+     two: one branch to a block of free courses (with certificates), one to a block of playlists
+     and one-shot videos. The blocks wipe in from the line's side; nothing fades. Only one row is
+     open at a time: another row's arrow folds the open one back up and draws out its own, with the
+     card staying where it is. The same arrow, Esc, or zooming out folds it all away, and the card
+     glides back to the middle.
+     On screens too narrow to fit the blocks beside the card, the card moves up instead, the line
+     runs down just outside its right edge, and the blocks sit under it (the zoomed view scrolls
+     to show them). The links are samples for now (example.com), named from the topic. */
+  var RES_OPEN = {
+    move:   [0, 224, "cubic-bezier(0.55, 0, 0.2, 1)"],    /* the card makes room */
+    trunk:  [0, 105, "cubic-bezier(0.3, 0, 0.2, 1)"],     /* these start once the card has moved */
+    spine:  [91, 112, "cubic-bezier(0.3, 0, 0.2, 1)"],
+    stubs:  [182, 77, "cubic-bezier(0.3, 0, 0.2, 1)"],
+    blocks: [231, 196, "cubic-bezier(0.2, 0.7, 0.3, 1)"]  /* the second one RES_LAG later */
+  };
+  var RES_CLOSE = {
+    blocks: [0, 119, "cubic-bezier(0.4, 0, 0.7, 0.2)"],
+    stubs:  [84, 63, "cubic-bezier(0.4, 0, 0.7, 0.2)"],
+    spine:  [133, 77, "cubic-bezier(0.4, 0, 0.7, 0.2)"],
+    trunk:  [196, 77, "cubic-bezier(0.4, 0, 0.7, 0.2)"],
+    move:   [259, 210, "cubic-bezier(0.45, 0, 0.2, 1)"]
+  };
+  var RES_LAG = 42;         /* between the two blocks (28 when folding) */
+  var RES_W = [250, 340];   /* the blocks' width beside the card: below the least, they go under it */
+
+  /* sample suggestions for a topic, until real courses and videos are chosen */
+  function suggestions(label) {
+    var h = 0;
+    for (var i = 0; i < label.length; i++) h = (h * 31 + label.charCodeAt(i)) % 997;
+    var lang = document.getElementById("language").value;
+    return {
+      courses: [
+        { name: label + ": beginner to job-ready", meta: "Sample course platform · Free certificate · " + (4 + h % 9) + " h" },
+        { name: label + " in practice", meta: "Sample university · Free to audit · " + (2 + h % 5) + " weeks" }
+      ],
+      videos: [
+        { name: label + ": full playlist", meta: "Playlist · " + (8 + h % 30) + " videos · " + lang },
+        { name: label + " in one video", meta: "One-shot · " + (1 + h % 4) + " h " + (10 + h % 50) + " min · " + lang }
+      ]
+    };
+  }
+  function resBlock(kind, items, label) {
+    var block = el("section", "res res-block");
+    block.setAttribute("aria-label", (kind === "courses" ? "Free courses" : "Playlists and one-shots") + " for " + label);
+    var head = el("h3", "res-title");
+    head.appendChild(icon(kind === "courses" ? "course" : "play"));
+    head.appendChild(document.createTextNode(kind === "courses" ? "Free courses" : "Playlists & one-shots"));
+    head.appendChild(el("span", "res-note", kind === "courses" ? "with certificates" : "videos"));
+    block.appendChild(head);
+    var list = el("ul", "res-list");
+    items.forEach(function (it) {
+      var li = el("li"), a = el("a", "res-item");
+      a.href = "https://example.com/" + kind;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.appendChild(el("span", "res-name", it.name));
+      a.appendChild(el("span", "res-meta", it.meta));
+      a.appendChild(icon("out", "res-out"));
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    block.appendChild(list);
+    return block;
+  }
+  /* a piece of dotted line, in the zoomed view's own coordinates (it scrolls with the card) */
+  function resLine(dir, x, y, len) {
+    var n = el("div", "res res-line " + dir);
+    n.style.left = x + "px";
+    n.style.top = y + layer.scrollTop + "px";
+    n.style[dir === "h" ? "width" : "height"] = Math.max(0, len) + "px";
+    layer.appendChild(n);
+    return n;
+  }
+  function wipe(from) { /* a clip that hides everything, opening from one side */
+    return {
+      left: "inset(0 100% 0 0 round 16px)", right: "inset(0 0 0 100% round 16px)",
+      open: "inset(0 0 0 0 round 16px)"
+    }[from];
+  }
+
+  function toggleRes(li) {
+    if (!zoom || busy || !zoom.clone.contains(li)) return;
+    if (zoom.res && zoom.res.li === li) closeRes(true);
+    else if (zoom.res) closeRes(false, function () { openRes(li); });
+    else openRes(li);
+  }
+
+  function openRes(li) {
+    var z = zoom, c = z.clone, vp = viewport(), A = [];
+    busy = true;
+    if (!z.home) z.home = { left: num(c.style.left), top: num(c.style.top), hl: num(z.heading.style.left), ht: num(z.heading.style.top), scroll: layer.scrollTop, overflow: layer.style.overflow };
+    var C = c.getBoundingClientRect(), label = li.dataset.label, data = suggestions(label);
+    var BW = Math.min(RES_W[1], vp.w - 32 - C.width - 62), wide = BW >= RES_W[0];
+    var dx = 0, dy = 0;
+    if (wide) dx = Math.round(Math.max(16, (vp.w - (C.width + 62 + BW)) / 2) - C.left);
+    else { BW = C.width - 14; dy = Math.min(0, Math.round(topMin() - C.top)); } /* up to the top, never down */
+    var moved = Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5;
+    var Cx = { left: C.left + dx, right: C.right + dx, top: C.top + dy, bottom: C.bottom + dy };
+    var ch = li.querySelector(".row-chevron").getBoundingClientRect(), y = Math.round(ch.top + ch.height / 2 + dy);
+    var R = li.getBoundingClientRect();
+
+    /* the two blocks, measured at their width before they are placed */
+    var blocks = [resBlock("courses", data.courses, label), resBlock("videos", data.videos, label)];
+    blocks.forEach(function (b) { b.style.width = BW + "px"; b.style.visibility = "hidden"; layer.appendChild(b); });
+    var hA = blocks[0].offsetHeight, hB = blocks[1].offsetHeight, x0 = Math.round(Cx.right + 1), aTop, bTop, bx, gx;
+    if (wide) {
+      bx = x0 + 62;
+      aTop = y - 12 - hA; bTop = y + 12;
+      var lo = 16 - aTop, hi = vp.h - 16 - (bTop + hB), sh = lo > 0 ? lo : hi < 0 ? hi : 0;
+      aTop += sh; bTop += sh;
+    } else {
+      bx = Math.round(Cx.left);
+      gx = x0 + 6;
+      aTop = Math.round(Cx.bottom + 20); bTop = aTop + hA + 12;
+    }
+    var aC = aTop + hA / 2, bC = bTop + hB / 2;
+    blocks.forEach(function (b, i) { b.style.left = bx + "px"; b.style.top = (i ? bTop : aTop) + layer.scrollTop + "px"; b.style.visibility = ""; });
+
+    /* the dotted line: out from the card's edge level with the arrow, then split to each block */
+    var sx = wide ? x0 + 36 : gx, top = Math.min(aC, y), bottom = Math.max(bC, y);
+    var trunk = resLine("h", x0, y - 1, sx - x0 + 1);
+    var spine = resLine("v", sx - 1, top, bottom - top);
+    var stubs = wide ? [resLine("h", sx, aC - 1, bx - sx), resLine("h", sx, bC - 1, bx - sx)]
+                     : [resLine("h", bx + BW, aC - 1, sx - bx - BW), resLine("h", bx + BW, bC - 1, sx - bx - BW)];
+    layer.appendChild(blocks[0]); layer.appendChild(blocks[1]);   /* over the lines */
+
+    li.classList.add("is-open");
+    var btn = li.querySelector(".row-chevron");
+    btn.setAttribute("aria-expanded", "true");
+    z.res = { li: li, els: [trunk, spine].concat(stubs, blocks), parts: { trunk: trunk, spine: spine, stubs: stubs, blocks: blocks }, wide: wide, dx: dx, dy: dy, y: y, top: top, bottom: bottom };
+
+    var lag = moved ? RES_OPEN.move[1] - 28 : 0, then = function (p, extra) { return [p[0] + lag + (extra || 0), p[1], p[2]]; };
+    if (moved) [c, z.heading].forEach(function (n) { run(A, n, [{ transform: shift(0, 0) }, { transform: shift(dx, dy) }], RES_OPEN.move); });
+    run(A, trunk, [{ clipPath: "inset(-2px 100% -2px 0)" }, { clipPath: "inset(-2px 0 -2px 0)" }], then(RES_OPEN.trunk), { fill: "both" });
+    run(A, spine, [{ clipPath: "inset(" + (y - top) + "px -2px " + (bottom - y) + "px -2px)" }, { clipPath: "inset(0 -2px 0 -2px)" }], then(RES_OPEN.spine), { fill: "both" });
+    stubs.forEach(function (s) {
+      run(A, s, [{ clipPath: wide ? "inset(-2px 100% -2px 0)" : "inset(-2px 0 -2px 100%)" }, { clipPath: "inset(-2px 0 -2px 0)" }], then(RES_OPEN.stubs), { fill: "both" });
+    });
+    blocks.forEach(function (b, i) {
+      run(A, b, [{ clipPath: wipe(wide ? "left" : "right"), transform: shift(wide ? -12 : 12, 0) }, { clipPath: wipe("open"), transform: shift(0, 0) }], then(RES_OPEN.blocks, i * RES_LAG), { fill: "both" });
+    });
+    together(A, z).then(function () {
+      if (zoom !== z) return;
+      if (moved) [c, z.heading].forEach(function (n) { n.style.left = num(n.style.left) + dx + "px"; n.style.top = num(n.style.top) + dy + "px"; });
+      A.forEach(function (a) { a.cancel(); });
+      busy = false;
+      if (!wide) {                                   /* under the card: scroll them into view, keeping the row on screen */
+        var need = bTop + hB + 20 - vp.h, room = R.top + dy - 16;
+        if (need > 0) {
+          layer.style.overflow = "auto";
+          layer.scrollTo({ top: layer.scrollTop + Math.max(0, Math.min(need, room)), behavior: REDUCED.matches ? "auto" : "smooth" });
+        }
+      }
+    }, function () { /* cut short */ });
+  }
+
+  /* fold the open row's line and blocks away; `full` also brings the card back to the middle */
+  function closeRes(full, then) {
+    var z = zoom, r = z && z.res;
+    if (!r) { if (then) then(); return; }
+    var A = [], c = z.clone, p = r.parts, h = z.home;
+    busy = true;
+    r.li.classList.remove("is-open");
+    r.li.querySelector(".row-chevron").setAttribute("aria-expanded", "false");
+    p.blocks.forEach(function (b, i) {
+      run(A, b, [{ clipPath: wipe("open"), transform: shift(0, 0) }, { clipPath: wipe(r.wide ? "left" : "right"), transform: shift(r.wide ? -12 : 12, 0) }], [RES_CLOSE.blocks[0] + (1 - i) * RES_LAG * 2 / 3, RES_CLOSE.blocks[1], RES_CLOSE.blocks[2]]);
+    });
+    p.stubs.forEach(function (s) {
+      run(A, s, [{ clipPath: "inset(-2px 0 -2px 0)" }, { clipPath: r.wide ? "inset(-2px 100% -2px 0)" : "inset(-2px 0 -2px 100%)" }], RES_CLOSE.stubs, { fill: "both" });
+    });
+    run(A, p.spine, [{ clipPath: "inset(0 -2px 0 -2px)" }, { clipPath: "inset(" + (r.y - r.top) + "px -2px " + (r.bottom - r.y) + "px -2px)" }], RES_CLOSE.spine, { fill: "both" });
+    run(A, p.trunk, [{ clipPath: "inset(-2px 0 -2px 0)" }, { clipPath: "inset(-2px 100% -2px 0)" }], RES_CLOSE.trunk, { fill: "both" });
+    var bx = 0, by = 0;
+    if (full) {
+      if (layer.scrollTop !== h.scroll) layer.scrollTo({ top: h.scroll, behavior: REDUCED.matches ? "auto" : "smooth" });
+      bx = h.left - num(c.style.left); by = h.top - num(c.style.top);
+      [c, z.heading].forEach(function (n) { run(A, n, [{ transform: shift(0, 0) }, { transform: shift(bx, by) }], RES_CLOSE.move, { fill: "both" }); });
+    }
+    together(A, z).then(function () {
+      if (zoom !== z) return;
+      r.els.forEach(function (n) { n.remove(); });
+      if (full) {
+        c.style.left = h.left + "px"; c.style.top = h.top + "px";
+        z.heading.style.left = h.hl + "px"; z.heading.style.top = h.ht + "px";
+        layer.style.overflow = h.overflow;
+        z.home = null;
+      }
+      A.forEach(function (a) { a.cancel(); });
+      z.res = null;
+      busy = false;
+      if (then) then();
+    }, function () { /* cut short */ });
+  }
+  /* at once, with no motion (the window changed size) */
+  function dropRes() {
+    var z = zoom, r = z && z.res;
+    if (!r) return;
+    r.els.forEach(function (n) { n.remove(); });
+    r.li.classList.remove("is-open");
+    r.li.querySelector(".row-chevron").setAttribute("aria-expanded", "false");
+    if (z.home) {
+      z.clone.style.left = z.home.left + "px"; z.clone.style.top = z.home.top + "px";
+      z.heading.style.left = z.home.hl + "px"; z.heading.style.top = z.home.ht + "px";
+      layer.style.overflow = z.home.overflow;
+      layer.scrollTop = z.home.scroll;
+    }
+    z.home = null;
+    z.res = null;
+  }
+
   /* landed and the window changes size: keep the card centred */
   window.addEventListener("resize", function () {
     if (!zoom || busy) return;
+    dropRes();
     var c = zoom.clone, vp = viewport(), r = c.getBoundingClientRect();
     var dx = (vp.w - r.width) / 2 - r.left;
     var dy = Math.max(topMin(), (vp.h - HEAD - r.height) / 2 + HEAD) - r.top - layer.scrollTop;
@@ -956,13 +1177,18 @@
     paint();
   });
   backBtn.addEventListener("click", zoomOut);
+  layer.addEventListener("click", function (e) {
+    var b = e.target.closest(".row-chevron");
+    if (b) toggleRes(b.closest(".child"));
+  });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (zoom) zoomOut(); else if (overview) exitOverview();
+    if (zoom && zoom.res) { if (!busy) closeRes(true); } /* Esc folds the courses and videos first */
+    else if (zoom) zoomOut(); else if (overview) exitOverview();
   });
   /* a click anywhere outside the zoomed card also zooms back out */
   document.addEventListener("click", function (e) {
-    if (zoom && !busy && !zoom.clone.contains(e.target) && !backBtn.contains(e.target)) zoomOut();
+    if (zoom && !busy && !zoom.clone.contains(e.target) && !backBtn.contains(e.target) && !e.target.closest(".res")) zoomOut();
   });
 
   /* ---------- the overview map ----------
