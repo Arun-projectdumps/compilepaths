@@ -7,7 +7,7 @@
   <meta name="description" content="CompilePaths design mock mark-2: shelves, branches and every roadmap on a central spine.">
   <!-- apply the saved theme before the first paint, so the dark theme never flashes light -->
   <script>try { if (localStorage.getItem("compilepaths-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
-  <link rel="stylesheet" href="styles.css?v=3"><!-- bump ?v= when styles.css changes, so browsers drop their cached copy -->
+  <link rel="stylesheet" href="styles.css?v=4"><!-- bump ?v= when styles.css changes, so browsers drop their cached copy -->
 </head>
 <body>
 
@@ -36,6 +36,8 @@
     <symbol id="i-reset" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a5 5 0 1 0 1.5-3.5M3 3v2.5h2.5"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6M15.5 15.5L20 20"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6M10.5 7.5v6M15.5 15.5L20 20"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
   </defs>
 </svg>
@@ -155,6 +157,7 @@
         </div>
 
         <div class="flow" id="flow"></div>
+        <div class="overview" id="overview" hidden></div>
       </div>
     </div>
   </section>
@@ -167,6 +170,7 @@
 
 <div class="focus-layer" id="focus-layer" hidden></div>
 <button type="button" class="btn zoom-back" id="zoom-back" aria-label="Zoom back out to the roadmap" hidden><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+<button type="button" class="btn ov-btn" id="overview-btn" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#i-zoom-out"/></svg><span>Overview</span></button>
 
 <script src="data.js"></script>
 <script>
@@ -335,7 +339,7 @@
   var PHONE = window.matchMedia("(max-width: 699px)");
   PHONE.addEventListener("change", function () {
     var v = document.getElementById("view-roadmap");
-    if (current && !zoom && !v.hidden && !v.classList.contains("is-sketch")) renderRoadmap(current);
+    if (current && !zoom && !ovFx && !v.hidden && !v.classList.contains("is-sketch")) renderRoadmap(current, true);
   });
 
   function childList(subs, side, parentName) {
@@ -367,8 +371,9 @@
     crumbs(document.getElementById("roadmap-crumbs"), [["Library", "#/"], [entry.shelf.name, "#/shelf/" + entry.shelf.n], [entry.branch.name]]);
     document.getElementById("roadmap-title").textContent = entry.branch.name;
   }
-  function renderRoadmap(entry) {
+  function renderRoadmap(entry, keepOverview) {
     unsketch();
+    if (!keepOverview) resetOverview();
     roadmapHead(entry);
     var branch = entry.branch;
     var why = document.getElementById("why-list");
@@ -441,6 +446,7 @@
     document.querySelectorAll("#flow .row").forEach(function (row) {
       row.classList.toggle("done", done.has(row.dataset.id));
     });
+    if (overview) paintOverview();
 
     var ringPct = Math.min(100, Math.round((done.size / TOTAL_IDS) * 100));
     if (current && !document.getElementById("view-roadmap").hidden) {
@@ -539,7 +545,7 @@
     list.forEach(function (a) { a.pause(); });
     return new Promise(function (resolve, reject) {
       requestAnimationFrame(function () { requestAnimationFrame(function () {
-        if (zoom !== z && move !== z && filling !== z) return;
+        if (zoom !== z && move !== z && filling !== z && ovFx !== z) return;
         list.forEach(function (a) { a.play(); });
         if (started) list[0].ready.then(function () { if (zoom === z || move === z || filling === z) started(); }, function () { /* cancelled */ });
         Promise.all(list.map(function (a) { return a.finished; })).then(resolve, reject);
@@ -932,10 +938,348 @@
     paint();
   });
   backBtn.addEventListener("click", zoomOut);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") zoomOut(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (zoom) zoomOut(); else if (overview) exitOverview();
+  });
   /* a click anywhere outside the zoomed card also zooms back out */
   document.addEventListener("click", function (e) {
     if (zoom && !busy && !zoom.clone.contains(e.target) && !backBtn.contains(e.target)) zoomOut();
+  });
+
+  /* ---------- the overview map ----------
+     A long roadmap can't be seen whole by shrinking it: Full-Stack would need 8%, and its text would
+     be about a pixel high. So "Overview" lays the same roadmap out flat instead: one band per stage,
+     one small chip per parent block (its name, whether it is done, and topics done / total), with no
+     descriptions or topic lists. It is a map, not a place to tick: clicking a chip goes back to the
+     full view, centred on that block.
+     The switch is the camera pulling back, and nothing fades. Each block on screen glides into its
+     chip: the chip's glass shrinks from the block's box while its label travels from the block's
+     title. Its topic card shrinks into the chip, and the stage markers travel to their bands.
+     A beat later the rest of the map closes in around them: what belongs above comes down from the
+     top edge as one piece, what belongs below comes up from the bottom as one piece, so nothing
+     crosses on the way. If you were down in the roadmap, the page scrolls up so the map starts at
+     the top, and the toolbar comes down with the top piece; the panel's foot rises with the
+     footer, and the spine grows out from the middle of the screen. Going back plays it the other
+     way, aimed at the block you picked, or at the place you left. Every moving part is a compositor animation on one clock, started
+     together once their first frame (identical to the page) has been drawn. */
+  var OV_IN = {
+    fly:   [0, 420, "cubic-bezier(0.5, 0, 0.15, 1)"],     /* blocks into chips, markers to their bands */
+    fold:  [0, 260, "cubic-bezier(0.45, 0, 0.3, 1)"],     /* topic cards shrink into their chips */
+    enter: [150, 340, "cubic-bezier(0.2, 0.7, 0.3, 1)"]   /* a beat later, the rest closes in from the edges */
+  };
+  var OV_OUT = {
+    fly:    [0, 400, "cubic-bezier(0.5, 0, 0.15, 1)"],
+    unfold: [140, 300, "cubic-bezier(0.2, 0.7, 0.3, 1)"], /* topic cards grow out of the chips as they land, the rest closes in */
+    leave:  [0, 240, "cubic-bezier(0.4, 0, 0.7, 0.2)"]
+  };
+  var FOLDED = 0.001;       /* a topic card's size inside its chip: it shrinks to (and grows from) a point */
+  var ovEl = document.getElementById("overview");
+  var ovBtn = document.getElementById("overview-btn");
+  var roadmapView = document.getElementById("view-roadmap");
+  var overview = null;      /* while the map is shown: { Y }, where the full view was left */
+  var ovFx = null;          /* the switch in flight */
+
+  function buildOverview() {
+    ovEl.textContent = "";
+    ovEl.classList.toggle("hide-optional", !document.getElementById("show-optional").checked);
+    var list = el("ol", "ov-stages");
+    current.branch.stages.forEach(function (stage, si) {
+      var band = el("li", "ov-stage");
+      var label = el("h2", "stage-label");
+      label.appendChild(el("span", "num", String(si + 1).padStart(2, "0")));
+      label.appendChild(el("span", null, stage[0]));
+      band.appendChild(label);
+      var chips = el("ul", "ov-chips");
+      stage[1].forEach(function (b) {
+        var type = b[2].toLowerCase(), item = el("li", "type-" + type);
+        var chip = el("button", "ov-chip type-" + type);
+        chip.type = "button";
+        chip.dataset.id = b[0];
+        chip.dataset.type = TYPE_BADGE[b[2]][1];
+        chip.subs = b[5].map(function (s) { return s[0]; });
+        var box = el("span", "ov-tick");
+        box.appendChild(icon("tick"));
+        chip.appendChild(box);
+        chip.appendChild(el("span", "ov-name", b[1]));
+        if (chip.subs.length) chip.appendChild(el("span", "ov-count"));
+        item.appendChild(chip);
+        chips.appendChild(item);
+      });
+      band.appendChild(chips);
+      list.appendChild(band);
+    });
+    ovEl.appendChild(list);
+  }
+  function paintOverview() {
+    ovEl.querySelectorAll(".ov-chip").forEach(function (chip) {
+      var on = done.has(chip.dataset.id), n = chip.subs.filter(function (id) { return done.has(id); }).length;
+      chip.classList.toggle("is-done", on);
+      var count = chip.querySelector(".ov-count");
+      if (count) count.textContent = n + "/" + chip.subs.length;
+      chip.setAttribute("aria-label", chip.querySelector(".ov-name").textContent + ", " + chip.dataset.type + (on ? ", done" : "") +
+        (chip.subs.length ? ", " + n + " of " + chip.subs.length + " topics done" : "") + ". Open in the full view.");
+    });
+  }
+  function labelOvButton() {
+    ovBtn.setAttribute("aria-pressed", overview ? "true" : "false");
+    ovBtn.querySelector("use").setAttribute("href", overview ? "#i-zoom-in" : "#i-zoom-out");
+    ovBtn.querySelector("span").textContent = overview ? "Full view" : "Overview";
+  }
+  function syncOvButton() {
+    ovBtn.hidden = !(shown && shown.kind === "roadmap") || roadmapView.classList.contains("is-sketch");
+  }
+  /* back to the full view at once, with no motion: a new page, or the same one drawn again */
+  function resetOverview() {
+    if (ovFx) endOvFx(ovFx);
+    overview = null;
+    roadmapView.classList.remove("is-overview");
+    ovEl.hidden = true;
+    ovEl.textContent = "";
+    labelOvButton();
+  }
+
+  /* what the screen shows of a set of pieces, keyed */
+  function rectsOf(list, key) {
+    var out = {};
+    list.forEach(function (n, i) { var r = n.getBoundingClientRect(); if (r.height) out[key ? key(n, i) : i] = { el: n, r: r }; });
+    return out;
+  }
+  function chromeOf() {
+    return Array.prototype.slice.call(stageEl.querySelectorAll(":scope > .toolbar, :scope > .legend")).concat([camera.querySelector(".site-footer")]);
+  }
+  function center(r) { return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+  /* a copy of a piece, drawn where it was (r), inside a layer whose box is L */
+  function standIn(n, r, layer, L) {
+    var c = copyOf(n);
+    c.removeAttribute("tabindex");
+    c.style.cssText += ";position:absolute;margin:0;left:" + (r.left - L.left) + "px;top:" + (r.top - L.top) + "px;width:" + r.width + "px;height:" + r.height + "px";
+    layer.appendChild(c);
+    return c;
+  }
+  function offEdge(r, above, vp) { return above ? -(r.bottom + 24) : vp.h - r.top + 24; }
+  /* pieces that come in past the top or bottom edge of the screen (or go out past it) travel as one
+     rigid piece per edge, so they keep their places among themselves and never cross */
+  function edges() { return { up: [], down: [] }; }
+  function runEdges(A, g, part, arriving, vp) {
+    var lift = 0, drop = 0;
+    g.up.forEach(function (p) { lift = Math.max(lift, p.r.bottom + 24); });
+    g.down.forEach(function (p) { drop = Math.max(drop, vp.h - p.r.top + 24); });
+    [[g.up, -lift], [g.down, drop]].forEach(function (side) {
+      side[0].forEach(function (p) {
+        var off = { transform: shift(0, side[1]) }, still = { transform: shift(0, 0) };
+        run(A, p.n, arriving ? [off, still] : [still, off], part, { fill: "both" });
+      });
+    });
+  }
+  /* the toolbar, legend and footer, which the scroll may move: those on screen before and after slide
+     from where they were; those that arrive join their edge's piece; those that leave go out on
+     copies, since the real ones are already off screen */
+  function moveChrome(A, before, part, into, out, top, vp, skip) {
+    chromeOf().forEach(function (n, i) {
+      var b = before[i], r = n.getBoundingClientRect();
+      if (!r.height || n === skip) return;
+      var was = b && onScreen(b.r, vp), is = onScreen(r, vp);
+      if (was && is) {
+        if (Math.abs(b.r.top - r.top) > 0.5) run(A, n, [{ transform: shift(0, b.r.top - r.top) }, { transform: shift(0, 0) }], part, { fill: "both" });
+      } else if (is) {
+        into[r.top < vp.h / 2 ? "up" : "down"].push({ n: n, r: r });
+      } else if (was) {
+        out[b.r.top < vp.h / 2 ? "up" : "down"].push({ n: standIn(n, b.r, top, { left: 0, top: 0 }), r: b.r });
+      }
+    });
+  }
+  /* a spine growing out from the middle of the screen */
+  function grow(A, n, pseudo, y, part) {
+    var o = "50% " + y.toFixed(1) + "px";
+    run(A, n, [{ transform: "scaleY(0)", transformOrigin: o }, { transform: "scaleY(1)", transformOrigin: o }], part, { fill: "both", pseudo: pseudo });
+  }
+
+  function enterOverview() {
+    if (overview || ovFx || zoom || busy || move || filling || !current || roadmapView.hidden || roadmapView.classList.contains("is-sketch")) return;
+    var vp = viewport(), Y = window.scrollY;
+
+    /* before: the full view as it is on screen */
+    var rows = rectsOf(flowEl.querySelectorAll(".row > .node"), function (n) { return n.parentNode.dataset.id; });
+    var titles = rectsOf(flowEl.querySelectorAll(".node-title"), function (n) { return n.closest(".row").dataset.id; });
+    var cards = Array.prototype.filter.call(flowEl.querySelectorAll(".children"), function (c) { return onScreen(c.getBoundingClientRect(), vp); })
+      .map(function (c) { return { el: c, r: c.getBoundingClientRect(), id: c.closest(".row").dataset.id }; });
+    var labels = rectsOf(flowEl.querySelectorAll(".stage-label"));
+    var chrome = rectsOf(chromeOf());
+    var P0 = stageEl.getBoundingClientRect();
+    var toolbarTop = stageEl.querySelector(".toolbar").getBoundingClientRect().top + Y;
+
+    /* the switch, then the scroll: down in the roadmap, the map starts at the top of the screen */
+    buildOverview();
+    paintOverview();
+    overview = { Y: Y };
+    labelOvButton();
+    ovEl.hidden = false;
+    roadmapView.classList.add("is-overview");
+    document.documentElement.classList.add("ov-moving");
+    window.scrollTo(0, Math.min(Y, Math.max(0, Math.round(toolbarTop - 8))));
+
+    var z = ovFx = { anims: [], layers: [], held: [] }, A = z.anims;
+    var under = el("div", "ov-under"), top = el("div", "ov-top");
+    ovEl.insertBefore(under, ovEl.firstChild);
+    document.body.appendChild(top);
+    z.layers.push(under, top);
+    var U = ovEl.getBoundingClientRect();
+
+    /* the panel keeps its foot where it was (or just below the screen), then lets it rise */
+    var P1 = stageEl.getBoundingClientRect(), from = Math.min(P0.bottom, vp.h + 40) - P1.top;
+    if (from > P1.height + 1) {
+      run(A, stageEl, [{ minHeight: from + "px" }, { minHeight: P1.height + "px" }], OV_IN.enter, { fill: "both" });
+      z.held.push(function () { stageEl.style.minHeight = ""; });
+    }
+
+    /* blocks into chips: the label travels from the block's title, the glass shrinks from its box */
+    var chipAt = {}, into = edges(), out = edges();
+    ovEl.querySelectorAll(".ov-chip").forEach(function (chip) {
+      var C = chip.getBoundingClientRect(), id = chip.dataset.id, N = rows[id];
+      if (!C.height) return;
+      chipAt[id] = C;
+      if (!onScreen(C, vp)) return;
+      if (N && onScreen(N.r, vp)) {
+        var nm = chip.querySelector(".ov-name").getBoundingClientRect(), T = titles[id].r;
+        var tx = T.left - nm.left, ty = T.top - nm.top;
+        run(A, chip, [{ transform: shift(tx, ty) }, { transform: shift(0, 0) }], OV_IN.fly, { fill: "both" });
+        run(A, chip, [{ transform: shift(N.r.left - C.left - tx, N.r.top - C.top - ty) + " scale(" + (N.r.width / C.width).toFixed(4) + ", " + (N.r.height / C.height).toFixed(4) + ")" },
+          { transform: WHOLE }], OV_IN.fly, { fill: "both", pseudo: "::before" });
+      } else {
+        into[N && N.r.bottom <= 0 ? "up" : "down"].push({ n: chip, r: C });
+      }
+    });
+
+    /* topic cards on screen shrink into their chips (copies, under the chips) */
+    cards.forEach(function (c) {
+      var copy = standIn(c.el, c.r, under, U), C = chipAt[c.id], from = center(c.r), to;
+      if (C && onScreen(C, vp)) to = center(C);
+      else to = { x: from.x, y: C && C.bottom <= 0 ? -40 : vp.h + 40 };
+      run(A, copy, [{ transform: "translate(0px, 0px) scale(1)" }, { transform: shift(to.x - from.x, to.y - from.y) + " scale(" + FOLDED + ")" }], OV_IN.fold, { fill: "both" });
+    });
+
+    /* stage markers travel to their bands */
+    ovEl.querySelectorAll(".stage-label").forEach(function (l, i) {
+      var R = l.getBoundingClientRect(), O = labels[i];
+      if (!onScreen(R, vp)) return;
+      if (O && onScreen(O.r, vp)) run(A, l, [{ transform: shift(O.r.left - R.left, O.r.top - R.top) }, { transform: shift(0, 0) }], OV_IN.fly, { fill: "both" });
+      else into[O && O.r.bottom <= 0 ? "up" : "down"].push({ n: l, r: R });
+    });
+
+    /* the footer rides on the panel's foot */
+    moveChrome(A, chrome, OV_IN.fly, into, out, top, vp, camera.querySelector(".site-footer"));
+    runEdges(A, into, OV_IN.enter, true, vp);
+    runEdges(A, out, OV_IN.fold, false, vp);
+    var list = ovEl.querySelector(".ov-stages");
+    grow(A, list, "::before", vp.h / 2 - list.getBoundingClientRect().top - 18, OV_IN.enter);
+
+    /* focus the chip of the block that was nearest the middle of the screen */
+    var mid = null, best = Infinity;
+    Object.keys(rows).forEach(function (id) {
+      var d = Math.abs(center(rows[id].r).y - vp.h / 2);
+      if (d < best && ovEl.querySelector('.ov-chip[data-id="' + id + '"]')) { best = d; mid = id; }
+    });
+    if (mid) ovEl.querySelector('.ov-chip[data-id="' + mid + '"]').focus({ preventScroll: true });
+
+    together(A, z).then(function () { if (ovFx === z) endOvFx(z); }, function () { /* cut short */ });
+  }
+
+  /* back to the full view: centred on block `id`, or where it was left */
+  function exitOverview(id) {
+    if (!overview || ovFx) return;
+    var vp = viewport();
+
+    /* before: the map as it is on screen */
+    var chips = rectsOf(ovEl.querySelectorAll(".ov-chip"), function (n) { return n.dataset.id; });
+    var names = rectsOf(ovEl.querySelectorAll(".ov-name"), function (n) { return n.parentNode.dataset.id; });
+    var labels = rectsOf(ovEl.querySelectorAll(".stage-label"));
+    var chrome = rectsOf(chromeOf());
+    var Y = overview.Y;
+
+    roadmapView.classList.remove("is-overview");
+    ovEl.hidden = true;
+    overview = null;
+    labelOvButton();
+    document.documentElement.classList.add("ov-moving");
+    var row = id && flowEl.querySelector('.row[data-id="' + id + '"]');
+    if (row) {
+      var r = row.querySelector(".node").getBoundingClientRect();
+      Y = window.scrollY + r.top + r.height / 2 - vp.h / 2;
+    }
+    window.scrollTo(0, Math.max(0, Math.round(Y)));
+
+    var z = ovFx = { anims: [], layers: [], held: [], focus: row }, A = z.anims;
+    var fly = el("div", "ov-fly"), top = el("div", "ov-top");
+    stageEl.appendChild(fly);
+    document.body.appendChild(top);
+    z.layers.push(fly, top);
+    var L = stageEl.getBoundingClientRect();
+
+    /* chips into blocks, on copies: the label travels to the block's title while the glass grows
+       to the block's box; the block itself shows once they have landed */
+    var landed = {}, into = edges(), out = edges();
+    flowEl.querySelectorAll(".row").forEach(function (rw) {
+      var node = rw.querySelector(".node"), N = node.getBoundingClientRect(), key = rw.dataset.id, C = chips[key];
+      if (!N.height || !C) return;
+      if (!onScreen(N, vp)) {
+        if (!onScreen(C.r, vp)) return;
+        out[N.bottom <= 0 ? "up" : "down"].push({ n: standIn(C.el, C.r, fly, L), r: C.r }); /* its block is off screen: it leaves */
+        return;
+      }
+      var T = node.querySelector(".node-title").getBoundingClientRect(), nm = names[key].r;
+      var E = { left: T.left - (nm.left - C.r.left), top: T.top - (nm.top - C.r.top), width: C.r.width, height: C.r.height };
+      var s = standIn(C.el, E, fly, L);
+      var start = onScreen(C.r, vp) ? shift(C.r.left - E.left, C.r.top - E.top) : shift(0, offEdge(E, C.r.bottom <= 0, vp));
+      run(A, s, [{ transform: start }, { transform: shift(0, 0) }], OV_OUT.fly, { fill: "both" });
+      run(A, s, [{ transform: WHOLE }, { transform: shift(N.left - E.left, N.top - E.top) + " scale(" + (N.width / E.width).toFixed(4) + ", " + (N.height / E.height).toFixed(4) + ")" }],
+        OV_OUT.fly, { fill: "both", pseudo: "::before" });
+      node.style.visibility = "hidden";
+      z.held.push(function () { node.style.visibility = ""; });
+      landed[key] = onScreen(C.r, vp) ? center(C.r) : { x: center(N).x, y: C.r.bottom <= 0 ? -40 : vp.h + 40 };
+    });
+
+    /* topic cards grow out of their chips as these land */
+    flowEl.querySelectorAll(".children").forEach(function (c) {
+      var R = c.getBoundingClientRect(), from = landed[c.closest(".row").dataset.id];
+      if (!from || !onScreen(R, vp)) return;
+      var to = center(R);
+      run(A, c, [{ transform: shift(from.x - to.x, from.y - to.y) + " scale(" + FOLDED + ")" }, { transform: "translate(0px, 0px) scale(1)" }], OV_OUT.unfold, { fill: "both" });
+    });
+
+    /* stage markers travel back to the spine */
+    flowEl.querySelectorAll(".stage-label").forEach(function (l, i) {
+      var R = l.getBoundingClientRect(), O = labels[i], was = O && onScreen(O.r, vp);
+      if (onScreen(R, vp) && was) run(A, l, [{ transform: shift(O.r.left - R.left, O.r.top - R.top) }, { transform: shift(0, 0) }], OV_OUT.fly, { fill: "both" });
+      else if (onScreen(R, vp)) into[O && O.r.bottom <= 0 ? "up" : "down"].push({ n: l, r: R });
+      else if (was) out[R.bottom <= 0 ? "up" : "down"].push({ n: standIn(O.el, O.r, fly, L), r: O.r });
+    });
+
+    moveChrome(A, chrome, OV_OUT.fly, into, out, top, vp);
+    runEdges(A, out, OV_OUT.leave, false, vp);
+    runEdges(A, into, OV_OUT.unfold, true, vp);
+    /* the spine, and the stretches of it that done blocks colour, grow out again */
+    grow(A, flowEl, "::before", vp.h / 2 - flowEl.getBoundingClientRect().top, OV_OUT.unfold);
+    flowEl.querySelectorAll(".row.done").forEach(function (rw) {
+      var R = rw.getBoundingClientRect();
+      if (onScreen(R, vp)) grow(A, rw, "::before", R.height / 2 + 26, OV_OUT.unfold);
+    });
+    together(A, z).then(function () { if (ovFx === z) endOvFx(z); }, function () { /* cut short */ });
+  }
+
+  function endOvFx(z) {
+    z.anims.forEach(function (a) { a.cancel(); });
+    z.layers.forEach(function (n) { n.remove(); });
+    z.held.forEach(function (f) { f(); });
+    document.documentElement.classList.remove("ov-moving");
+    ovFx = null;
+    if (z.focus) { var input = z.focus.querySelector(".node input"); if (input) input.focus({ preventScroll: true }); }
+  }
+
+  ovBtn.addEventListener("click", function () { if (overview) exitOverview(); else enterOverview(); });
+  ovEl.addEventListener("click", function (e) {
+    var chip = e.target.closest(".ov-chip");
+    if (chip) exitOverview(chip.dataset.id);
   });
 
   /* ---------- moving between pages ----------
@@ -1348,6 +1692,7 @@
   function sketchRoadmap(entry) {
     var view = document.getElementById("view-roadmap");
     unsketch();
+    resetOverview();
     roadmapHead(entry);
     view.classList.add("is-sketch");
     var why = el("div", "why-sketch");
@@ -1385,11 +1730,13 @@
     stage.appendChild(flow);
     view.querySelector(".roadmap-stage").prepend(stage);
     paint();
+    syncOvButton();
   }
   function unsketch() {
     var view = document.getElementById("view-roadmap");
     view.classList.remove("is-sketch");
     view.querySelectorAll(".why-sketch, .stage-sketch").forEach(function (n) { n.remove(); });
+    syncOvButton();
   }
 
   var filling = null;
@@ -1561,12 +1908,14 @@
   }
   function route() {
     resetZoom();
+    if (ovFx) endOvFx(ovFx);                       /* a map switch still running jumps to its end */
     if (move) settle(move);                        /* a move still running jumps to its end */
     if (filling) endFill(filling);                 /* and placeholders waiting for their page stay as they are */
     var next = parse(), prev = shown;
     shown = next;
     if (prev) scrolls[prev.key] = window.scrollY;
     var p = prev && planMove(prev, next);
+    syncOvButton();
     if (p && !REDUCED.matches && moveTo(p)) return;
     present(next);
     setRoom(next);
@@ -1583,6 +1932,7 @@
   });
   document.getElementById("show-optional").addEventListener("change", function (e) {
     document.getElementById("flow").classList.toggle("hide-optional", !e.target.checked);
+    ovEl.classList.toggle("hide-optional", !e.target.checked);
   });
   document.getElementById("reset").addEventListener("click", function () {
     if (!current) return;
@@ -1597,6 +1947,7 @@
     var rows = document.querySelectorAll("#flow .row:not(.type-optional)");
     for (var i = 0; i < rows.length; i++) {
       if (!done.has(rows[i].dataset.id)) {
+        if (overview) { exitOverview(rows[i].dataset.id); return; } /* the map zooms back in on it */
         rows[i].scrollIntoView({ block: "center" });
         var input = rows[i].querySelector(".node input");
         if (input) input.focus({ preventScroll: true });

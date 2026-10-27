@@ -698,6 +698,99 @@ html.zoom-lock .roadmap-stage { background: none; box-shadow: none; }
 .zoom-back svg { width: 20px; height: 20px; }
 .zoom-back[hidden] { display: none; }
 
+/* ---------------------------------------------------------------- the overview map */
+
+/* the same roadmap laid out flat: one band per stage, one small chip per parent block. The switch
+   lives in index.html ("the overview map"); this is only what each piece looks like. */
+#view-roadmap.is-overview .flow { display: none; }
+.overview { position: relative; }
+.overview[hidden] { display: none; }
+
+.ov-stages { position: relative; list-style: none; margin: 0; padding: 4px 0 8px; display: flex; flex-direction: column; gap: 14px; }
+/* the spine, down the left through every stage marker */
+.ov-stages::before {
+  content: ""; position: absolute; left: 19px; top: 18px; bottom: 26px; width: 2px; margin-left: -1px;
+  background: rgb(var(--line) / 0.15);
+}
+.ov-stage { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+.ov-stage > .stage-label { justify-self: start; align-self: start; margin-top: 5px; max-width: 100%; }
+
+.ov-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ov-chips > li { display: flex; min-width: 0; max-width: 100%; }
+.overview.hide-optional .ov-chips > .type-optional { display: none; }
+
+/* a chip: the glass is its own layer (::before), so it can shrink from a block's box while the
+   label travels on its own */
+.ov-chip {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-width: 0; max-width: 300px; min-height: 40px; padding: 7px 12px 7px 10px;
+  font: inherit; font-size: 13px; font-weight: 600; line-height: 1.25; text-align: left;
+  color: var(--text-strong); background: none; border: 0; border-radius: var(--radius-control);
+  cursor: zoom-in;
+}
+.ov-chip::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; transform-origin: 0 0;
+  background: var(--glass-thick);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--edge);
+  border-top-color: var(--edge-top);
+  box-shadow: var(--shadow-card), var(--sheen);
+}
+.ov-chip:hover::before { border-color: var(--edge-hover); }
+.ov-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* block types: the same tints as the blocks */
+.ov-chip.type-optional::before { border-style: dashed; background: var(--glass-optional); }
+.ov-chip.type-choice::before { background: linear-gradient(165deg, color-mix(in srgb, var(--choice) 22%, transparent) 0%, color-mix(in srgb, var(--choice) 6%, transparent) 60%), var(--glass); }
+.ov-chip.type-checkpoint::before { background: linear-gradient(165deg, color-mix(in srgb, var(--project) 24%, transparent) 0%, color-mix(in srgb, var(--project) 7%, transparent) 60%), var(--glass); }
+.ov-chip.is-done::before {
+  background: linear-gradient(165deg, rgb(var(--accent-rgb) / 0.20) 0%, rgb(var(--accent-rgb) / 0.08) 60%, rgb(var(--accent-rgb) / 0.05) 100%), var(--glass);
+  border-color: rgb(var(--accent-rgb) / 0.45);
+  border-top-color: rgb(var(--accent-rgb) / 0.65);
+}
+/* a small, read-only version of the block's checkbox */
+.ov-tick {
+  position: relative; flex: none; width: 16px; height: 16px; border-radius: 5px;
+  background: var(--well); border: 1px solid rgb(var(--line) / 0.30);
+}
+.ov-tick svg { position: absolute; inset: 1px; width: 12px; height: 12px; color: var(--accent-ink); opacity: 0; }
+.ov-chip.is-done .ov-tick { background: var(--accent); border-color: var(--accent); }
+.ov-chip.is-done .ov-tick svg { opacity: 1; }
+.ov-name { min-width: 0; overflow-wrap: anywhere; }
+.ov-count { flex: none; margin-left: 2px; font-size: 11.5px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* while switching: topic cards shrinking into chips (under them), copies in flight, and copies of
+   the toolbar or footer leaving the screen */
+.ov-under, .ov-fly { position: absolute; inset: 0; pointer-events: none; }
+.ov-fly { z-index: 2; }
+.ov-top { position: fixed; inset: 0; z-index: 35; pointer-events: none; }
+.ov-under > .children::before { display: none; }
+html.ov-moving, html.ov-moving body { overflow: hidden; }
+
+/* the switch: a glass pill fixed to the screen's corner, so it is at hand anywhere in the roadmap */
+.ov-btn {
+  position: fixed; z-index: 30; right: 20px; bottom: 20px;
+  height: 44px; padding: 0 16px 0 13px; border-radius: 999px;
+  color: var(--text-strong);
+  box-shadow: var(--shadow-landed), var(--sheen);
+}
+.ov-btn svg { width: 18px; height: 18px; }
+.ov-btn[hidden] { display: none; }
+html.page-moving .ov-btn, html.page-filling .ov-btn, html.zoom-lock .ov-btn { visibility: hidden; }
+
+@media (max-width: 699px) {
+  .ov-stages { gap: 16px; }
+  .ov-stages::before { display: none; }
+  .ov-stage { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .ov-stage > .stage-label { margin-top: 0; }
+  .ov-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .ov-chips > li > .ov-chip { width: 100%; max-width: none; }
+  .ov-chip { min-height: 38px; padding: 6px 9px 6px 8px; gap: 7px; font-size: 12.5px; }
+  .ov-count { font-size: 11px; }
+  .ov-btn { right: 16px; bottom: 16px; }
+}
+
 /* ---------------------------------------------------------------- moving between pages */
 
 /* Opening a shelf or a roadmap, and going back. The choreography lives in index.html; this is only

@@ -176,6 +176,37 @@ All of it is done within about 0.9s, even for the longest list.
   - The roadmap is never re-rendered.
   - A very long list scrolls inside the zoomed view.
 
+## The overview map
+
+A roadmap runs as one long path down the page (Full-Stack is about 8,200px tall at 1440px wide), so you can't see all of it at once. Shrinking the page doesn't work: Full-Stack would need 8%, with text about 1px high, and even the shortest roadmap would need 39%. Instead, the **Overview** button lays the same roadmap out flat:
+
+- One band per stage, with the stage marker on the left and a spine running down through the markers.
+- One small glass chip per parent block. Each chip shows its name, a read-only tick, and topics done / total (for example `2/9`). It is tinted like its block: Core plain, Pick one sage, Optional dashed, Project clay, done in the accent.
+- No descriptions and no topic lists. That is what makes it short: Full-Stack fits in about 590px at desktop width. On phones the stage marker sits above its chips, two chips to a row (Full-Stack is about 1.75 screens there).
+
+How it behaves:
+
+- **The button** is a glass pill fixed to the bottom-right corner, so it is at hand anywhere in a roadmap. In the map it reads **Full view**. It is hidden on other pages, while a page moves or fills in, and while a topic card is zoomed. Esc also leaves the map.
+- **The map is for looking, not ticking.** Clicking a chip (or Enter on it) goes back to the full view, centred on that block, with its checkbox focused. **Full view** returns to the place you left. **Continue** in the map zooms back in on your next undone block.
+- **These keep working in the map:** the progress bar, the legend, Reset (the chips update), and **Optional topics** (it hides optional chips too).
+- **It is per visit.** Opening a roadmap, or the same one again, always starts in the full view. Crossing the phone width while in the map keeps the map.
+
+The switch, in ms from the click (timings in `OV_IN` and `OV_OUT` in `index.html`). Nothing fades; everything moves:
+
+| Into the map | When | What moves | Easing |
+|---|---|---|---|
+| **Fly** | 0–420 | Each block on screen becomes its chip. The chip's glass (its own `::before` layer) shrinks from the block's box, while its label travels from the block's title. Stage markers on screen travel to their bands. | `cubic-bezier(0.5, 0, 0.15, 1)` |
+| **Fold** | 0–260 | Each topic card on screen shrinks into its parent's chip, underneath it. | `cubic-bezier(0.45, 0, 0.3, 1)` |
+| **Close in** | 150–490 | Everything else closes in around them. What belongs above comes down from the top edge as one rigid piece, and what belongs below comes up as one piece, so nothing crosses. If you were down in the roadmap, the page scrolls up so the map starts at the top, and the toolbar and legend come down with the top piece. The panel's foot rises with the footer, and the spine grows out from the middle of the screen. | `cubic-bezier(0.2, 0.7, 0.3, 1)` |
+
+| Back to the full view | When | What moves | Easing |
+|---|---|---|---|
+| **Leave** | 0–240 | Chips whose blocks will be off screen, and the toolbar if the page scrolls down past it, leave past their edge as rigid pieces (on copies). | `cubic-bezier(0.4, 0, 0.7, 0.2)` |
+| **Fly** | 0–400 | Copies of the other chips grow back into their blocks: the label travels to the title and the glass grows to the block's box. The real block shows once they land. | `cubic-bezier(0.5, 0, 0.15, 1)` |
+| **Unfold** | 140–440 | Topic cards grow out of their chips, and the spine and the lit stretches of done blocks grow out again. | `cubic-bezier(0.2, 0.7, 0.3, 1)` |
+
+One cut is left in: at the very first frame a block's description and badges drop away (and on phones its title can re-wrap to the chip's width), since the chip carries only the name.
+
 ## Visual system: frosted glass, light and dark
 
 The site uses one material, frosted glass, over a softly lit background, in two themes. Every colour is a token at the top of `styles.css`; the rules only use tokens, and the two themes differ only in their token values. It deliberately avoids the look of generated sites: no blue-to-violet gradients, no gradient text, no glows.
