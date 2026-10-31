@@ -181,7 +181,7 @@ All of it is done within about 0.9s, even for the longest list.
 
 Clicking a row's dropdown arrow opens two blocks of suggestions for that topic, branching off the zoomed card:
 
-- **Free courses** (with certificates).
+- **Free courses** (best first: free certificate, then free badge, then free with no certificate; a paid one only if there's no free one).
 - **Playlists & one-shots** (videos, in the language picked in the toolbar).
 
 How it opens (timings in `RES_OPEN` in `index.html`; about 0.67s in all, and folding takes about 0.47s). Nothing fades:
@@ -197,7 +197,8 @@ How it opens (timings in `RES_OPEN` in `index.html`; about 0.67s in all, and fol
 - **Narrow screens:** when the blocks don't fit beside the card (they need at least 250px), the card moves up to the top instead. The line goes out a few pixels past its right edge and runs down that side, and the two blocks sit under the card, joined from the right. If they run past the bottom of the screen, the zoomed view scrolls just enough to show them while keeping the open row on screen.
 - **Resizing the window** while a row is open folds it away at once, with no motion.
 - **The arrow** is a real button (`aria-expanded`), and each block is a labelled region.
-- **The suggestions are samples:** made-up course and channel names, built from the topic's name, with lengths that vary by topic and links to example.com. Real picks (free certificate courses, YouTube playlists and one-shots per language) still need choosing.
+- **The courses are real where they've been chosen.** They come from [catalog/topic-courses.json](../../../catalog/topic-courses.json) by topic ID, so far for every Frontend Development topic (a topic shared with another roadmap shows them there too). Each row shows the provider, whether it's free and what proof you get, the length, and the provider's rating if it publishes one. The block is called "Courses" instead of "Free courses" if any course in it is paid. A topic with no course yet says "We're working on finding one."
+- **The rest are samples:** every video, and the courses of topics not listed in that file, are made-up names built from the topic's name, with links to example.com.
 
 ## The news strip
 

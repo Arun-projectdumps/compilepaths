@@ -743,6 +743,7 @@ html.zoom-lock .roadmap-stage { background: none; box-shadow: none; }
 }
 .res-title svg { width: 16px; height: 16px; color: var(--text-muted); flex: none; }
 .res-note { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--text-faint); }
+.res-empty { margin: 0; padding: 8px 16px 10px; font-size: 13.5px; line-height: 1.4; color: var(--text-muted); }
 .res-list { list-style: none; margin: 0; padding: 0; }
 .res-list li + li { border-top: 1px solid rgb(var(--line) / 0.08); }
 .res-item {

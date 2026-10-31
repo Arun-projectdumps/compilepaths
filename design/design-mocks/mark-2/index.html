@@ -7,7 +7,7 @@
   <meta name="description" content="CompilePaths design mock mark-2: shelves, branches and every roadmap on a central spine.">
   <!-- apply the saved theme before the first paint, so the dark theme never flashes light -->
   <script>try { if (localStorage.getItem("compilepaths-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
-  <link rel="stylesheet" href="styles.css?v=19"><!-- bump ?v= when styles.css changes, so browsers drop their cached copy -->
+  <link rel="stylesheet" href="styles.css?v=20"><!-- bump ?v= when styles.css changes, so browsers drop their cached copy -->
 </head>
 <body>
 
@@ -944,7 +944,8 @@
      glides back to the middle.
      On screens too narrow to fit the blocks beside the card, the card moves up instead, the line
      runs down just outside its right edge, and the blocks sit under it (the zoomed view scrolls
-     to show them). The links are samples for now (example.com), named from the topic. */
+     to show them). Courses come from COMPILEPATHS.courses, by topic ID; a topic not listed there
+     still shows samples (example.com), as do all videos. */
   var RES_OPEN = {
     move:   [0, 224, "cubic-bezier(0.55, 0, 0.2, 1)"],    /* the card makes room */
     trunk:  [0, 105, "cubic-bezier(0.3, 0, 0.2, 1)"],     /* these start once the card has moved */
@@ -962,13 +963,13 @@
   var RES_LAG = 42;         /* between the two blocks (28 when folding) */
   var RES_W = [250, 340];   /* the blocks' width beside the card: below the least, they go under it */
 
-  /* sample suggestions for a topic, until real courses and videos are chosen */
-  function suggestions(label) {
+  /* a topic's suggestions: real courses where they've been chosen, samples for everything else */
+  function suggestions(id, label) {
     var h = 0;
     for (var i = 0; i < label.length; i++) h = (h * 31 + label.charCodeAt(i)) % 997;
     var lang = document.getElementById("language").value;
     return {
-      courses: [
+      courses: window.COMPILEPATHS.courses[id] || [
         { name: label + ": beginner to job-ready", meta: "Sample course platform · Free certificate · " + (4 + h % 9) + " h" },
         { name: label + " in practice", meta: "Sample university · Free to audit · " + (2 + h % 5) + " weeks" }
       ],
@@ -980,16 +981,22 @@
   }
   function resBlock(kind, items, label) {
     var block = el("section", "res res-block");
-    block.setAttribute("aria-label", (kind === "courses" ? "Free courses" : "Playlists and one-shots") + " for " + label);
+    var free = !items.some(function (it) { return it.paid; });  /* never call a paid course free */
+    var title = kind === "courses" ? (free ? "Free courses" : "Courses") : "Playlists & one-shots";
+    block.setAttribute("aria-label", title.replace("&", "and") + " for " + label);
     var head = el("h3", "res-title");
     head.appendChild(icon(kind === "courses" ? "course" : "play"));
-    head.appendChild(document.createTextNode(kind === "courses" ? "Free courses" : "Playlists & one-shots"));
-    head.appendChild(el("span", "res-note", kind === "courses" ? "with certificates" : "videos"));
+    head.appendChild(document.createTextNode(title));
+    if (kind === "videos") head.appendChild(el("span", "res-note", "videos"));
     block.appendChild(head);
+    if (!items.length) {
+      block.appendChild(el("p", "res-empty", "We're working on finding one."));
+      return block;
+    }
     var list = el("ul", "res-list");
     items.forEach(function (it) {
       var li = el("li"), a = el("a", "res-item");
-      a.href = "https://example.com/" + kind;
+      a.href = it.url || "https://example.com/" + kind;
       a.target = "_blank";
       a.rel = "noopener";
       a.appendChild(el("span", "res-name", it.name));
@@ -1028,7 +1035,7 @@
     var z = zoom, c = z.clone, vp = viewport(), A = [];
     busy = true;
     if (!z.home) z.home = { left: num(c.style.left), top: num(c.style.top), hl: num(z.heading.style.left), ht: num(z.heading.style.top), scroll: layer.scrollTop, overflow: layer.style.overflow };
-    var C = c.getBoundingClientRect(), label = li.dataset.label, data = suggestions(label);
+    var C = c.getBoundingClientRect(), label = li.dataset.label, data = suggestions(li.dataset.id, label);
     var BW = Math.min(RES_W[1], vp.w - 32 - C.width - 62), wide = BW >= RES_W[0];
     var dx = 0, dy = 0;
     if (wide) dx = Math.round(Math.max(16, (vp.w - (C.width + 62 + BW)) / 2) - C.left);
