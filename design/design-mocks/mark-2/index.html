@@ -7,7 +7,7 @@
   <meta name="description" content="CompilePaths design mock mark-2: shelves, branches and every roadmap on a central spine.">
   <!-- apply the saved theme before the first paint, so the dark theme never flashes light -->
   <script>try { if (localStorage.getItem("compilepaths-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
-  <link rel="stylesheet" href="styles.css?v=20"><!-- bump ?v= when styles.css changes, so browsers drop their cached copy -->
+  <link rel="stylesheet" href="styles.css?v=21"><!-- bump ?v= when styles.css changes, so browsers drop their cached copy -->
 </head>
 <body>
 
@@ -42,6 +42,7 @@
     <symbol id="i-out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h6.5V10M12.5 3.5L4 12"/></symbol>
     <symbol id="i-course" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6L8 3l6.5 3L8 9z"/><path d="M4.5 7.6v3c1 1 2.2 1.4 3.5 1.4s2.5-.4 3.5-1.4v-3M14.5 6v3.5"/></symbol>
     <symbol id="i-play" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="13" height="10" rx="2.5"/><path d="M6.5 6v4l3.5-2z"/></symbol>
+    <symbol id="i-read" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.2C6.6 3.2 4.6 2.9 2 3v9.5c2.6-.1 4.6.2 6 1.2 1.4-1 3.4-1.3 6-1.2V3c-2.6-.1-4.6.2-6 1.2z"/><path d="M8 4.2v9.5"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
   </defs>
 </svg>
@@ -933,19 +934,20 @@
     if (zoom) finishZoomOut(zoom);
   }
 
-  /* ---------- a topic's courses and videos (inside the zoomed card) ----------
+  /* ---------- a topic's courses, videos and reading (inside the zoomed card) ----------
      Each row of the zoomed card has a dropdown arrow. Clicking it turns the arrow to point right,
      and the card glides to the left of the screen to make room (its heading goes with it). A
-     dotted line then draws out from the card's right edge, level with the arrow, and splits in
-     two: one branch to a block of free courses (with certificates), one to a block of playlists
-     and one-shot videos. The blocks wipe in from the line's side; nothing fades. Only one row is
+     dotted line then draws out from the card's right edge, level with the arrow, and splits: one
+     branch to a block of courses, one to a block of playlists and one-shot videos, and one to a
+     block of written material to read online (left out if the topic has none). The blocks wipe in from the line's side; nothing fades. Only one row is
      open at a time: another row's arrow folds the open one back up and draws out its own, with the
      card staying where it is. The same arrow, Esc, or zooming out folds it all away, and the card
      glides back to the middle.
      On screens too narrow to fit the blocks beside the card, the card moves up instead, the line
      runs down just outside its right edge, and the blocks sit under it (the zoomed view scrolls
-     to show them). Courses come from COMPILEPATHS.courses, by topic ID; a topic not listed there
-     still shows samples (example.com), as do all videos. */
+     to show them). If the blocks beside the card are too tall for the screen, the zoomed view
+     scrolls too. Courses and reading come from COMPILEPATHS.courses and .reading, by topic ID; a
+     topic not listed there still shows samples (example.com), as do all videos. */
   var RES_OPEN = {
     move:   [0, 224, "cubic-bezier(0.55, 0, 0.2, 1)"],    /* the card makes room */
     trunk:  [0, 105, "cubic-bezier(0.3, 0, 0.2, 1)"],     /* these start once the card has moved */
@@ -960,7 +962,7 @@
     trunk:  [196, 77, "cubic-bezier(0.4, 0, 0.7, 0.2)"],
     move:   [259, 210, "cubic-bezier(0.45, 0, 0.2, 1)"]
   };
-  var RES_LAG = 42;         /* between the two blocks (28 when folding) */
+  var RES_LAG = 42;         /* between one block and the next (28 when folding) */
   var RES_W = [250, 340];   /* the blocks' width beside the card: below the least, they go under it */
 
   /* a topic's suggestions: real courses where they've been chosen, samples for everything else */
@@ -968,24 +970,28 @@
     var h = 0;
     for (var i = 0; i < label.length; i++) h = (h * 31 + label.charCodeAt(i)) % 997;
     var lang = document.getElementById("language").value;
+    var chosen = window.COMPILEPATHS.courses[id];
     return {
-      courses: window.COMPILEPATHS.courses[id] || [
+      courses: chosen || [
         { name: label + ": beginner to job-ready", meta: "Sample course platform · Free certificate · " + (4 + h % 9) + " h" },
         { name: label + " in practice", meta: "Sample university · Free to audit · " + (2 + h % 5) + " weeks" }
       ],
       videos: [
         { name: label + ": full playlist", meta: "Playlist · " + (8 + h % 30) + " videos · " + lang },
         { name: label + " in one video", meta: "One-shot · " + (1 + h % 4) + " h " + (10 + h % 50) + " min · " + lang }
+      ],
+      reading: chosen ? window.COMPILEPATHS.reading[id] || [] : [
+        { name: label + ": a written guide", meta: "Sample docs site · Free to read" }
       ]
     };
   }
   function resBlock(kind, items, label) {
     var block = el("section", "res res-block");
     var free = !items.some(function (it) { return it.paid; });  /* never call a paid course free */
-    var title = kind === "courses" ? (free ? "Free courses" : "Courses") : "Playlists & one-shots";
+    var title = { courses: free ? "Free courses" : "Courses", videos: "Playlists & one-shots", reading: "Read online" }[kind];
     block.setAttribute("aria-label", title.replace("&", "and") + " for " + label);
     var head = el("h3", "res-title");
-    head.appendChild(icon(kind === "courses" ? "course" : "play"));
+    head.appendChild(icon({ courses: "course", videos: "play", reading: "read" }[kind]));
     head.appendChild(document.createTextNode(title));
     if (kind === "videos") head.appendChild(el("span", "res-note", "videos"));
     block.appendChild(head);
@@ -1045,30 +1051,37 @@
     var ch = li.querySelector(".row-chevron").getBoundingClientRect(), y = Math.round(ch.top + ch.height / 2 + dy);
     var R = li.getBoundingClientRect();
 
-    /* the two blocks, measured at their width before they are placed */
+    /* the blocks, measured at their width before they are placed */
     var blocks = [resBlock("courses", data.courses, label), resBlock("videos", data.videos, label)];
+    if (data.reading.length) blocks.push(resBlock("reading", data.reading, label));
     blocks.forEach(function (b) { b.style.width = BW + "px"; b.style.visibility = "hidden"; layer.appendChild(b); });
-    var hA = blocks[0].offsetHeight, hB = blocks[1].offsetHeight, x0 = Math.round(Cx.right + 1), aTop, bTop, bx, gx;
+    var hs = blocks.map(function (b) { return b.offsetHeight; }), tops, x0 = Math.round(Cx.right + 1), bx, gx, tall = false;
     if (wide) {
       bx = x0 + 62;
-      aTop = y - 12 - hA; bTop = y + 12;
-      var lo = 16 - aTop, hi = vp.h - 16 - (bTop + hB), sh = lo > 0 ? lo : hi < 0 ? hi : 0;
-      aTop += sh; bTop += sh;
+      if (blocks.length === 2) tops = [y - 12 - hs[0], y + 12];    /* either side of the line */
+      else {                                                       /* the middle one on the line */
+        var mid = y - Math.round(hs[1] / 2);
+        tops = [mid - 16 - hs[0], mid, mid + hs[1] + 16];
+      }
+      var lo = 16 - tops[0], hi = vp.h - 16 - (tops[tops.length - 1] + hs[hs.length - 1]);
+      tall = lo + hi < 0;                                          /* too tall for the screen: from the top, and it scrolls */
+      var sh = lo > 0 || tall ? lo : hi < 0 ? hi : 0;
+      tops = tops.map(function (t) { return t + sh; });
     } else {
       bx = Math.round(Cx.left);
       gx = x0 + 6;
-      aTop = Math.round(Cx.bottom + 20); bTop = aTop + hA + 12;
+      tops = [];
+      hs.reduce(function (t, h) { tops.push(t); return t + h + 12; }, Math.round(Cx.bottom + 20));
     }
-    var aC = aTop + hA / 2, bC = bTop + hB / 2;
-    blocks.forEach(function (b, i) { b.style.left = bx + "px"; b.style.top = (i ? bTop : aTop) + layer.scrollTop + "px"; b.style.visibility = ""; });
+    var mids = tops.map(function (t, i) { return t + hs[i] / 2; }), lastBottom = tops[tops.length - 1] + hs[hs.length - 1];
+    blocks.forEach(function (b, i) { b.style.left = bx + "px"; b.style.top = tops[i] + layer.scrollTop + "px"; b.style.visibility = ""; });
 
     /* the dotted line: out from the card's edge level with the arrow, then split to each block */
-    var sx = wide ? x0 + 36 : gx, top = Math.min(aC, y), bottom = Math.max(bC, y);
+    var sx = wide ? x0 + 36 : gx, top = Math.min(mids[0], y), bottom = Math.max(mids[mids.length - 1], y);
     var trunk = resLine("h", x0, y - 1, sx - x0 + 1);
     var spine = resLine("v", sx - 1, top, bottom - top);
-    var stubs = wide ? [resLine("h", sx, aC - 1, bx - sx), resLine("h", sx, bC - 1, bx - sx)]
-                     : [resLine("h", bx + BW, aC - 1, sx - bx - BW), resLine("h", bx + BW, bC - 1, sx - bx - BW)];
-    layer.appendChild(blocks[0]); layer.appendChild(blocks[1]);   /* over the lines */
+    var stubs = mids.map(function (m) { return wide ? resLine("h", sx, m - 1, bx - sx) : resLine("h", bx + BW, m - 1, sx - bx - BW); });
+    blocks.forEach(function (b) { layer.appendChild(b); });       /* over the lines */
 
     li.classList.add("is-open");
     var btn = li.querySelector(".row-chevron");
@@ -1090,8 +1103,9 @@
       if (moved) [c, z.heading].forEach(function (n) { n.style.left = num(n.style.left) + dx + "px"; n.style.top = num(n.style.top) + dy + "px"; });
       A.forEach(function (a) { a.cancel(); });
       busy = false;
+      if (tall) layer.style.overflow = "auto";
       if (!wide) {                                   /* under the card: scroll them into view, keeping the row on screen */
-        var need = bTop + hB + 20 - vp.h, room = R.top + dy - 16;
+        var need = lastBottom + 20 - vp.h, room = R.top + dy - 16;
         if (need > 0) {
           layer.style.overflow = "auto";
           layer.scrollTo({ top: layer.scrollTop + Math.max(0, Math.min(need, room)), behavior: REDUCED.matches ? "auto" : "smooth" });
@@ -1109,7 +1123,7 @@
     r.li.classList.remove("is-open");
     r.li.querySelector(".row-chevron").setAttribute("aria-expanded", "false");
     p.blocks.forEach(function (b, i) {
-      run(A, b, [{ clipPath: wipe("open"), transform: shift(0, 0) }, { clipPath: wipe(r.wide ? "left" : "right"), transform: shift(r.wide ? -12 : 12, 0) }], [RES_CLOSE.blocks[0] + (1 - i) * RES_LAG * 2 / 3, RES_CLOSE.blocks[1], RES_CLOSE.blocks[2]]);
+      run(A, b, [{ clipPath: wipe("open"), transform: shift(0, 0) }, { clipPath: wipe(r.wide ? "left" : "right"), transform: shift(r.wide ? -12 : 12, 0) }], [RES_CLOSE.blocks[0] + (p.blocks.length - 1 - i) * RES_LAG * 2 / 3, RES_CLOSE.blocks[1], RES_CLOSE.blocks[2]]);
     });
     p.stubs.forEach(function (s) {
       run(A, s, [{ clipPath: "inset(-2px 0 -2px 0)" }, { clipPath: r.wide ? "inset(-2px 100% -2px 0)" : "inset(-2px 0 -2px 100%)" }], RES_CLOSE.stubs, { fill: "both" });

@@ -722,8 +722,8 @@ html.zoom-lock .roadmap-stage { background: none; box-shadow: none; }
 .focus-card .child.is-open .row-chevron svg { transform: rotate(-90deg); }
 @media (prefers-reduced-motion: reduce) { .row-chevron svg { transition: none; } }
 
-/* a topic's courses and videos: a dotted line like the roadmap's branches, out of the card and
-   split in two, to two glass blocks (choreography in index.html) */
+/* a topic's courses, videos and reading: a dotted line like the roadmap's branches, out of the
+   card and split to one glass block each (choreography in index.html) */
 .res-line { position: absolute; pointer-events: none; }
 .res-line.h { height: 0; border-top: 2px dotted rgb(var(--line) / 0.32); }
 .res-line.v { width: 0; border-left: 2px dotted rgb(var(--line) / 0.32); }

@@ -177,12 +177,13 @@ All of it is done within about 0.9s, even for the longest list.
   - The roadmap is never re-rendered.
   - A very long list scrolls inside the zoomed view.
 
-**A topic's courses and videos**
+**A topic's courses, videos and reading**
 
-Clicking a row's dropdown arrow opens two blocks of suggestions for that topic, branching off the zoomed card:
+Clicking a row's dropdown arrow opens up to three blocks of suggestions for that topic, branching off the zoomed card:
 
 - **Free courses** (best first: free certificate, then free badge, then free with no certificate; a paid one only if there's no free one).
 - **Playlists & one-shots** (videos, in the language picked in the toolbar).
+- **Read online** (written material such as MDN, web.dev and official tutorials: no enrolment, no certificate). Left out if a topic has none.
 
 How it opens (timings in `RES_OPEN` in `index.html`; about 0.67s in all, and folding takes about 0.47s). Nothing fades:
 
@@ -190,7 +191,7 @@ How it opens (timings in `RES_OPEN` in `index.html`; about 0.67s in all, and fol
 |---|---|---|
 | **Make room** | 0–224 | The arrow turns to point right and its row is marked. The card, with its heading, glides left so the card and the blocks together sit centred on the screen. |
 | **Line** | from 196 | A dotted line, like the roadmap's branches, draws out from the card's right edge, exactly level with the arrow. Then a spine draws up and down from where the line ends, and a short stub draws into each block. |
-| **Blocks** | from 427 | The two blocks wipe in from the line's side and settle 12px, the second 42ms after the first. They sit above and below the line, kept inside the screen. |
+| **Blocks** | from 427 | The blocks wipe in from the line's side and settle 12px, each 42ms after the one before. Two sit above and below the line, and of three the middle one sits on it. They are kept inside the screen; if they are too tall for it, they start at the top and the zoomed view scrolls. |
 
 - **Only one row is open at a time.** Another row's arrow folds the open one away (blocks, then stubs, spine and line, in reverse) and draws out its own. The card stays where it is meanwhile.
 - **Closing:** the same arrow, Esc, the back button or a click outside all fold it away (`RES_CLOSE`), and the card glides back to the middle. Esc and the back button close the blocks first, and the back button then zooms out as usual. Clicks on the blocks themselves don't zoom out.
@@ -198,7 +199,8 @@ How it opens (timings in `RES_OPEN` in `index.html`; about 0.67s in all, and fol
 - **Resizing the window** while a row is open folds it away at once, with no motion.
 - **The arrow** is a real button (`aria-expanded`), and each block is a labelled region.
 - **The courses are real where they've been chosen.** They come from [catalog/topic-courses.json](../../../catalog/topic-courses.json) by topic ID, so far for every Frontend Development topic (a topic shared with another roadmap shows them there too). Each row shows the provider, whether it's free and what proof you get, the length, and the provider's rating if it publishes one. The block is called "Courses" instead of "Free courses" if any course in it is paid. A topic with no course yet says "We're working on finding one."
-- **The rest are samples:** every video, and the courses of topics not listed in that file, are made-up names built from the topic's name, with links to example.com.
+- **Reading comes from the same file.** An entry marked `"kind": "reading"` goes in the Read online block instead of the courses, so a written guide never counts as a course or a certificate.
+- **The rest are samples:** every video, and the courses and reading of topics not listed in that file, are made-up names built from the topic's name, with links to example.com.
 
 ## The news strip
 
