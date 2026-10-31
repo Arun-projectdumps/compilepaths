@@ -182,7 +182,7 @@ All of it is done within about 0.9s, even for the longest list.
 Clicking a row's dropdown arrow opens up to three blocks of suggestions for that topic, branching off the zoomed card:
 
 - **Free courses** (best first: free certificate, then free badge, then free with no certificate; a paid one only if there's no free one).
-- **Playlists & one-shots** (videos, in the language picked in the toolbar).
+- **Playlists & one-shots** (YouTube videos and playlists, in the language picked in the toolbar).
 - **Read online** (written material such as MDN, web.dev and official tutorials: no enrolment, no certificate). Left out if a topic has none.
 
 How it opens (timings in `RES_OPEN` in `index.html`; about 0.67s in all, and folding takes about 0.47s). Nothing fades:
@@ -200,7 +200,9 @@ How it opens (timings in `RES_OPEN` in `index.html`; about 0.67s in all, and fol
 - **The arrow** is a real button (`aria-expanded`), and each block is a labelled region.
 - **The courses are real where they've been chosen.** They come from [catalog/topic-courses.json](../../../catalog/topic-courses.json) by topic ID, so far for every topic in the Software Development shelf (a topic shared with another roadmap shows them there too). Each row shows the provider, whether it's free and what proof you get, the length, and the provider's rating if it publishes one. The block is called "Courses" instead of "Free courses" if any course in it is paid. A topic with no course yet says "We're working on finding one."
 - **Reading comes from the same file.** An entry marked `"kind": "reading"` goes in the Read online block instead of the courses, so a written guide never counts as a course or a certificate.
-- **The rest are samples:** every video, and the courses and reading of topics not listed in that file, are made-up names built from the topic's name, with links to example.com.
+- **Videos come from the same file too.** An entry marked `"kind": "video"` or `"playlist"` goes in the Playlists & one-shots block, so far for every Frontend topic (shared topics show them in other roadmaps too). Each row shows the channel, the length or number of videos, the year it came out (not for playlists) and the language. Only English videos have been chosen, so picking another language in the toolbar shows "We're working on finding one." on these topics.
+- **The rest are samples:** the courses, reading and videos of topics not listed in that file are made-up names built from the topic's name, with links to example.com.
+- **`data.js` carries `?v=` like `styles.css`:** bump it when the data changes, or a browser can keep using its cached copy.
 
 ## The news strip
 

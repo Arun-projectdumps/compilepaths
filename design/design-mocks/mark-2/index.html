@@ -191,7 +191,7 @@
 <button type="button" class="btn zoom-back" id="zoom-back" aria-label="Zoom back out to the roadmap" hidden><svg aria-hidden="true"><use href="#i-back"/></svg></button>
 <button type="button" class="btn ov-btn" id="overview-btn" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#i-zoom-out"/></svg><span>Overview</span></button>
 
-<script src="data.js"></script>
+<script src="data.js?v=3"></script><!-- bump ?v= when data.js changes, for the same reason as styles.css -->
 <script src="news.js"></script>
 <script>
 (function () {
@@ -946,8 +946,8 @@
      On screens too narrow to fit the blocks beside the card, the card moves up instead, the line
      runs down just outside its right edge, and the blocks sit under it (the zoomed view scrolls
      to show them). If the blocks beside the card are too tall for the screen, the zoomed view
-     scrolls too. Courses and reading come from COMPILEPATHS.courses and .reading, by topic ID; a
-     topic not listed there still shows samples (example.com), as do all videos. */
+     scrolls too. Courses, reading and videos come from COMPILEPATHS.courses, .reading and .videos,
+     by topic ID; a topic not listed there still shows samples (example.com). */
   var RES_OPEN = {
     move:   [0, 224, "cubic-bezier(0.55, 0, 0.2, 1)"],    /* the card makes room */
     trunk:  [0, 105, "cubic-bezier(0.3, 0, 0.2, 1)"],     /* these start once the card has moved */
@@ -970,13 +970,13 @@
     var h = 0;
     for (var i = 0; i < label.length; i++) h = (h * 31 + label.charCodeAt(i)) % 997;
     var lang = document.getElementById("language").value;
-    var chosen = window.COMPILEPATHS.courses[id];
+    var chosen = window.COMPILEPATHS.courses[id], videos = window.COMPILEPATHS.videos[id];
     return {
       courses: chosen || [
         { name: label + ": beginner to job-ready", meta: "Sample course platform · Free certificate · " + (4 + h % 9) + " h" },
         { name: label + " in practice", meta: "Sample university · Free to audit · " + (2 + h % 5) + " weeks" }
       ],
-      videos: [
+      videos: videos ? (lang === "English" ? videos : []) : [   /* only English videos have been chosen so far */
         { name: label + ": full playlist", meta: "Playlist · " + (8 + h % 30) + " videos · " + lang },
         { name: label + " in one video", meta: "One-shot · " + (1 + h % 4) + " h " + (10 + h % 50) + " min · " + lang }
       ],
