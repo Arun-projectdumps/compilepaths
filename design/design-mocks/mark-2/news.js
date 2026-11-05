@@ -3,6 +3,13 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "Hugging Face",
+  "date": "5 Nov",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation",
+  "title": "New NVIDIA Cosmos 3 Open Models for Interactive World Simulation"
+ },
+ {
   "source": "BleepingComputer",
   "date": "5 Nov",
   "shelf": 7,
@@ -64,13 +71,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://duckdb.org/2026/11/05/jetbrains-datagrip.html",
   "summary": "JetBrains users had long asked to join data across different database connections in a single query.",
   "title": "How JetBrains Built Cross-Database Queries into DataGrip with DuckDB"
- },
- {
-  "source": "Hugging Face",
-  "date": "5 Nov",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/phonon-tts",
-  "title": "A Closer Look at Phonon TTS. Launching High-Quality On-Device Speech That Tops the Benchmarks."
  },
  {
   "source": "Quanta Magazine",
