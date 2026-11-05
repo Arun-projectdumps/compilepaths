@@ -1,0 +1,25 @@
+{
+  "about": "Hand-edited. The RSS and Atom feeds the news strip is filled from, each tagged with the shelf its stories belong to. scripts/fetch-news.py reads this once a day (.github/workflows/news.yml). To add or drop a source, add or remove one line.",
+  "feeds": [
+    { "source": "GitHub Blog", "shelf": 1, "url": "https://github.blog/feed/" },
+    { "source": "Chrome for Developers", "shelf": 1, "url": "https://developer.chrome.com/static/blog/feed.xml" },
+    { "source": "Node.js", "shelf": 1, "url": "https://nodejs.org/en/feed/blog.xml" },
+    { "source": "Quanta Magazine", "shelf": 2, "url": "https://www.quantamagazine.org/computer-science/feed/" },
+    { "source": "Martin Fowler", "shelf": 3, "url": "https://martinfowler.com/feed.atom" },
+    { "source": "DuckDB", "shelf": 4, "url": "https://duckdb.org/feed.xml" },
+    { "source": "Hugging Face", "shelf": 5, "url": "https://huggingface.co/blog/feed.xml" },
+    { "source": "AWS News", "shelf": 6, "url": "https://aws.amazon.com/blogs/aws/feed/" },
+    { "source": "Kubernetes", "shelf": 6, "url": "https://kubernetes.io/feed.xml" },
+    { "source": "Cloudflare", "shelf": 6, "url": "https://blog.cloudflare.com/rss/" },
+    { "source": "Krebs on Security", "shelf": 7, "url": "https://krebsonsecurity.com/feed/" },
+    { "source": "BleepingComputer", "shelf": 7, "url": "https://www.bleepingcomputer.com/feed/" },
+    { "source": "Rust Blog", "shelf": 8, "url": "https://blog.rust-lang.org/feed.xml" },
+    { "source": "LWN.net", "shelf": 8, "url": "https://lwn.net/headlines/rss" },
+    { "source": "Raspberry Pi", "shelf": 9, "url": "https://www.raspberrypi.com/news/feed/" },
+    { "source": "Godot Engine", "shelf": 10, "url": "https://godotengine.org/rss.xml" },
+    { "source": "Smashing Magazine", "shelf": 11, "url": "https://www.smashingmagazine.com/feed/" },
+    { "source": "Nielsen Norman Group", "shelf": 11, "url": "https://www.nngroup.com/feed/rss/" },
+    { "source": "Ethereum Foundation", "shelf": 12, "url": "https://blog.ethereum.org/feed.xml" },
+    { "source": "Stack Overflow Blog", "shelf": 15, "url": "https://stackoverflow.blog/feed/" }
+  ]
+}

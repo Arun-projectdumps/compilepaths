@@ -14,7 +14,7 @@ All 86 roadmaps are included. Red Teaming is listed as "Coming soon" because its
 | `index.html` | Markup for the three views, plus the script that renders them and keeps progress |
 | `styles.css` | The glass visual system, the spine layout and the navigation styles |
 | `data.js` | Every shelf, roadmap, block and topic, with their permanent IDs. Generated; do not edit. |
-| `news.js` | Sample headlines for the news strip. Hand-written placeholders (made-up sources, example.com links); edit freely. |
+| `news.js` | Real headlines for the news strip, refreshed daily from tech news feeds. Generated; do not edit (change `scripts/news-feeds.json` instead). |
 
 To regenerate `data.js` after changing roadmap content:
 
@@ -233,7 +233,12 @@ A row of tech headlines on the library page, between the site header and the Lib
 - **Hide:** folds the strip into a "Tech news 8" pill beside the Library heading. The choice is remembered in `localStorage` (`compilepaths-news`).
 - **Page moves:** the strip moves with the rest of the library page when you open a shelf or come back. Its tags never act as the tile a move expands from: opening a shelf from a tag expands from that shelf's tile in the grid, or opens without motion if the tile is off screen.
 
-The real site would fill `news.js` from RSS feeds on a schedule (a Cloudflare worker, for example). It would keep only the headline, source, date, link and shelf, never article text.
+**Where the stories come from.** `news.js` is written by [scripts/fetch-news.py](../../../scripts/fetch-news.py) from the RSS and Atom feeds listed in [scripts/news-feeds.json](../../../scripts/news-feeds.json). There are 20 sources, such as GitHub, Cloudflare, Krebs on Security and Hugging Face, and each is tagged with a shelf. A GitHub Action ([.github/workflows/news.yml](../../../.github/workflows/news.yml)) runs it every day at 7:00 India time and commits the file only when the stories changed. It can also be run by hand from the repo's Actions tab.
+- It keeps only the headline, the feed's own short summary, source, date, link and shelf, never article text.
+- It takes the newest story from each feed in the last 14 days, one shelf at a time, so up to 10 stories cover as many shelves as possible (at most 2 per shelf).
+- It leaves out adverts, webinars, weekly roundups and subscriber-only stories.
+- If fewer than 5 fresh stories come back (feeds down), it keeps the old file, so the strip is never emptied.
+- To add or drop a source, edit one line in `news-feeds.json`. `python3 scripts/fetch-news.py --check` lists every feed and its newest story.
 
 ## The overview map
 

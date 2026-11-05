@@ -1,0 +1,28 @@
+# Refreshes the news strip every morning from the feeds in scripts/news-feeds.json.
+# It only commits when the stories changed. It can also be run by hand from the Actions tab.
+name: Refresh news
+
+on:
+  schedule:
+    - cron: "30 1 * * *"    # 01:30 UTC = 7:00 in India
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the latest stories
+        run: python3 scripts/fetch-news.py design/design-mocks/mark-2/news.js
+      - name: Commit them if they changed
+        run: |
+          git config user.name "Arun Kumar"
+          git config user.email "ranaarun7805@gmail.com"
+          git add design/design-mocks/mark-2/news.js
+          git diff --cached --quiet && echo "No new stories" && exit 0
+          git commit -m "Refresh the news strip"
+          git push
