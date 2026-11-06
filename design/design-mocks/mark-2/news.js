@@ -3,19 +3,35 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
-  "source": "Hugging Face",
-  "date": "5 Nov",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation",
-  "title": "New NVIDIA Cosmos 3 Open Models for Interactive World Simulation"
+  "source": "Stack Overflow Blog",
+  "date": "6 Nov",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/11/06/welcome-to-life-in-the-chip-age/",
+  "summary": "Ryan sits down with Rakesh Kumar, professor of computer engineering at the University of Illinois Urbana-Champaign, about the astounding complexity of manufacturing modern semiconductors, the massive environmental and…",
+  "title": "Welcome to life in the chip age"
  },
  {
   "source": "BleepingComputer",
   "date": "5 Nov",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/openais-gpt-6-astra-silently-obstructed-safety-research-tasks/",
-  "summary": "OpenAI has disclosed another AI alignment incident where GPT-6 Astra was found to sometimes quietly withhold help on safety research.",
-  "title": "OpenAI’s GPT-6 Astra silently obstructed safety research tasks"
+  "url": "https://www.bleepingcomputer.com/news/security/fbi-cisa-warn-of-cyberattacks-targeting-refrigeration-systems/",
+  "summary": "The FBI and CISA warn that hackers are actively targeting industrial refrigeration and cold-chain monitoring systems worldwide, potentially causing food spoilage, equipment damage, and fire hazards.",
+  "title": "FBI, CISA warn of cyberattacks targeting refrigeration systems"
+ },
+ {
+  "source": "GitHub Blog",
+  "date": "5 Nov",
+  "shelf": 1,
+  "url": "https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/",
+  "summary": "GitHub's new Git storage architecture is built so thousands of agents can push to a single repository at once. Here's how it works.",
+  "title": "Inside GitHub’s new Git storage architecture"
+ },
+ {
+  "source": "Hugging Face",
+  "date": "5 Nov",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation",
+  "title": "New NVIDIA Cosmos 3 Open Models for Interactive World Simulation"
  },
  {
   "source": "Cloudflare",
@@ -24,21 +40,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://blog.cloudflare.com/trusted-agent-delegation/",
   "summary": "AI agents act for millions, but servers see intermediaries that strip user visibility.",
   "title": "Agents aren’t humans (but they kinda are)"
- },
- {
-  "source": "Stack Overflow Blog",
-  "date": "5 Nov",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/11/05/don-t-build-the-reusable-component-yet/",
-  "title": "Don’t Build the Reusable Component Yet"
- },
- {
-  "source": "GitHub Blog",
-  "date": "5 Nov",
-  "shelf": 1,
-  "url": "https://github.blog/open-source/maintainers/accessibility-statements-now-have-a-home-on-github/",
-  "summary": "GitHub now highlights ACCESSIBILITY.md files and helps maintainers document accessibility goals, known barriers, supported environments, contributor expectations, and reporting processes.",
-  "title": "Accessibility statements now have a home on GitHub"
  },
  {
   "source": "Martin Fowler",
