@@ -3,6 +3,69 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "BleepingComputer",
+  "date": "6 Nov",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-new-ssl-vpn-mfa-bypass-flaw-exploited-in-attacks/",
+  "summary": "SonicWall has released security updates to fix seven vulnerabilities in SonicOS firewalls, including an SSL-VPN authentication bypass flaw exploited in attacks.",
+  "title": "SonicWall warns of new SSL-VPN MFA bypass flaw exploited in attacks"
+ },
+ {
+  "source": "GitHub Blog",
+  "date": "6 Nov",
+  "shelf": 1,
+  "url": "https://github.blog/ai-and-ml/github-copilot/beyond-code-generation-a-developers-guide-to-agentic-engineering/",
+  "summary": "Writing code got faster. The work around it didn't. See how you can plan, write code, review changes, and investigate production issues with GitHub Copilot, and what work still needs your judgment.",
+  "title": "Beyond code generation: A developer’s guide to agentic engineering"
+ },
+ {
+  "source": "LWN.net",
+  "date": "6 Nov",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1105913/",
+  "summary": "Videos from the 2026 X.Org Developers Conference (XDC) are now available on YouTube . XDC was held in Toronto, Ontario, Canada September 28-30.",
+  "title": "Videos from XDC 2026 are available"
+ },
+ {
+  "source": "Nielsen Norman Group",
+  "date": "6 Nov",
+  "shelf": 11,
+  "url": "https://www.nngroup.com/articles/agent-harness/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+  "summary": "An agent harness manages a software loop between an AI model and its tools. Its context, permissions, and limits shape what users can do.",
+  "title": "Agent Harness: Definition"
+ },
+ {
+  "source": "Raspberry Pi",
+  "date": "6 Nov",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/iroh-comes-to-our-rp2350-microcontroller/",
+  "summary": "Clever software that allows your devices, apps, and cloud instances to form a secure and reliable mesh network.",
+  "title": "iroh comes to our RP2350 microcontroller"
+ },
+ {
+  "source": "Hugging Face",
+  "date": "6 Nov",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/allenai/toyblocks",
+  "title": "ToyBlocks: A controlled world for robot learning and evaluation"
+ },
+ {
+  "source": "Cloudflare",
+  "date": "6 Nov",
+  "shelf": 6,
+  "url": "https://blog.cloudflare.com/vole-mole/",
+  "summary": "Cryptographic protocols like Privacy Pass help keep web sites safe from abuse while keeping their users private.",
+  "title": "The post-quantum future of web privacy"
+ },
+ {
+  "source": "Godot Engine",
+  "date": "6 Nov",
+  "shelf": 10,
+  "url": "https://godotengine.org/article/godot-showcase-sovereign-tower/",
+  "summary": ".paul { color: #aa77e2; } .lisa { color: #40b99f; } Today, Paul Mozet (Lead Programmer on Sovereign Tower) and Lisa Garnier (Narrative Design and Technical Artist on Sovereign Tower) from Wild Wits Games tell us about…",
+  "title": "Godot Showcase - Sovereign Tower"
+ },
+ {
   "source": "Stack Overflow Blog",
   "date": "6 Nov",
   "shelf": 15,
@@ -11,74 +74,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "Welcome to life in the chip age"
  },
  {
-  "source": "BleepingComputer",
-  "date": "5 Nov",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/fbi-cisa-warn-of-cyberattacks-targeting-refrigeration-systems/",
-  "summary": "The FBI and CISA warn that hackers are actively targeting industrial refrigeration and cold-chain monitoring systems worldwide, potentially causing food spoilage, equipment damage, and fire hazards.",
-  "title": "FBI, CISA warn of cyberattacks targeting refrigeration systems"
- },
- {
-  "source": "GitHub Blog",
-  "date": "5 Nov",
-  "shelf": 1,
-  "url": "https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/",
-  "summary": "GitHub's new Git storage architecture is built so thousands of agents can push to a single repository at once. Here's how it works.",
-  "title": "Inside GitHub’s new Git storage architecture"
- },
- {
-  "source": "Hugging Face",
-  "date": "5 Nov",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation",
-  "title": "New NVIDIA Cosmos 3 Open Models for Interactive World Simulation"
- },
- {
-  "source": "Cloudflare",
-  "date": "5 Nov",
-  "shelf": 6,
-  "url": "https://blog.cloudflare.com/trusted-agent-delegation/",
-  "summary": "AI agents act for millions, but servers see intermediaries that strip user visibility.",
-  "title": "Agents aren’t humans (but they kinda are)"
- },
- {
-  "source": "Martin Fowler",
-  "date": "5 Nov",
-  "shelf": 3,
-  "url": "https://martinfowler.com/articles/data-product-platform-nav.html",
-  "summary": "Many organizations adopting data mesh and data products face a common challenge.",
-  "title": "The Data Product Platform Navigator"
- },
- {
-  "source": "Smashing Magazine",
-  "date": "5 Nov",
-  "shelf": 11,
-  "url": "https://smashingmagazine.com/2026/11/making-immersive-llm-chat-experiences-more-accessible/",
-  "summary": "As LLM chat patterns become more widespread, making them accessible is essential to ensuring everyone can access the information, tools, and opportunities they offer.",
-  "title": "Making Immersive LLM Chat Experiences More Accessible"
- },
- {
-  "source": "LWN.net",
-  "date": "5 Nov",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1105464/",
-  "summary": "Version 10.6p2 of OpenSSH has been released with a workaround for a critical vulnerability that affects Linux systems that use musl libc with PAM disabled, such as Alpine Linux .",
-  "title": "Critical security vulnerability affects OpenSSH on Alpine Linux systems"
- },
- {
-  "source": "DuckDB",
-  "date": "5 Nov",
-  "shelf": 4,
-  "url": "https://duckdb.org/2026/11/05/jetbrains-datagrip.html",
-  "summary": "JetBrains users had long asked to join data across different database connections in a single query.",
-  "title": "How JetBrains Built Cross-Database Queries into DataGrip with DuckDB"
- },
- {
-  "source": "Quanta Magazine",
-  "date": "4 Nov",
-  "shelf": 2,
-  "url": "https://www.quantamagazine.org/new-research-tests-whether-ai-models-know-their-own-thoughts-20261104/",
-  "summary": "By injecting “thoughts” directly into large language models, researchers are trying to map out AI’s capacity for introspection.",
-  "title": "New Research Tests Whether AI Models Know Their Own Thoughts"
+  "source": "Ethereum Foundation",
+  "date": "6 Nov",
+  "shelf": 12,
+  "url": "https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038",
+  "summary": "Glamsterdam, the next update for Ethereum, is currently being tested on testnets.",
+  "title": "EIP-8037/EIP-8038 Glamsterdam"
  }
 ];
