@@ -4,11 +4,19 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "6 Nov",
+  "date": "7 Nov",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-new-ssl-vpn-mfa-bypass-flaw-exploited-in-attacks/",
-  "summary": "SonicWall has released security updates to fix seven vulnerabilities in SonicOS firewalls, including an SSL-VPN authentication bypass flaw exploited in attacks.",
-  "title": "SonicWall warns of new SSL-VPN MFA bypass flaw exploited in attacks"
+  "url": "https://www.bleepingcomputer.com/news/security/hackers-pull-off-133-million-french-bank-heist-via-service-provider/",
+  "summary": "French cooperative bank Crédit Mutuel Arkéa was targeted in a cyberattack that enabled fraudulent transactions of up to $133 million, forcing it to respond by suspending certain systems.v",
+  "title": "Hackers pull off $133 million French bank heist via service provider"
+ },
+ {
+  "source": "LWN.net",
+  "date": "7 Nov",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1105936/",
+  "summary": "The Asahi Linux developers have put out a new report on their progress toward a Linux distribution for Apple devices.",
+  "title": "Asahi Linux 7.3 progress report"
  },
  {
   "source": "GitHub Blog",
@@ -17,14 +25,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://github.blog/ai-and-ml/github-copilot/beyond-code-generation-a-developers-guide-to-agentic-engineering/",
   "summary": "Writing code got faster. The work around it didn't. See how you can plan, write code, review changes, and investigate production issues with GitHub Copilot, and what work still needs your judgment.",
   "title": "Beyond code generation: A developer’s guide to agentic engineering"
- },
- {
-  "source": "LWN.net",
-  "date": "6 Nov",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1105913/",
-  "summary": "Videos from the 2026 X.Org Developers Conference (XDC) are now available on YouTube . XDC was held in Toronto, Ontario, Canada September 28-30.",
-  "title": "Videos from XDC 2026 are available"
  },
  {
   "source": "Nielsen Norman Group",
