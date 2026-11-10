@@ -3,20 +3,67 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "Stack Overflow Blog",
+  "date": "10 Nov",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/11/10/customer-support-is-the-gnarliest-ai-problem/",
+  "summary": "Ryan chats with Ahmad Al-Dahle, CTO at Airbnb, about deploying multi-party AI agents to tackle the uniquely gnarly problem of customer support, how a moving target of rigorous evaluations helps engineers balance latency…",
+  "title": "Customer support is the gnarliest AI problem"
+ },
+ {
   "source": "BleepingComputer",
-  "date": "8 Nov",
+  "date": "10 Nov",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/iris-ohyama-data-cloud-breach-exposes-info-of-77-million-customers/",
-  "summary": "Japanese manufacturer Iris Ohyama, the operator of the Iris Plaza shopping platform, disclosed that personal information belonging to about 7.7 million people may have been exposed after unauthorized access to a…",
-  "title": "Iris Ohyama data cloud breach exposes info of 7.7 million customers"
+  "url": "https://www.bleepingcomputer.com/news/security/fireworks-ai-discloses-new-breach-after-cloud-provider-hack/",
+  "summary": "AI infrastructure startup Fireworks has disclosed a new security breach in which attackers accessed its development machines after breaching a third-party cloud provider.",
+  "title": "Fireworks AI discloses new breach after cloud provider hack"
+ },
+ {
+  "source": "DuckDB",
+  "date": "10 Nov",
+  "shelf": 4,
+  "url": "https://duckdb.org/2026/11/10/ducks-in-a-column.html",
+  "summary": "DuckDB is fast among other reasons because it stores data by column, so a query reads only the columns it names.",
+  "title": "Ducks in a Column"
+ },
+ {
+  "source": "Raspberry Pi",
+  "date": "9 Nov",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/self-sufficient-mobile-weather-station/",
+  "summary": "A weather research station powered by the weather itself.",
+  "title": "Self-sufficient mobile weather station"
+ },
+ {
+  "source": "Hugging Face",
+  "date": "9 Nov",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/nvidia/nemotron-personas-finance-japan",
+  "title": "Nemotron-Personas-Finance-Japan: A Synthetic Dataset Capturing Japan's Demographics and Financial Context"
  },
  {
   "source": "LWN.net",
-  "date": "7 Nov",
+  "date": "9 Nov",
   "shelf": 8,
-  "url": "https://lwn.net/Articles/1105936/",
-  "summary": "The Asahi Linux developers have put out a new report on their progress toward a Linux distribution for Apple devices.",
-  "title": "Asahi Linux 7.3 progress report"
+  "url": "https://lwn.net/Articles/1106300/",
+  "summary": "Linus Torvalds has released the 7.4-rc2 prepatch and it will come as no surprise that it is a large one (\" a big -rc2 to go with the largest ever -rc1 \").",
+  "title": "Kernel prepatch 7.4-rc2"
+ },
+ {
+  "source": "Cloudflare",
+  "date": "9 Nov",
+  "shelf": 6,
+  "url": "https://blog.cloudflare.com/launching-vite-ecosystem-fund/",
+  "summary": "Cloudflare is distributing the first $301,300 of the Vite Ecosystem Fund to open source projects and maintainers.",
+  "title": "Launching the Vite Ecosystem Fund"
+ },
+ {
+  "source": "Godot Engine",
+  "date": "9 Nov",
+  "shelf": 10,
+  "url": "https://godotengine.org/article/dev-snapshot-godot-4-8-beta-3/",
+  "summary": "Despite much of our team being at GodotFest this past week , there was still a healthy amount of progress made on our handful of remaining release blockers.",
+  "title": "Dev snapshot: Godot 4.8 beta 3"
  },
  {
   "source": "GitHub Blog",
@@ -33,52 +80,5 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://www.nngroup.com/articles/agent-harness/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
   "summary": "An agent harness manages a software loop between an AI model and its tools. Its context, permissions, and limits shape what users can do.",
   "title": "Agent Harness: Definition"
- },
- {
-  "source": "Raspberry Pi",
-  "date": "6 Nov",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/iroh-comes-to-our-rp2350-microcontroller/",
-  "summary": "Clever software that allows your devices, apps, and cloud instances to form a secure and reliable mesh network.",
-  "title": "iroh comes to our RP2350 microcontroller"
- },
- {
-  "source": "Hugging Face",
-  "date": "6 Nov",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/allenai/toyblocks",
-  "title": "ToyBlocks: A controlled world for robot learning and evaluation"
- },
- {
-  "source": "Cloudflare",
-  "date": "6 Nov",
-  "shelf": 6,
-  "url": "https://blog.cloudflare.com/vole-mole/",
-  "summary": "Cryptographic protocols like Privacy Pass help keep web sites safe from abuse while keeping their users private.",
-  "title": "The post-quantum future of web privacy"
- },
- {
-  "source": "Godot Engine",
-  "date": "6 Nov",
-  "shelf": 10,
-  "url": "https://godotengine.org/article/godot-showcase-sovereign-tower/",
-  "summary": ".paul { color: #aa77e2; } .lisa { color: #40b99f; } Today, Paul Mozet (Lead Programmer on Sovereign Tower) and Lisa Garnier (Narrative Design and Technical Artist on Sovereign Tower) from Wild Wits Games tell us about…",
-  "title": "Godot Showcase - Sovereign Tower"
- },
- {
-  "source": "Stack Overflow Blog",
-  "date": "6 Nov",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/11/06/welcome-to-life-in-the-chip-age/",
-  "summary": "Ryan sits down with Rakesh Kumar, professor of computer engineering at the University of Illinois Urbana-Champaign, about the astounding complexity of manufacturing modern semiconductors, the massive environmental and…",
-  "title": "Welcome to life in the chip age"
- },
- {
-  "source": "Ethereum Foundation",
-  "date": "6 Nov",
-  "shelf": 12,
-  "url": "https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038",
-  "summary": "Glamsterdam, the next update for Ethereum, is currently being tested on testnets.",
-  "title": "EIP-8037/EIP-8038 Glamsterdam"
  }
 ];
