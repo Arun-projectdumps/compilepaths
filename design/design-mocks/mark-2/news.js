@@ -3,20 +3,67 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "Hugging Face",
+  "date": "11 Nov",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/qvac/botpsy",
+  "title": "BotPsy: On-Device Personal Assistant with a Sub-Billion-Parameter Agentic Language Model"
+ },
+ {
+  "source": "BleepingComputer",
+  "date": "10 Nov",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/apple/railway-breach-leads-to-740-000-in-fraudulent-ai-charges/",
+  "summary": "Cloud hosting provider Railway says hackers exploited vulnerabilities in its infrastructure to steal customer authentication secrets and generate approximately $740,000 in fraudulent AI usage, potentially exposing…",
+  "title": "Railway breach leads to $740,000 in fraudulent AI charges"
+ },
+ {
+  "source": "Raspberry Pi",
+  "date": "10 Nov",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/raspberry-pi-e-book-bundle-cyberdecks-retro-games-and-more/",
+  "summary": "Choose the price you pay for 15 e-books and support the Raspberry Pi Foundation in the process.",
+  "title": "Raspberry Pi e-book bundle: Cyberdecks, retro games, and more"
+ },
+ {
+  "source": "LWN.net",
+  "date": "10 Nov",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1106569/",
+  "summary": "Greg Kroah-Hartman has released the 7.3.4 , 6.18.63 , and 6.12.117 stable kernels. The 7.3.4 kernel has more than 1,250 patches, 6.18.63 contains more than 860, and 6.12.117 includes more than 1,530 patches.",
+  "title": "Three new stable kernels for Tuesday"
+ },
+ {
+  "source": "GitHub Blog",
+  "date": "10 Nov",
+  "shelf": 1,
+  "url": "https://github.blog/open-source/git/git-security-vulnerabilities-announced-7/",
+  "summary": "Git is releasing updates addressing six security vulnerabilities affecting recursive clones, reference handling, merges, binary patches, and imports. Here is what users need to know.",
+  "title": "Git security vulnerabilities announced"
+ },
+ {
+  "source": "Martin Fowler",
+  "date": "10 Nov",
+  "shelf": 3,
+  "url": "https://martinfowler.com/fragments/2026-11-10.html",
+  "summary": "It’s that time of the year when the November Thoughtworks Technology Radar appears.",
+  "title": "Fragments: November 10"
+ },
+ {
+  "source": "Godot Engine",
+  "date": "10 Nov",
+  "shelf": 10,
+  "url": "https://godotengine.org/article/partners_jetbrains_sponsorship_renewal_2027/",
+  "summary": "We’re happy to share that JetBrains has renewed its Platinum sponsorship of the Godot Foundation for 2027. JetBrains first joined as a Platinum sponsor in August 2025.",
+  "title": "JetBrains Renews its Platinum Sponsorship of the Godot Foundation"
+ },
+ {
   "source": "Stack Overflow Blog",
   "date": "10 Nov",
   "shelf": 15,
   "url": "https://stackoverflow.blog/2026/11/10/customer-support-is-the-gnarliest-ai-problem/",
   "summary": "Ryan chats with Ahmad Al-Dahle, CTO at Airbnb, about deploying multi-party AI agents to tackle the uniquely gnarly problem of customer support, how a moving target of rigorous evaluations helps engineers balance latency…",
   "title": "Customer support is the gnarliest AI problem"
- },
- {
-  "source": "BleepingComputer",
-  "date": "10 Nov",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/fireworks-ai-discloses-new-breach-after-cloud-provider-hack/",
-  "summary": "AI infrastructure startup Fireworks has disclosed a new security breach in which attackers accessed its development machines after breaching a third-party cloud provider.",
-  "title": "Fireworks AI discloses new breach after cloud provider hack"
  },
  {
   "source": "DuckDB",
@@ -27,58 +74,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "Ducks in a Column"
  },
  {
-  "source": "Raspberry Pi",
-  "date": "9 Nov",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/self-sufficient-mobile-weather-station/",
-  "summary": "A weather research station powered by the weather itself.",
-  "title": "Self-sufficient mobile weather station"
- },
- {
-  "source": "Hugging Face",
-  "date": "9 Nov",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/nvidia/nemotron-personas-finance-japan",
-  "title": "Nemotron-Personas-Finance-Japan: A Synthetic Dataset Capturing Japan's Demographics and Financial Context"
- },
- {
-  "source": "LWN.net",
-  "date": "9 Nov",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1106300/",
-  "summary": "Linus Torvalds has released the 7.4-rc2 prepatch and it will come as no surprise that it is a large one (\" a big -rc2 to go with the largest ever -rc1 \").",
-  "title": "Kernel prepatch 7.4-rc2"
- },
- {
   "source": "Cloudflare",
   "date": "9 Nov",
   "shelf": 6,
   "url": "https://blog.cloudflare.com/launching-vite-ecosystem-fund/",
   "summary": "Cloudflare is distributing the first $301,300 of the Vite Ecosystem Fund to open source projects and maintainers.",
   "title": "Launching the Vite Ecosystem Fund"
- },
- {
-  "source": "Godot Engine",
-  "date": "9 Nov",
-  "shelf": 10,
-  "url": "https://godotengine.org/article/dev-snapshot-godot-4-8-beta-3/",
-  "summary": "Despite much of our team being at GodotFest this past week , there was still a healthy amount of progress made on our handful of remaining release blockers.",
-  "title": "Dev snapshot: Godot 4.8 beta 3"
- },
- {
-  "source": "GitHub Blog",
-  "date": "6 Nov",
-  "shelf": 1,
-  "url": "https://github.blog/ai-and-ml/github-copilot/beyond-code-generation-a-developers-guide-to-agentic-engineering/",
-  "summary": "Writing code got faster. The work around it didn't. See how you can plan, write code, review changes, and investigate production issues with GitHub Copilot, and what work still needs your judgment.",
-  "title": "Beyond code generation: A developer’s guide to agentic engineering"
- },
- {
-  "source": "Nielsen Norman Group",
-  "date": "6 Nov",
-  "shelf": 11,
-  "url": "https://www.nngroup.com/articles/agent-harness/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-  "summary": "An agent harness manages a software loop between an AI model and its tools. Its context, permissions, and limits shape what users can do.",
-  "title": "Agent Harness: Definition"
  }
 ];
