@@ -3,12 +3,51 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "Cloudflare",
+  "date": "13 Nov",
+  "shelf": 6,
+  "url": "https://blog.cloudflare.com/kitesurf-open-source/",
+  "summary": "Kitesurf, our experimental browser engine for AI agents, is now open source. Inspect the code, run it locally, or deploy your own instance on Cloudflare Workers.",
+  "title": "Kitesurf is now open source"
+ },
+ {
+  "source": "BleepingComputer",
+  "date": "13 Nov",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/cryptocurrency/trezor-confirms-crypto-stealing-implants-in-three-wallets-releases-fix/",
+  "summary": "Cryptocurrency hardware wallet maker Trezor has confirmed that three Safe 5 devices sold by Southeast Asian reseller CryptoBilis contained malicious hardware implants designed to steal wallet recovery phrases and send…",
+  "title": "Trezor confirms crypto-stealing implants in three wallets, releases fix"
+ },
+ {
+  "source": "Hugging Face",
+  "date": "13 Nov",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/nvidia/simready-assets-robot-pick-and-place",
+  "title": "Build a Robot Pick-and-Place Simulation with SimReady Assets"
+ },
+ {
+  "source": "Nielsen Norman Group",
+  "date": "13 Nov",
+  "shelf": 11,
+  "url": "https://www.nngroup.com/articles/research-in-the-loop/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+  "summary": "As AI speeds up development, it can be a challenge for research to adapt. Research can define what each release must measure and what it can help teams discover.",
+  "title": "Research-In-The-Loop: How UXR Adapts to Development at AI Speed"
+ },
+ {
   "source": "Stack Overflow Blog",
   "date": "13 Nov",
   "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/11/13/agentic-doesn-t-find-pages-it-assembles-answers/",
-  "summary": "Ryan sits down with Jeff Wang, co-founder at EXA, to talk about the huge scale required to support trillions of agentic searches, the technical complexities of building custom embeddings and performant vector databases…",
-  "title": "Agentic search doesn't find pages, it assembles answers"
+  "url": "https://stackoverflow.blog/2026/11/13/your-coding-agent-shouldn-t-grade-its-own-homework/",
+  "summary": "AI coding agents can now write design docs, mock up frontends, and implement entire projects end to end. But can they be trusted to verify that their own code actually works?",
+  "title": "Your coding agent shouldn't grade its own homework"
+ },
+ {
+  "source": "LWN.net",
+  "date": "13 Nov",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1107473/",
+  "summary": "Christoph Hellwig has announced the initial public release of XRAID—declustered parity RAID that is integrated into XFS.",
+  "title": "Announcing XRAID: declustered parity RAID for zoned XFS"
  },
  {
   "source": "GitHub Blog",
@@ -17,29 +56,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://github.blog/news-insights/company-news/github-availability-report-october-2026/",
   "summary": "In October, we experienced eight incidents that resulted in degraded performance across GitHub services.",
   "title": "GitHub availability report: October 2026"
- },
- {
-  "source": "BleepingComputer",
-  "date": "12 Nov",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/new-worm-like-sckit-malware-targets-msps-in-screenconnect-attacks/",
-  "summary": "A new worm-like malware toolkit named SCKit was deployed in the recent ScreenConnect attacks targeting managed service providers (MSPs), designed to spread from infected customer devices to MSP technicians' computers…",
-  "title": "New worm-like 'SCKit' malware targets MSPs in ScreenConnect attacks"
- },
- {
-  "source": "LWN.net",
-  "date": "12 Nov",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1107187/",
-  "summary": "Version 1.100.0 of the Rust language has been released. Notable changes include the stabilization of the never type , core parts of the Allocator API, reporting of unused dependencies in Cargo, and more.",
-  "title": "Rust 1.100.0 released"
- },
- {
-  "source": "Hugging Face",
-  "date": "12 Nov",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/ibm-granite/llmon-an-llm-native-markup-language-now-in-granite",
-  "title": "LLMON: An LLM-Native Markup Language, now in Granite 4.1 3B and 8B"
  },
  {
   "source": "Martin Fowler",
@@ -58,27 +74,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "Raspberry Pi gift ideas for nerds"
  },
  {
-  "source": "Smashing Magazine",
-  "date": "12 Nov",
-  "shelf": 11,
-  "url": "https://smashingmagazine.com/2026/11/should-you-add-ai-audit-product-teams/",
-  "summary": "An AI feature can save users time on a task, only for them to spend it checking the results. This practical audit helps product teams decide where AI earns its place and what users need to verify its output.",
-  "title": "Should You Actually Add AI To That? A Four-Question Audit For Product Teams"
- },
- {
   "source": "DuckDB",
   "date": "12 Nov",
   "shelf": 4,
   "url": "https://duckdb.org/2026/11/12/local-analytics-without-a-database-server.html",
   "summary": "From interactive maps to graph exploration, DuckDB makes it possible to analyze data without a database server.",
   "title": "Local Analytics Doesn’t Need a Database Server"
- },
- {
-  "source": "AWS News",
-  "date": "11 Nov",
-  "shelf": 6,
-  "url": "https://aws.amazon.com/blogs/aws/test-your-applications-against-aws-locally-with-aws-emulator/",
-  "summary": "AWS Emulator is a free, open-source local emulator in Rust that lets developers test applications against nearly every AWS service on their own machine using the same CLI and SDK commands, with fidelity measured against…",
-  "title": "Test your applications against AWS locally with AWS Emulator"
  }
 ];
