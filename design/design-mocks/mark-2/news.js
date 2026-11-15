@@ -3,20 +3,20 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "BleepingComputer",
+  "date": "14 Nov",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/cursor-confirms-security-breach-led-to-malicious-claude-code-extension/",
+  "summary": "Cursor confirmed it suffered a security breach that let hackers distribute a malicious Claude Code extension through its marketplace after stealing credentials from AI infrastructure provider Fireworks AI.",
+  "title": "Cursor confirms security breach led to malicious Claude Code extension"
+ },
+ {
   "source": "Cloudflare",
   "date": "13 Nov",
   "shelf": 6,
   "url": "https://blog.cloudflare.com/kitesurf-open-source/",
   "summary": "Kitesurf, our experimental browser engine for AI agents, is now open source. Inspect the code, run it locally, or deploy your own instance on Cloudflare Workers.",
   "title": "Kitesurf is now open source"
- },
- {
-  "source": "BleepingComputer",
-  "date": "13 Nov",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/cryptocurrency/trezor-confirms-crypto-stealing-implants-in-three-wallets-releases-fix/",
-  "summary": "Cryptocurrency hardware wallet maker Trezor has confirmed that three Safe 5 devices sold by Southeast Asian reseller CryptoBilis contained malicious hardware implants designed to steal wallet recovery phrases and send…",
-  "title": "Trezor confirms crypto-stealing implants in three wallets, releases fix"
  },
  {
   "source": "Hugging Face",
