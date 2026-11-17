@@ -3,59 +3,74 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
-  "source": "BleepingComputer",
-  "date": "15 Nov",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/fbi-warns-artex-ai-hacking-tool-is-powering-global-cyberattacks/",
-  "summary": "The FBI is warning that hackers are using an AI-powered penetration testing framework called ARTEX to automate cyberattacks against organizations worldwide, including a recent ConnectWise supply-chain breach that…",
-  "title": "FBI warns ARTEX AI hacking tool is powering global cyberattacks"
+  "source": "Node.js",
+  "date": "17 Nov",
+  "shelf": 1,
+  "url": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.1.1",
+  "title": "Node.js 27.0.0-alpha.0.1.1 (Alpha)"
  },
  {
-  "source": "Cloudflare",
-  "date": "13 Nov",
+  "source": "Stack Overflow Blog",
+  "date": "17 Nov",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/11/17/coding-tricks-that-built-doom-and-quake/",
+  "summary": "Ryan chats with John Romero, creator of the WAD file and the video game Doom, about the self-modifying code and blitting techniques that made Wolfenstein run so fast on early PCs, the mod-friendly architecture that…",
+  "title": "The pioneering coding tricks that built Doom and Quake"
+ },
+ {
+  "source": "BleepingComputer",
+  "date": "17 Nov",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/uber-notifies-drivers-of-data-breach-affecting-nearly-150-000-people/",
+  "summary": "Ride-hailing company Uber is notifying nearly 150,000 drivers that attackers stole their data after breaching AI infrastructure provider Fireworks in early October.",
+  "title": "Uber notifies drivers of data breach affecting nearly 150,000 people"
+ },
+ {
+  "source": "DuckDB",
+  "date": "17 Nov",
+  "shelf": 4,
+  "url": "https://duckdb.org/2026/11/17/duckdb-user-group-workshop-ai-powered-review-analysis.html",
+  "summary": "On 11 November 2026, the DuckDB User Group held its first workshop in Amsterdam, together with Hugging Face. Pratik Patel from Hugging Face led the session.",
+  "title": "DuckDB User Group Workshop on AI-Powered Review Analysis with Hugging Face"
+ },
+ {
+  "source": "Kubernetes",
+  "date": "16 Nov",
   "shelf": 6,
-  "url": "https://blog.cloudflare.com/kitesurf-open-source/",
-  "summary": "Kitesurf, our experimental browser engine for AI agents, is now open source. Inspect the code, run it locally, or deploy your own instance on Cloudflare Workers.",
-  "title": "Kitesurf is now open source"
+  "url": "https://kubernetes.io/blog/2026/11/16/ipvs-removal/",
+  "summary": "The ipvs backend for kube-proxy was an experiment in providing a service proxy implementation with better performance than the iptables backend.",
+  "title": "Scheduling the removal of the kube-proxy IPVS backend"
+ },
+ {
+  "source": "LWN.net",
+  "date": "16 Nov",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1107814/",
+  "summary": "Frank Vandermeiren has announced the creation of the Manjaro Project e.V., a nonprofit organization in Germany that is independent of the Manjaro GmbH & Co KG company.",
+  "title": "Manjaro Project e.V. non-profit organization created"
+ },
+ {
+  "source": "Raspberry Pi",
+  "date": "16 Nov",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/turn-your-raspberry-pi-into-a-classic-games-machine/",
+  "summary": "Make use of Raspberry Pi's ability to run emulation software to replicate a wide range of classic consoles and computers.",
+  "title": "Turn your Raspberry Pi into a classic games machine"
  },
  {
   "source": "Hugging Face",
-  "date": "13 Nov",
+  "date": "16 Nov",
   "shelf": 5,
-  "url": "https://huggingface.co/blog/nvidia/simready-assets-robot-pick-and-place",
-  "title": "Build a Robot Pick-and-Place Simulation with SimReady Assets"
+  "url": "https://huggingface.co/blog/openrouter",
+  "title": "Hugging Face and OpenRouter join forces to make open-weight models easy to run"
  },
  {
   "source": "Nielsen Norman Group",
   "date": "13 Nov",
   "shelf": 11,
-  "url": "https://www.nngroup.com/articles/research-in-the-loop/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-  "summary": "As AI speeds up development, it can be a challenge for research to adapt. Research can define what each release must measure and what it can help teams discover.",
-  "title": "Research-In-The-Loop: How UXR Adapts to Development at AI Speed"
- },
- {
-  "source": "Stack Overflow Blog",
-  "date": "13 Nov",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/11/13/your-coding-agent-shouldn-t-grade-its-own-homework/",
-  "summary": "AI coding agents can now write design docs, mock up frontends, and implement entire projects end to end. But can they be trusted to verify that their own code actually works?",
-  "title": "Your coding agent shouldn't grade its own homework"
- },
- {
-  "source": "LWN.net",
-  "date": "13 Nov",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1107473/",
-  "summary": "Christoph Hellwig has announced the initial public release of XRAID—declustered parity RAID that is integrated into XFS.",
-  "title": "Announcing XRAID: declustered parity RAID for zoned XFS"
- },
- {
-  "source": "GitHub Blog",
-  "date": "13 Nov",
-  "shelf": 1,
-  "url": "https://github.blog/news-insights/company-news/github-availability-report-october-2026/",
-  "summary": "In October, we experienced eight incidents that resulted in degraded performance across GitHub services.",
-  "title": "GitHub availability report: October 2026"
+  "url": "https://www.nngroup.com/articles/journey-mapping-101/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+  "summary": "A journey map is a visualization of the process that a person goes through in order to accomplish a goal.",
+  "title": "Journey Mapping 101"
  },
  {
   "source": "Martin Fowler",
@@ -64,21 +79,5 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://martinfowler.com/bliki/GeneratedGlossary.html",
   "summary": "When we use LLMs in a specialized domain, such as the operations of any reasonably-large organization, there is a lot of specialized vocabulary.",
   "title": "Bliki: Generated Glossary"
- },
- {
-  "source": "Raspberry Pi",
-  "date": "12 Nov",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/raspberry-pi-gift-ideas-for-nerds/",
-  "summary": "Here are some festive ideas if you're shopping around for something on the nerdier side.",
-  "title": "Raspberry Pi gift ideas for nerds"
- },
- {
-  "source": "DuckDB",
-  "date": "12 Nov",
-  "shelf": 4,
-  "url": "https://duckdb.org/2026/11/12/local-analytics-without-a-database-server.html",
-  "summary": "From interactive maps to graph exploration, DuckDB makes it possible to analyze data without a database server.",
-  "title": "Local Analytics Doesn’t Need a Database Server"
  }
 ];
