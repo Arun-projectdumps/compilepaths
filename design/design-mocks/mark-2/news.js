@@ -3,11 +3,60 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
-  "source": "Node.js",
+  "source": "BleepingComputer",
+  "date": "18 Nov",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/british-scattered-spider-hacker-sentenced-to-6-years-in-prison/",
+  "summary": "A leader of the Scattered Spider cybercrime collective has been sentenced to six years in prison in the United States for stealing millions in cryptocurrency and conspiring to hack a dozen companies.",
+  "title": "British Scattered Spider hacker sentenced to 6 years in prison"
+ },
+ {
+  "source": "Cloudflare",
+  "date": "17 Nov",
+  "shelf": 6,
+  "url": "https://blog.cloudflare.com/quad9-withdrawal-from-france/",
+  "summary": "Quad9's forced withdrawal from France highlights the dangers of mandating DNS-level blocking. We explore why forcing public resolvers to act as content filters is technically flawed and threatens the open Internet.",
+  "title": "Quad9’s withdrawal from France: A canary in the coal mine"
+ },
+ {
+  "source": "GitHub Blog",
   "date": "17 Nov",
   "shelf": 1,
-  "url": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.1.1",
-  "title": "Node.js 27.0.0-alpha.0.1.1 (Alpha)"
+  "url": "https://github.blog/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/",
+  "summary": "In the Codename MDASH pilot, GitHub and Microsoft turned thousands of raw AI findings into 99 checked, private reports with suggested fixes for six widely used open source projects.",
+  "title": "Maintainers don’t need more AI bug reports. They need fixes."
+ },
+ {
+  "source": "LWN.net",
+  "date": "17 Nov",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1108155/",
+  "summary": "Drew DeVault has announced that Redict , a fork of Redis that was created in response to Redis's 2024 license change , has been deprecated.",
+  "title": "Redict deprecated in favor of Valkey"
+ },
+ {
+  "source": "Martin Fowler",
+  "date": "17 Nov",
+  "shelf": 3,
+  "url": "https://martinfowler.com/articles/deterministic-simulation-testing.html",
+  "summary": "Distributed systems are hard to test because partial failures overlap with live traffic and the same fault can produce different execution traces on different runs.",
+  "title": "Deterministic Simulation Testing"
+ },
+ {
+  "source": "Godot Engine",
+  "date": "17 Nov",
+  "shelf": 10,
+  "url": "https://godotengine.org/article/partners_manus_sponsorship_2026_announcement/",
+  "summary": "We’d like to welcome Manus as a Platinum Sponsor of the Godot Foundation. Their contribution helps keep Godot free, open, and in constant development for everyone, and we truly appreciate it.",
+  "title": "Godot Foundation welcomes Manus as Platinum Sponsor"
+ },
+ {
+  "source": "Smashing Magazine",
+  "date": "17 Nov",
+  "shelf": 11,
+  "url": "https://smashingmagazine.com/2026/11/online-smashingconf-ai-2027/",
+  "summary": "Roll up your sleeves! Meet shiny new [AI 2027 Conference](https://smashingconf.com/ai-2027-conference), a friendly online conference on AI-ready design systems, AI + Figma and AI design patterns.",
+  "title": "Meet AI 2027 Conference (Dec 1)"
  },
  {
   "source": "Stack Overflow Blog",
@@ -18,14 +67,6 @@ window.COMPILEPATHS_NEWS = [
   "title": "The pioneering coding tricks that built Doom and Quake"
  },
  {
-  "source": "BleepingComputer",
-  "date": "17 Nov",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/uber-notifies-drivers-of-data-breach-affecting-nearly-150-000-people/",
-  "summary": "Ride-hailing company Uber is notifying nearly 150,000 drivers that attackers stole their data after breaching AI infrastructure provider Fireworks in early October.",
-  "title": "Uber notifies drivers of data breach affecting nearly 150,000 people"
- },
- {
   "source": "DuckDB",
   "date": "17 Nov",
   "shelf": 4,
@@ -34,50 +75,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "DuckDB User Group Workshop on AI-Powered Review Analysis with Hugging Face"
  },
  {
-  "source": "Kubernetes",
-  "date": "16 Nov",
-  "shelf": 6,
-  "url": "https://kubernetes.io/blog/2026/11/16/ipvs-removal/",
-  "summary": "The ipvs backend for kube-proxy was an experiment in providing a service proxy implementation with better performance than the iptables backend.",
-  "title": "Scheduling the removal of the kube-proxy IPVS backend"
- },
- {
-  "source": "LWN.net",
-  "date": "16 Nov",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1107814/",
-  "summary": "Frank Vandermeiren has announced the creation of the Manjaro Project e.V., a nonprofit organization in Germany that is independent of the Manjaro GmbH & Co KG company.",
-  "title": "Manjaro Project e.V. non-profit organization created"
- },
- {
   "source": "Raspberry Pi",
   "date": "16 Nov",
   "shelf": 9,
   "url": "https://www.raspberrypi.com/news/turn-your-raspberry-pi-into-a-classic-games-machine/",
   "summary": "Make use of Raspberry Pi's ability to run emulation software to replicate a wide range of classic consoles and computers.",
   "title": "Turn your Raspberry Pi into a classic games machine"
- },
- {
-  "source": "Hugging Face",
-  "date": "16 Nov",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/openrouter",
-  "title": "Hugging Face and OpenRouter join forces to make open-weight models easy to run"
- },
- {
-  "source": "Nielsen Norman Group",
-  "date": "13 Nov",
-  "shelf": 11,
-  "url": "https://www.nngroup.com/articles/journey-mapping-101/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-  "summary": "A journey map is a visualization of the process that a person goes through in order to accomplish a goal.",
-  "title": "Journey Mapping 101"
- },
- {
-  "source": "Martin Fowler",
-  "date": "12 Nov",
-  "shelf": 3,
-  "url": "https://martinfowler.com/bliki/GeneratedGlossary.html",
-  "summary": "When we use LLMs in a specialized domain, such as the operations of any reasonably-large organization, there is a lot of specialized vocabulary.",
-  "title": "Bliki: Generated Glossary"
  }
 ];
