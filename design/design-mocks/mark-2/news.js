@@ -6,17 +6,48 @@ window.COMPILEPATHS_NEWS = [
   "source": "BleepingComputer",
   "date": "18 Nov",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/british-scattered-spider-hacker-sentenced-to-6-years-in-prison/",
-  "summary": "A leader of the Scattered Spider cybercrime collective has been sentenced to six years in prison in the United States for stealing millions in cryptocurrency and conspiring to hack a dozen companies.",
-  "title": "British Scattered Spider hacker sentenced to 6 years in prison"
+  "url": "https://www.bleepingcomputer.com/news/security/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms/",
+  "summary": "Ukrainian authorities, working with the FBI, have arrested four suspected members of an international ransomware organization linked to more than $40.5 million in ransom payments from at least 28 companies worldwide.",
+  "title": "Ukraine, FBI arrest ransomware gang members tied to $40M in ransoms"
  },
  {
   "source": "Cloudflare",
-  "date": "17 Nov",
+  "date": "18 Nov",
   "shelf": 6,
-  "url": "https://blog.cloudflare.com/quad9-withdrawal-from-france/",
-  "summary": "Quad9's forced withdrawal from France highlights the dangers of mandating DNS-level blocking. We explore why forcing public resolvers to act as content filters is technically flawed and threatens the open Internet.",
-  "title": "Quad9’s withdrawal from France: A canary in the coal mine"
+  "url": "https://blog.cloudflare.com/open-clairic/",
+  "summary": "Add your teaser here. It should complement the headline, not repeat it. Teaser cannot be longer than 240 characters. The Blog Review Gem will suggest an excerpt.",
+  "title": "An updated Clairic and Clairic-flash are now open-weight, from the new Workers AI Superintelligence team"
+ },
+ {
+  "source": "Hugging Face",
+  "date": "18 Nov",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin",
+  "title": "DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency"
+ },
+ {
+  "source": "LWN.net",
+  "date": "18 Nov",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1108362/",
+  "summary": "Xint is reporting that it has discovered a collection of five critical vulnerabilities in the NGINX web server.",
+  "title": "NGINX2Root: Remote Code Execution vulnerabilities in nginx"
+ },
+ {
+  "source": "Martin Fowler",
+  "date": "18 Nov",
+  "shelf": 3,
+  "url": "https://martinfowler.com/articles/data-contracts.html",
+  "summary": "Data contracts are a way to describe the contents and guarantees of datasets. Simon Harrer and Arif Wider describe in detail what they are and how to use them.",
+  "title": "Data Contracts"
+ },
+ {
+  "source": "Godot Engine",
+  "date": "18 Nov",
+  "shelf": 10,
+  "url": "https://godotengine.org/article/dev-snapshot-godot-4-8-beta-4/",
+  "summary": "It’s only been a little over a week since our previous development snapshot, 4.8 beta 3 , and in that time we’ve already worked through the majority of remaining release blockers!",
+  "title": "Dev snapshot: Godot 4.8 beta 4"
  },
  {
   "source": "GitHub Blog",
@@ -25,30 +56,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://github.blog/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/",
   "summary": "In the Codename MDASH pilot, GitHub and Microsoft turned thousands of raw AI findings into 99 checked, private reports with suggested fixes for six widely used open source projects.",
   "title": "Maintainers don’t need more AI bug reports. They need fixes."
- },
- {
-  "source": "LWN.net",
-  "date": "17 Nov",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1108155/",
-  "summary": "Drew DeVault has announced that Redict , a fork of Redis that was created in response to Redis's 2024 license change , has been deprecated.",
-  "title": "Redict deprecated in favor of Valkey"
- },
- {
-  "source": "Martin Fowler",
-  "date": "17 Nov",
-  "shelf": 3,
-  "url": "https://martinfowler.com/articles/deterministic-simulation-testing.html",
-  "summary": "Distributed systems are hard to test because partial failures overlap with live traffic and the same fault can produce different execution traces on different runs.",
-  "title": "Deterministic Simulation Testing"
- },
- {
-  "source": "Godot Engine",
-  "date": "17 Nov",
-  "shelf": 10,
-  "url": "https://godotengine.org/article/partners_manus_sponsorship_2026_announcement/",
-  "summary": "We’d like to welcome Manus as a Platinum Sponsor of the Godot Foundation. Their contribution helps keep Godot free, open, and in constant development for everyone, and we truly appreciate it.",
-  "title": "Godot Foundation welcomes Manus as Platinum Sponsor"
  },
  {
   "source": "Smashing Magazine",
@@ -73,13 +80,5 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://duckdb.org/2026/11/17/duckdb-user-group-workshop-ai-powered-review-analysis.html",
   "summary": "On 11 November 2026, the DuckDB User Group held its first workshop in Amsterdam, together with Hugging Face. Pratik Patel from Hugging Face led the session.",
   "title": "DuckDB User Group Workshop on AI-Powered Review Analysis with Hugging Face"
- },
- {
-  "source": "Raspberry Pi",
-  "date": "16 Nov",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/turn-your-raspberry-pi-into-a-classic-games-machine/",
-  "summary": "Make use of Raspberry Pi's ability to run emulation software to replicate a wide range of classic consoles and computers.",
-  "title": "Turn your Raspberry Pi into a classic games machine"
  }
 ];
