@@ -3,20 +3,68 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
-  "source": "BleepingComputer",
-  "date": "18 Nov",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms/",
-  "summary": "Ukrainian authorities, working with the FBI, have arrested four suspected members of an international ransomware organization linked to more than $40.5 million in ransom payments from at least 28 companies worldwide.",
-  "title": "Ukraine, FBI arrest ransomware gang members tied to $40M in ransoms"
+  "source": "Stack Overflow Blog",
+  "date": "20 Nov",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/11/20/trying-to-get-our-arms-around-ai-efficiency/",
+  "summary": "Ryan sits down with Alex Spinelli, Senior Vice President of AI and Developer Platforms at Arm, for a conversation about bringing ML capabilities to edge devices, adapting software tools to meet the unique demands of…",
+  "title": "Trying to get our Arms around AI efficiency"
+ },
+ {
+  "source": "Raspberry Pi",
+  "date": "20 Nov",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/ask-an-engineer-exclusive-advice-from-the-brains-behind-raspberry-pi/",
+  "summary": "Meet a few of the Raspberry Pi engineers who create our devices and make sure they keep working for you.",
+  "title": "Ask an engineer – exclusive advice from the brains behind Raspberry Pi"
+ },
+ {
+  "source": "Nielsen Norman Group",
+  "date": "20 Nov",
+  "shelf": 11,
+  "url": "https://www.nngroup.com/training/nov-asia-au/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+  "summary": "Take up to 2 in-depth training courses, teaching user experience best practices for successful design. Live online training focused on long-lasting skills for UX professionals.",
+  "title": "UX Conference March Announced (Mar 1 - Mar 4)"
  },
  {
   "source": "Cloudflare",
-  "date": "18 Nov",
+  "date": "20 Nov",
   "shelf": 6,
-  "url": "https://blog.cloudflare.com/open-clairic/",
-  "summary": "Add your teaser here. It should complement the headline, not repeat it. Teaser cannot be longer than 240 characters. The Blog Review Gem will suggest an excerpt.",
-  "title": "An updated Clairic and Clairic-flash are now open-weight, from the new Workers AI Superintelligence team"
+  "url": "https://blog.cloudflare.com/nginx2root/",
+  "summary": "Five memory corruption bugs in nginx, called nginx2root, can let an unauthenticated attacker run code on a server.",
+  "title": "nginx2root: Five new nginx vulnerabilities, and how Cloudflare protects origins from the worst of them"
+ },
+ {
+  "source": "BleepingComputer",
+  "date": "19 Nov",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/vmware-patches-vcenter-zero-day-exploited-in-attacks-since-september/",
+  "summary": "Broadcom has released security updates to fix a critical VMware vCenter Server authentication bypass vulnerability that Chinese-linked hackers have exploited in zero-day attacks since September 2026.",
+  "title": "VMware patches vCenter zero-day exploited in attacks since September"
+ },
+ {
+  "source": "Godot Engine",
+  "date": "19 Nov",
+  "shelf": 10,
+  "url": "https://godotengine.org/article/godot-showreel-2026/",
+  "summary": "The Godot 2026 showreel is out! We’re so grateful for every submission, vote, and support from our community. This year we had 422 submissions which is a new record.",
+  "title": "Godot Showreel 2026"
+ },
+ {
+  "source": "LWN.net",
+  "date": "19 Nov",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1108561/",
+  "summary": "The PostgreSQL Global Development Group has announced the release of PostgreSQL 19.",
+  "title": "PostgreSQL 19 released"
+ },
+ {
+  "source": "GitHub Blog",
+  "date": "19 Nov",
+  "shelf": 1,
+  "url": "https://github.blog/open-source/maintainers/the-best-things-in-open-source-are-built-together/",
+  "summary": "Introducing Replica and the Open Source Accessibility Framework, new open source projects for collaboration and inclusion.",
+  "title": "The best things in open source are built together"
  },
  {
   "source": "Hugging Face",
@@ -26,59 +74,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency"
  },
  {
-  "source": "LWN.net",
-  "date": "18 Nov",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1108362/",
-  "summary": "Xint is reporting that it has discovered a collection of five critical vulnerabilities in the NGINX web server.",
-  "title": "NGINX2Root: Remote Code Execution vulnerabilities in nginx"
- },
- {
   "source": "Martin Fowler",
   "date": "18 Nov",
   "shelf": 3,
   "url": "https://martinfowler.com/articles/data-contracts.html",
   "summary": "Data contracts are a way to describe the contents and guarantees of datasets. Simon Harrer and Arif Wider describe in detail what they are and how to use them.",
   "title": "Data Contracts"
- },
- {
-  "source": "Godot Engine",
-  "date": "18 Nov",
-  "shelf": 10,
-  "url": "https://godotengine.org/article/dev-snapshot-godot-4-8-beta-4/",
-  "summary": "It’s only been a little over a week since our previous development snapshot, 4.8 beta 3 , and in that time we’ve already worked through the majority of remaining release blockers!",
-  "title": "Dev snapshot: Godot 4.8 beta 4"
- },
- {
-  "source": "GitHub Blog",
-  "date": "17 Nov",
-  "shelf": 1,
-  "url": "https://github.blog/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/",
-  "summary": "In the Codename MDASH pilot, GitHub and Microsoft turned thousands of raw AI findings into 99 checked, private reports with suggested fixes for six widely used open source projects.",
-  "title": "Maintainers don’t need more AI bug reports. They need fixes."
- },
- {
-  "source": "Smashing Magazine",
-  "date": "17 Nov",
-  "shelf": 11,
-  "url": "https://smashingmagazine.com/2026/11/online-smashingconf-ai-2027/",
-  "summary": "Roll up your sleeves! Meet shiny new [AI 2027 Conference](https://smashingconf.com/ai-2027-conference), a friendly online conference on AI-ready design systems, AI + Figma and AI design patterns.",
-  "title": "Meet AI 2027 Conference (Dec 1)"
- },
- {
-  "source": "Stack Overflow Blog",
-  "date": "17 Nov",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/11/17/coding-tricks-that-built-doom-and-quake/",
-  "summary": "Ryan chats with John Romero, creator of the WAD file and the video game Doom, about the self-modifying code and blitting techniques that made Wolfenstein run so fast on early PCs, the mod-friendly architecture that…",
-  "title": "The pioneering coding tricks that built Doom and Quake"
- },
- {
-  "source": "DuckDB",
-  "date": "17 Nov",
-  "shelf": 4,
-  "url": "https://duckdb.org/2026/11/17/duckdb-user-group-workshop-ai-powered-review-analysis.html",
-  "summary": "On 11 November 2026, the DuckDB User Group held its first workshop in Amsterdam, together with Hugging Face. Pratik Patel from Hugging Face led the session.",
-  "title": "DuckDB User Group Workshop on AI-Powered Review Analysis with Hugging Face"
  }
 ];
