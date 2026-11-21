@@ -3,12 +3,60 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "Krebs on Security",
+  "date": "21 Nov",
+  "shelf": 7,
+  "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+  "summary": "The chief technology officer and co-founder of ransomwarehelp.com, a six year old Florida business that claimed to use \"advanced cryptographic tools\" to restore data locked by ransomware, has been charged with wire…",
+  "title": "CTO of ‘RansomwareHelp’ Indicted for Wire Fraud"
+ },
+ {
+  "source": "Cloudflare",
+  "date": "20 Nov",
+  "shelf": 6,
+  "url": "https://blog.cloudflare.com/ruby2shell-waf-protection/",
+  "summary": "ruby2shell lets attackers corrupt memory in default Rails and Sinatra apps without logging in. Cloudflare WAF blocks it for every customer, including Free plans. Upgrade Ruby now, and use the WAF to cover the gap.",
+  "title": "How Cloudflare WAF protects against ruby2shell (CVE-2026-132825)"
+ },
+ {
+  "source": "Martin Fowler",
+  "date": "20 Nov",
+  "shelf": 3,
+  "url": "https://martinfowler.com/fragments/2026-11-20.html",
+  "summary": "Marcus Borg recounts an experiment to investigate if healthy code was cheaper for agents to review . Between a typical unhealthy pull request (CodeHealth 2.8) and a typical healthy one (9.7), that adds up to 22 to 35%.",
+  "title": "Fragments: November 20"
+ },
+ {
+  "source": "Nielsen Norman Group",
+  "date": "20 Nov",
+  "shelf": 11,
+  "url": "https://www.nngroup.com/articles/qual-research-methods/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+  "summary": "Want to know why users struggle or what they need? Start by choosing the right method. Here are 4 of the most popular qualitative UX-research methods.",
+  "title": "Qualitative User-Research Methods: An Overview"
+ },
+ {
   "source": "Stack Overflow Blog",
   "date": "20 Nov",
   "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/11/20/trying-to-get-our-arms-around-ai-efficiency/",
-  "summary": "Ryan sits down with Alex Spinelli, Senior Vice President of AI and Developer Platforms at Arm, for a conversation about bringing ML capabilities to edge devices, adapting software tools to meet the unique demands of…",
-  "title": "Trying to get our Arms around AI efficiency"
+  "url": "https://stackoverflow.blog/2026/11/20/dispatches-from-o-reilly-inside-a-software-factory/",
+  "summary": "Go from vibe coding to generating clean, maintainable code",
+  "title": "Dispatches from O'Reilly: Inside a software factory"
+ },
+ {
+  "source": "Quanta Magazine",
+  "date": "20 Nov",
+  "shelf": 2,
+  "url": "https://www.quantamagazine.org/network-researchers-nail-down-theory-of-perfect-resilience-20261120/",
+  "summary": "When links in a communication network go down, messages can get routed in a loop. Computer scientists now know that four simple network structures are to blame.",
+  "title": "Network Researchers Nail Down Theory of ‘Perfect Resilience’"
+ },
+ {
+  "source": "LWN.net",
+  "date": "20 Nov",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1108818/",
+  "summary": "Kristof Beyls has published a summary to the LLVM discussion forum to announce that the project is declaring success and bringing its relicensing effort to a close after eight years.",
+  "title": "Beyls: Wrapping up LLVM's relicensing effort"
  },
  {
   "source": "Raspberry Pi",
@@ -19,66 +67,18 @@ window.COMPILEPATHS_NEWS = [
   "title": "Ask an engineer – exclusive advice from the brains behind Raspberry Pi"
  },
  {
-  "source": "Nielsen Norman Group",
+  "source": "DuckDB",
   "date": "20 Nov",
-  "shelf": 11,
-  "url": "https://www.nngroup.com/training/nov-asia-au/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-  "summary": "Take up to 2 in-depth training courses, teaching user experience best practices for successful design. Live online training focused on long-lasting skills for UX professionals.",
-  "title": "UX Conference March Announced (Mar 1 - Mar 4)"
- },
- {
-  "source": "Cloudflare",
-  "date": "20 Nov",
-  "shelf": 6,
-  "url": "https://blog.cloudflare.com/nginx2root/",
-  "summary": "Five memory corruption bugs in nginx, called nginx2root, can let an unauthenticated attacker run code on a server.",
-  "title": "nginx2root: Five new nginx vulnerabilities, and how Cloudflare protects origins from the worst of them"
- },
- {
-  "source": "BleepingComputer",
-  "date": "19 Nov",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/vmware-patches-vcenter-zero-day-exploited-in-attacks-since-september/",
-  "summary": "Broadcom has released security updates to fix a critical VMware vCenter Server authentication bypass vulnerability that Chinese-linked hackers have exploited in zero-day attacks since September 2026.",
-  "title": "VMware patches vCenter zero-day exploited in attacks since September"
- },
- {
-  "source": "Godot Engine",
-  "date": "19 Nov",
-  "shelf": 10,
-  "url": "https://godotengine.org/article/godot-showreel-2026/",
-  "summary": "The Godot 2026 showreel is out! We’re so grateful for every submission, vote, and support from our community. This year we had 422 submissions which is a new record.",
-  "title": "Godot Showreel 2026"
- },
- {
-  "source": "LWN.net",
-  "date": "19 Nov",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1108561/",
-  "summary": "The PostgreSQL Global Development Group has announced the release of PostgreSQL 19.",
-  "title": "PostgreSQL 19 released"
- },
- {
-  "source": "GitHub Blog",
-  "date": "19 Nov",
-  "shelf": 1,
-  "url": "https://github.blog/open-source/maintainers/the-best-things-in-open-source-are-built-together/",
-  "summary": "Introducing Replica and the Open Source Accessibility Framework, new open source projects for collaboration and inclusion.",
-  "title": "The best things in open source are built together"
+  "shelf": 4,
+  "url": "https://duckdb.org/2026/11/20/announcing-duckdb-201.html",
+  "summary": "Today we are releasing DuckDB 2.0.1, the first patch release of our 2.0 LTS line. This release ships bugfixes, performance improvements, and security patches.",
+  "title": "Announcing DuckDB 2.0.1 LTS"
  },
  {
   "source": "Hugging Face",
-  "date": "18 Nov",
+  "date": "20 Nov",
   "shelf": 5,
-  "url": "https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin",
-  "title": "DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency"
- },
- {
-  "source": "Martin Fowler",
-  "date": "18 Nov",
-  "shelf": 3,
-  "url": "https://martinfowler.com/articles/data-contracts.html",
-  "summary": "Data contracts are a way to describe the contents and guarantees of datasets. Simon Harrer and Arif Wider describe in detail what they are and how to use them.",
-  "title": "Data Contracts"
+  "url": "https://huggingface.co/blog/inkling2mini",
+  "title": "Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup"
  }
 ];
