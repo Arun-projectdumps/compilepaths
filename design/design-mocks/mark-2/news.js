@@ -3,12 +3,12 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
-  "source": "Krebs on Security",
+  "source": "BleepingComputer",
   "date": "21 Nov",
   "shelf": 7,
-  "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
-  "summary": "The chief technology officer and co-founder of ransomwarehelp.com, a six year old Florida business that claimed to use \"advanced cryptographic tools\" to restore data locked by ransomware, has been charged with wire…",
-  "title": "CTO of ‘RansomwareHelp’ Indicted for Wire Fraud"
+  "url": "https://www.bleepingcomputer.com/news/security/rackspace-spot-breach-let-hackers-access-customer-kubernetes-secrets/",
+  "summary": "Rackspace warned customers that hackers breached its Rackspace Spot cloud platform using compromised credentials, allowing them to deploy unauthorized workloads and access Kubernetes secrets in customer clusters.",
+  "title": "Rackspace Spot breach let hackers access customer Kubernetes secrets"
  },
  {
   "source": "Cloudflare",
@@ -30,9 +30,9 @@ window.COMPILEPATHS_NEWS = [
   "source": "Nielsen Norman Group",
   "date": "20 Nov",
   "shelf": 11,
-  "url": "https://www.nngroup.com/articles/qual-research-methods/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-  "summary": "Want to know why users struggle or what they need? Start by choosing the right method. Here are 4 of the most popular qualitative UX-research methods.",
-  "title": "Qualitative User-Research Methods: An Overview"
+  "url": "https://www.nngroup.com/articles/raw-data-vs-synthesized-data/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+  "summary": "In our study, AI-generated designs were better when the AI received synthesized findings and recommendations instead of raw user comments alone.",
+  "title": "Can AI Generate Good Designs from Raw User Data?"
  },
  {
   "source": "Stack Overflow Blog",
