@@ -4,11 +4,19 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "21 Nov",
+  "date": "23 Nov",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/rackspace-spot-breach-let-hackers-access-customer-kubernetes-secrets/",
-  "summary": "Rackspace warned customers that hackers breached its Rackspace Spot cloud platform using compromised credentials, allowing them to deploy unauthorized workloads and access Kubernetes secrets in customer clusters.",
-  "title": "Rackspace Spot breach let hackers access customer Kubernetes secrets"
+  "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-printing-issues-after-kb5132043-windows-hotpatch/",
+  "summary": "Microsoft confirmed printing issues on systems running Forcepoint DLP software after installing the KB5132043 November 2026 Windows 11 hotpatch.",
+  "title": "Microsoft confirms Windows printing issues affecting Forcepoint users"
+ },
+ {
+  "source": "LWN.net",
+  "date": "23 Nov",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1108900/",
+  "summary": "The 7.4-rc4 kernel is out for testing. Linus said: \" It's huge. What a surprise.",
+  "title": "Kernel prepatch 7.4-rc4"
  },
  {
   "source": "Cloudflare",
@@ -30,9 +38,9 @@ window.COMPILEPATHS_NEWS = [
   "source": "Nielsen Norman Group",
   "date": "20 Nov",
   "shelf": 11,
-  "url": "https://www.nngroup.com/articles/raw-data-vs-synthesized-data/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-  "summary": "In our study, AI-generated designs were better when the AI received synthesized findings and recommendations instead of raw user comments alone.",
-  "title": "Can AI Generate Good Designs from Raw User Data?"
+  "url": "https://www.nngroup.com/articles/qual-research-methods/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+  "summary": "Want to know why users struggle or what they need? Start by choosing the right method. Here are 4 of the most popular qualitative UX-research methods.",
+  "title": "Qualitative User-Research Methods: An Overview"
  },
  {
   "source": "Stack Overflow Blog",
@@ -49,14 +57,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://www.quantamagazine.org/network-researchers-nail-down-theory-of-perfect-resilience-20261120/",
   "summary": "When links in a communication network go down, messages can get routed in a loop. Computer scientists now know that four simple network structures are to blame.",
   "title": "Network Researchers Nail Down Theory of ‘Perfect Resilience’"
- },
- {
-  "source": "LWN.net",
-  "date": "20 Nov",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1108818/",
-  "summary": "Kristof Beyls has published a summary to the LLVM discussion forum to announce that the project is declaring success and bringing its relicensing effort to a close after eight years.",
-  "title": "Beyls: Wrapping up LLVM's relicensing effort"
  },
  {
   "source": "Raspberry Pi",
