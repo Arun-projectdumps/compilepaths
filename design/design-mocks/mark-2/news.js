@@ -3,27 +3,66 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "BleepingComputer",
+  "date": "25 Nov",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-authentication-issues-after-november-updates/",
+  "summary": "Microsoft has confirmed that customers may experience authentication issues after installing November security updates that address a high-severity remote code execution vulnerability.",
+  "title": "Microsoft confirms authentication issues after November updates"
+ },
+ {
   "source": "Stack Overflow Blog",
   "date": "24 Nov",
   "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/11/24/agent-swarms-need-more-than-a-message-board/",
-  "summary": "Agent swarms are really distributed systems problems in disguise.",
-  "title": "Agent swarms need more than a message board"
- },
- {
-  "source": "BleepingComputer",
-  "date": "23 Nov",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/south-koreas-power-giant-kepco-confirms-data-breach-impacting-15-million/",
-  "summary": "A threat actor breached the internal network of Korea Electric Power Corporation (KEPCO) and accessed two systems containing customer, employee, and contractor data.",
-  "title": "South Korea’s power giant KEPCO confirms data breach impacting 1.5 million"
+  "url": "https://stackoverflow.blog/2026/11/24/idempotency-when-you-don-t-control-the-other-end/",
+  "title": "Idempotency when you don't control the other end"
  },
  {
   "source": "Hugging Face",
-  "date": "23 Nov",
+  "date": "24 Nov",
   "shelf": 5,
-  "url": "https://huggingface.co/blog/allenai/robotrack",
-  "title": "RoboTrack: Point tracking for real-world robotic manipulation"
+  "url": "https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance",
+  "title": "Microduck Obstacle Avoidance: A Sim2Real Workflow with Isaac Lab and Newton"
+ },
+ {
+  "source": "LWN.net",
+  "date": "24 Nov",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1109478/",
+  "summary": "Version 161.0 of the Firefox web browser has been released.",
+  "title": "Firefox 161.0 released"
+ },
+ {
+  "source": "GitHub Blog",
+  "date": "24 Nov",
+  "shelf": 1,
+  "url": "https://github.blog/news-insights/company-news/these-are-the-gifts-developers-will-actually-want/",
+  "summary": "The developer you're shopping for hasn’t shared their holiday wish list with you yet? Check out these gifts, plus our Black Friday discount all week long.",
+  "title": "These are the gifts developers will actually want"
+ },
+ {
+  "source": "Godot Engine",
+  "date": "24 Nov",
+  "shelf": 10,
+  "url": "https://godotengine.org/article/dev-snapshot-godot-4-8-beta-5/",
+  "summary": "Not even a full week after 4.8 beta 4 , our team has already resolved all remaining release blockers!",
+  "title": "Dev snapshot: Godot 4.8 beta 5"
+ },
+ {
+  "source": "DuckDB",
+  "date": "24 Nov",
+  "shelf": 4,
+  "url": "https://duckdb.org/2026/11/24/sproutme-faster-pipeline-testing.html",
+  "summary": "At [SproutMe](https://sproutme.ai/), a fast-moving, early-stage AI marketing startup, data engineer [Archit Dukhande](https://www.linkedin.com/in/archit-dukhande/) added DuckDB to their local development and CI workflow…",
+  "title": "How SproutMe Cut Integration Test Time by 92.9% with DuckDB"
+ },
+ {
+  "source": "Ethereum Foundation",
+  "date": "24 Nov",
+  "shelf": 12,
+  "url": "https://blog.ethereum.org/en/2026/11/24/pqai-1",
+  "summary": "*This decision is the product of a multi-year effort, with many researchers and engineers inside and outside the EF contributing the ideas, proving breakthroughs, and feedback that got us here—including the Binius…",
+  "title": "PQAI #1: One hash to rule them all — Keccak-256 for Ethereum's post-quantum, post-AI era"
  },
  {
   "source": "Kubernetes",
@@ -34,51 +73,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "Kubernetes v1.38 Sneak Peek"
  },
  {
-  "source": "LWN.net",
-  "date": "23 Nov",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1109269/",
-  "summary": "CachyOS , a performance-focused distribution based on Arch Linux , has announced its November 2026 release.",
-  "title": "CachyOS November 2026 release"
- },
- {
   "source": "Raspberry Pi",
   "date": "23 Nov",
   "shelf": 9,
   "url": "https://www.raspberrypi.com/news/citizen-science-with-raspberry-pi/",
   "summary": "This Maker Monday, we look at ways environmentalists are using Raspberry Pi to understand the world around them.",
   "title": "Citizen science with Raspberry Pi"
- },
- {
-  "source": "Ethereum Foundation",
-  "date": "23 Nov",
-  "shelf": 12,
-  "url": "https://blog.ethereum.org/en/2026/11/23/pqai-0",
-  "summary": "Coming away from Devcon in Mumbai, one thing was clear across client teams, researchers, and the wider Ethereum community: people are ready to take on Ethereum's next major transition.",
-  "title": "PQAI #0: Preparing Ethereum for a post-quantum, post-AI world"
- },
- {
-  "source": "Martin Fowler",
-  "date": "20 Nov",
-  "shelf": 3,
-  "url": "https://martinfowler.com/fragments/2026-11-20.html",
-  "summary": "Marcus Borg recounts an experiment to investigate if healthy code was cheaper for agents to review . Between a typical unhealthy pull request (CodeHealth 2.8) and a typical healthy one (9.7), that adds up to 22 to 35%.",
-  "title": "Fragments: November 20"
- },
- {
-  "source": "Nielsen Norman Group",
-  "date": "20 Nov",
-  "shelf": 11,
-  "url": "https://www.nngroup.com/articles/qual-research-methods/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-  "summary": "Want to know why users struggle or what they need? Start by choosing the right method. Here are 4 of the most popular qualitative UX-research methods.",
-  "title": "Qualitative User-Research Methods: An Overview"
- },
- {
-  "source": "Quanta Magazine",
-  "date": "20 Nov",
-  "shelf": 2,
-  "url": "https://www.quantamagazine.org/network-researchers-nail-down-theory-of-perfect-resilience-20261120/",
-  "summary": "When links in a communication network go down, messages can get routed in a loop. Computer scientists now know that four simple network structures are to blame.",
-  "title": "Network Researchers Nail Down Theory of ‘Perfect Resilience’"
  }
 ];
