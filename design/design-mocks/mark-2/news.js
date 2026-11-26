@@ -3,42 +3,74 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "Hugging Face",
+  "date": "26 Nov",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+  "title": "Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference"
+ },
+ {
   "source": "BleepingComputer",
   "date": "25 Nov",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-authentication-issues-after-november-updates/",
-  "summary": "Microsoft has confirmed that customers may experience authentication issues after installing November security updates that address a high-severity remote code execution vulnerability.",
-  "title": "Microsoft confirms authentication issues after November updates"
- },
- {
-  "source": "Stack Overflow Blog",
-  "date": "24 Nov",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/11/24/idempotency-when-you-don-t-control-the-other-end/",
-  "title": "Idempotency when you don't control the other end"
- },
- {
-  "source": "Hugging Face",
-  "date": "24 Nov",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance",
-  "title": "Microduck Obstacle Avoidance: A Sim2Real Workflow with Isaac Lab and Newton"
+  "url": "https://www.bleepingcomputer.com/news/security/palo-alto-networks-warns-of-fragnesia-flaw-exploited-in-pan-os-attacks/",
+  "summary": "Threat actors are chaining exploits for the PHP2Shell and Fragnesia vulnerabilities to target Palo Alto Networks devices with management interfaces exposed to the internet.",
+  "title": "Palo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks"
  },
  {
   "source": "LWN.net",
-  "date": "24 Nov",
+  "date": "25 Nov",
   "shelf": 8,
-  "url": "https://lwn.net/Articles/1109478/",
-  "summary": "Version 161.0 of the Firefox web browser has been released.",
-  "title": "Firefox 161.0 released"
+  "url": "https://lwn.net/Articles/1109691/",
+  "summary": "The Internet Society has announced that the Jonathan B. Postel Service Award has been awarded to Dave Täht for his many efforts to improve the Internet.",
+  "title": "Dave Täht given the Jonathan B. Postel Service Award"
+ },
+ {
+  "source": "Raspberry Pi",
+  "date": "25 Nov",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/keep-calm-and-carry-raspberry-pi-the-computer-in-my-three-day-kit/",
+  "summary": "This Raspberry Pi kit will come in handy if the broadband or power goes out at home.",
+  "title": "Keep calm and carry Raspberry Pi: the computer in my three-day kit"
  },
  {
   "source": "GitHub Blog",
-  "date": "24 Nov",
+  "date": "25 Nov",
   "shelf": 1,
-  "url": "https://github.blog/news-insights/company-news/these-are-the-gifts-developers-will-actually-want/",
-  "summary": "The developer you're shopping for hasn’t shared their holiday wish list with you yet? Check out these gifts, plus our Black Friday discount all week long.",
-  "title": "These are the gifts developers will actually want"
+  "url": "https://github.blog/news-insights/company-news/art-of-play-in-the-age-of-ai/",
+  "summary": "Now that code ships faster than ever, you have more time to spend on projects just for the fun of it. Here's what we can learn through that process as developers.",
+  "title": "Art of play in the age of AI"
+ },
+ {
+  "source": "Stack Overflow Blog",
+  "date": "25 Nov",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/11/25/when-ai-writes-the-code-what-counts-as-evidence/",
+  "title": "When AI Writes the Code, What Counts as Evidence?"
+ },
+ {
+  "source": "Cloudflare",
+  "date": "25 Nov",
+  "shelf": 6,
+  "url": "https://blog.cloudflare.com/search-for-agents/",
+  "summary": "Flip one toggle to make your site searchable by AI agents — complete with automatic content indexing, a discoverable search API, and native HTTP QUERY support.",
+  "title": "Introducing Search for Agents"
+ },
+ {
+  "source": "DuckDB",
+  "date": "25 Nov",
+  "shelf": 4,
+  "url": "https://duckdb.org/2026/11/25/star-trek-queries-duckdb.html",
+  "summary": "For seven seasons, the crew of the Enterprise talked to the ship’s computer and solved hard data problems. We gave Claude a DuckDB database and the crew’s actual lines to see whether we have the Enterprise computer now.",
+  "title": "I Don’t Want a Lesson in Computer Science!"
+ },
+ {
+  "source": "Ethereum Foundation",
+  "date": "25 Nov",
+  "shelf": 12,
+  "url": "https://blog.ethereum.org/en/2026/11/25/devcon-mumbai-wrap",
+  "summary": "Thousands of builders at a global gathering of Ethereum communities and allies building open, secure and verifiable technology.",
+  "title": "Devcon 8 India Recap: Four Days in Mumbai, and What's Next"
  },
  {
   "source": "Godot Engine",
@@ -47,37 +79,5 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://godotengine.org/article/dev-snapshot-godot-4-8-beta-5/",
   "summary": "Not even a full week after 4.8 beta 4 , our team has already resolved all remaining release blockers!",
   "title": "Dev snapshot: Godot 4.8 beta 5"
- },
- {
-  "source": "DuckDB",
-  "date": "24 Nov",
-  "shelf": 4,
-  "url": "https://duckdb.org/2026/11/24/sproutme-faster-pipeline-testing.html",
-  "summary": "At [SproutMe](https://sproutme.ai/), a fast-moving, early-stage AI marketing startup, data engineer [Archit Dukhande](https://www.linkedin.com/in/archit-dukhande/) added DuckDB to their local development and CI workflow…",
-  "title": "How SproutMe Cut Integration Test Time by 92.9% with DuckDB"
- },
- {
-  "source": "Ethereum Foundation",
-  "date": "24 Nov",
-  "shelf": 12,
-  "url": "https://blog.ethereum.org/en/2026/11/24/pqai-1",
-  "summary": "*This decision is the product of a multi-year effort, with many researchers and engineers inside and outside the EF contributing the ideas, proving breakthroughs, and feedback that got us here—including the Binius…",
-  "title": "PQAI #1: One hash to rule them all — Keccak-256 for Ethereum's post-quantum, post-AI era"
- },
- {
-  "source": "Kubernetes",
-  "date": "23 Nov",
-  "shelf": 6,
-  "url": "https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/",
-  "summary": "As we get closer to the release date for Kubernetes v1.38, the project develops and matures, features may be deprecated, removed, or replaced with better ones for the project's overall health.",
-  "title": "Kubernetes v1.38 Sneak Peek"
- },
- {
-  "source": "Raspberry Pi",
-  "date": "23 Nov",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/citizen-science-with-raspberry-pi/",
-  "summary": "This Maker Monday, we look at ways environmentalists are using Raspberry Pi to understand the world around them.",
-  "title": "Citizen science with Raspberry Pi"
  }
 ];
