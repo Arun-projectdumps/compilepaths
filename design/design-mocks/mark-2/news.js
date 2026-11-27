@@ -3,19 +3,34 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "BleepingComputer",
+  "date": "27 Nov",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/microsoft/new-out-of-band-oob-emergency-hotpatch-fixes-windows-server-2025-crashes/",
+  "summary": "Microsoft has released an emergency hotpatch update to address Windows Server 2025 crashes triggered after installing this month's security hotpatch update (KB5131077).",
+  "title": "Microsoft pushes emergency hotpatch to fix Windows Server crashes"
+ },
+ {
+  "source": "Stack Overflow Blog",
+  "date": "27 Nov",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/11/27/sandboxes-secure-inference-and-rogue-agents/",
+  "summary": "At We Are Developers, Ryan talks with Daytona CEO and cofounder Ivan Burazin about agent sandboxes and Blackbox AI CTO and cofounder Richard Risk about encrypted inference.",
+  "title": "Sandboxes, secure inference, and keeping agents from going rogue"
+ },
+ {
   "source": "Hugging Face",
   "date": "26 Nov",
   "shelf": 5,
-  "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
-  "title": "Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference"
+  "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+  "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon"
  },
  {
-  "source": "BleepingComputer",
-  "date": "25 Nov",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/palo-alto-networks-warns-of-fragnesia-flaw-exploited-in-pan-os-attacks/",
-  "summary": "Threat actors are chaining exploits for the PHP2Shell and Fragnesia vulnerabilities to target Palo Alto Networks devices with management interfaces exposed to the internet.",
-  "title": "Palo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks"
+  "source": "Node.js",
+  "date": "26 Nov",
+  "shelf": 1,
+  "url": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.2.0",
+  "title": "Node.js 27.0.0-alpha.0.2.0 (Alpha)"
  },
  {
   "source": "LWN.net",
@@ -32,21 +47,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://www.raspberrypi.com/news/keep-calm-and-carry-raspberry-pi-the-computer-in-my-three-day-kit/",
   "summary": "This Raspberry Pi kit will come in handy if the broadband or power goes out at home.",
   "title": "Keep calm and carry Raspberry Pi: the computer in my three-day kit"
- },
- {
-  "source": "GitHub Blog",
-  "date": "25 Nov",
-  "shelf": 1,
-  "url": "https://github.blog/news-insights/company-news/art-of-play-in-the-age-of-ai/",
-  "summary": "Now that code ships faster than ever, you have more time to spend on projects just for the fun of it. Here's what we can learn through that process as developers.",
-  "title": "Art of play in the age of AI"
- },
- {
-  "source": "Stack Overflow Blog",
-  "date": "25 Nov",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/11/25/when-ai-writes-the-code-what-counts-as-evidence/",
-  "title": "When AI Writes the Code, What Counts as Evidence?"
  },
  {
   "source": "Cloudflare",
