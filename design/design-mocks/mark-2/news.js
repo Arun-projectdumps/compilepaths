@@ -6,9 +6,33 @@ window.COMPILEPATHS_NEWS = [
   "source": "BleepingComputer",
   "date": "27 Nov",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/microsoft/new-out-of-band-oob-emergency-hotpatch-fixes-windows-server-2025-crashes/",
-  "summary": "Microsoft has released an emergency hotpatch update to address Windows Server 2025 crashes triggered after installing this month's security hotpatch update (KB5131077).",
-  "title": "Microsoft pushes emergency hotpatch to fix Windows Server crashes"
+  "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
+  "summary": "The pCloud Pass password manager suffered a cyberattack, with users reporting that unknown devices had connected to their accounts even with two-factor authentication (2FA) enabled.",
+  "title": "pCloud confirms password manager hack after suspicious login alerts"
+ },
+ {
+  "source": "Nielsen Norman Group",
+  "date": "27 Nov",
+  "shelf": 11,
+  "url": "https://www.nngroup.com/articles/usability-testing-101/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+  "summary": "Usability testing involves watching people use a design to uncover problems and opportunities. Anyone on a product team can learn this.",
+  "title": "Usability Testing 101"
+ },
+ {
+  "source": "Godot Engine",
+  "date": "27 Nov",
+  "shelf": 10,
+  "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-1/",
+  "summary": "To all of our users in the States, we hope everyone had a wonderful Thanksgiving! There’s a lot to be thankful for in our community, and narrowing it down to only a single highlight or area would be a fools errand.",
+  "title": "Release candidate: Godot 4.8 RC 1"
+ },
+ {
+  "source": "Raspberry Pi",
+  "date": "27 Nov",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/remote-play-gta-vi-with-raspberry-pi-and-greenlight/",
+  "summary": "We show you how to play your new favourite game on your Raspberry Pi.",
+  "title": "Remote play GTA VI with Raspberry Pi and Greenlight"
  },
  {
   "source": "Stack Overflow Blog",
@@ -20,10 +44,18 @@ window.COMPILEPATHS_NEWS = [
  },
  {
   "source": "Hugging Face",
-  "date": "26 Nov",
+  "date": "27 Nov",
   "shelf": 5,
-  "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
-  "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon"
+  "url": "https://huggingface.co/blog/video-trainium3",
+  "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5"
+ },
+ {
+  "source": "Rust Blog",
+  "date": "27 Nov",
+  "shelf": 8,
+  "url": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
+  "summary": "The Rust team has published a new point release of Rust, 1.100.1. Rust is a programming language that is empowering everyone to build reliable and efficient software.",
+  "title": "Announcing Rust 1.100.1"
  },
  {
   "source": "Node.js",
@@ -31,22 +63,6 @@ window.COMPILEPATHS_NEWS = [
   "shelf": 1,
   "url": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.2.0",
   "title": "Node.js 27.0.0-alpha.0.2.0 (Alpha)"
- },
- {
-  "source": "LWN.net",
-  "date": "25 Nov",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1109691/",
-  "summary": "The Internet Society has announced that the Jonathan B. Postel Service Award has been awarded to Dave Täht for his many efforts to improve the Internet.",
-  "title": "Dave Täht given the Jonathan B. Postel Service Award"
- },
- {
-  "source": "Raspberry Pi",
-  "date": "25 Nov",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/keep-calm-and-carry-raspberry-pi-the-computer-in-my-three-day-kit/",
-  "summary": "This Raspberry Pi kit will come in handy if the broadband or power goes out at home.",
-  "title": "Keep calm and carry Raspberry Pi: the computer in my three-day kit"
  },
  {
   "source": "Cloudflare",
@@ -63,21 +79,5 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://duckdb.org/2026/11/25/star-trek-queries-duckdb.html",
   "summary": "For seven seasons, the crew of the Enterprise talked to the ship’s computer and solved hard data problems. We gave Claude a DuckDB database and the crew’s actual lines to see whether we have the Enterprise computer now.",
   "title": "I Don’t Want a Lesson in Computer Science!"
- },
- {
-  "source": "Ethereum Foundation",
-  "date": "25 Nov",
-  "shelf": 12,
-  "url": "https://blog.ethereum.org/en/2026/11/25/devcon-mumbai-wrap",
-  "summary": "Thousands of builders at a global gathering of Ethereum communities and allies building open, secure and verifiable technology.",
-  "title": "Devcon 8 India Recap: Four Days in Mumbai, and What's Next"
- },
- {
-  "source": "Godot Engine",
-  "date": "24 Nov",
-  "shelf": 10,
-  "url": "https://godotengine.org/article/dev-snapshot-godot-4-8-beta-5/",
-  "summary": "Not even a full week after 4.8 beta 4 , our team has already resolved all remaining release blockers!",
-  "title": "Dev snapshot: Godot 4.8 beta 5"
  }
 ];
