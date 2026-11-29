@@ -4,11 +4,11 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "27 Nov",
+  "date": "28 Nov",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
-  "summary": "The pCloud Pass password manager suffered a cyberattack, with users reporting that unknown devices had connected to their accounts even with two-factor authentication (2FA) enabled.",
-  "title": "pCloud confirms password manager hack after suspicious login alerts"
+  "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+  "summary": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial…",
+  "title": "College Board confirms data breach after unauthorized password changes"
  },
  {
   "source": "Nielsen Norman Group",
