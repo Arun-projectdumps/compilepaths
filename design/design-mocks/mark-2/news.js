@@ -4,11 +4,19 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "28 Nov",
+  "date": "30 Nov",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
-  "summary": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial…",
-  "title": "College Board confirms data breach after unauthorized password changes"
+  "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+  "summary": "Canadian domain name registrar easyDNS says attackers stole some customers' personal information and AWS keys after breaching its AWS account last week.",
+  "title": "easyDNS data breach exposes customer personal info, AWS keys"
+ },
+ {
+  "source": "LWN.net",
+  "date": "29 Nov",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1110302/",
+  "summary": "The 7.4-rc5 kernel prepatch is out for testing. A little bit of everything, in other words. Or, to put it more accurately, not so much \"little\" bit.",
+  "title": "Kernel prepatch 7.4-rc5"
  },
  {
   "source": "Nielsen Norman Group",
@@ -48,14 +56,6 @@ window.COMPILEPATHS_NEWS = [
   "shelf": 5,
   "url": "https://huggingface.co/blog/video-trainium3",
   "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5"
- },
- {
-  "source": "Rust Blog",
-  "date": "27 Nov",
-  "shelf": 8,
-  "url": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
-  "summary": "The Rust team has published a new point release of Rust, 1.100.1. Rust is a programming language that is empowering everyone to build reliable and efficient software.",
-  "title": "Announcing Rust 1.100.1"
  },
  {
   "source": "Node.js",
