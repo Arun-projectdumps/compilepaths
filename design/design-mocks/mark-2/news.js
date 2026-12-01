@@ -3,81 +3,81 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "AWS News",
+  "date": "1 Dec",
+  "shelf": 6,
+  "url": "https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/",
+  "summary": "At AWS re:Invent, AWS expanded AWS Continuum with new capabilities for software supply chain, threats, and agents, launched AWS Assurance, and added AWS WAF and Certificate Manager features, helping security teams use…",
+  "title": "AWS is making a higher standard of security possible"
+ },
+ {
   "source": "BleepingComputer",
-  "date": "30 Nov",
+  "date": "1 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
-  "summary": "Canadian domain name registrar easyDNS says attackers stole some customers' personal information and AWS keys after breaching its AWS account last week.",
-  "title": "easyDNS data breach exposes customer personal info, AWS keys"
- },
- {
-  "source": "LWN.net",
-  "date": "29 Nov",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1110302/",
-  "summary": "The 7.4-rc5 kernel prepatch is out for testing. A little bit of everything, in other words. Or, to put it more accurately, not so much \"little\" bit.",
-  "title": "Kernel prepatch 7.4-rc5"
- },
- {
-  "source": "Nielsen Norman Group",
-  "date": "27 Nov",
-  "shelf": 11,
-  "url": "https://www.nngroup.com/articles/usability-testing-101/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-  "summary": "Usability testing involves watching people use a design to uncover problems and opportunities. Anyone on a product team can learn this.",
-  "title": "Usability Testing 101"
- },
- {
-  "source": "Godot Engine",
-  "date": "27 Nov",
-  "shelf": 10,
-  "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-1/",
-  "summary": "To all of our users in the States, we hope everyone had a wonderful Thanksgiving! There’s a lot to be thankful for in our community, and narrowing it down to only a single highlight or area would be a fools errand.",
-  "title": "Release candidate: Godot 4.8 RC 1"
- },
- {
-  "source": "Raspberry Pi",
-  "date": "27 Nov",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/remote-play-gta-vi-with-raspberry-pi-and-greenlight/",
-  "summary": "We show you how to play your new favourite game on your Raspberry Pi.",
-  "title": "Remote play GTA VI with Raspberry Pi and Greenlight"
- },
- {
-  "source": "Stack Overflow Blog",
-  "date": "27 Nov",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/11/27/sandboxes-secure-inference-and-rogue-agents/",
-  "summary": "At We Are Developers, Ryan talks with Daytona CEO and cofounder Ivan Burazin about agent sandboxes and Blackbox AI CTO and cofounder Richard Risk about encrypted inference.",
-  "title": "Sandboxes, secure inference, and keeping agents from going rogue"
+  "url": "https://www.bleepingcomputer.com/news/google/google-lets-users-opt-out-of-ai-training-on-search-activity-without-disabling-search-history/",
+  "summary": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely.",
+  "title": "Google lets users opt out of AI training on Search activity without disabling Search history"
  },
  {
   "source": "Hugging Face",
-  "date": "27 Nov",
+  "date": "1 Dec",
   "shelf": 5,
-  "url": "https://huggingface.co/blog/video-trainium3",
-  "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5"
+  "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+  "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments"
  },
  {
-  "source": "Node.js",
-  "date": "26 Nov",
-  "shelf": 1,
-  "url": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.2.0",
-  "title": "Node.js 27.0.0-alpha.0.2.0 (Alpha)"
+  "source": "LWN.net",
+  "date": "1 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1110634/",
+  "summary": "Greg Kroah-Hartman has announced the release of the 5.15.227 and 5.10.276 kernels. These are the last releases for the 5.15.x and 5.10.x series, they are now at their end of life.",
+  "title": "Final 5.x stable kernels"
  },
  {
-  "source": "Cloudflare",
-  "date": "25 Nov",
-  "shelf": 6,
-  "url": "https://blog.cloudflare.com/search-for-agents/",
-  "summary": "Flip one toggle to make your site searchable by AI agents — complete with automatic content indexing, a discoverable search API, and native HTTP QUERY support.",
-  "title": "Introducing Search for Agents"
+  "source": "Smashing Magazine",
+  "date": "1 Dec",
+  "shelf": 11,
+  "url": "https://smashingmagazine.com/2026/12/building-personal-cross-browser-testing-checklist/",
+  "summary": "A practical cross-browser testing checklist covers what to test, how to automate those checks, and what teams have learned from running them on every release.",
+  "title": "Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes"
+ },
+ {
+  "source": "Stack Overflow Blog",
+  "date": "1 Dec",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/12/01/trust-your-code-when-you-didn-t-write-it/",
+  "summary": "Recorded at WeAreDevelopers, Ryan chats with Momentic’s Jeff An, Qodo’s Itamar Friedman, and Zerops’ Francesco Ciulla about building custom software factories to verify code you didn’t write, why fighting AI-generated…",
+  "title": "How can you trust your code when you didn’t write it?"
  },
  {
   "source": "DuckDB",
-  "date": "25 Nov",
+  "date": "1 Dec",
   "shelf": 4,
-  "url": "https://duckdb.org/2026/11/25/star-trek-queries-duckdb.html",
-  "summary": "For seven seasons, the crew of the Enterprise talked to the ship’s computer and solved hard data problems. We gave Claude a DuckDB database and the crew’s actual lines to see whether we have the Enterprise computer now.",
-  "title": "I Don’t Want a Lesson in Computer Science!"
+  "url": "https://duckdb.org/2026/12/01/atlan-metadata-platform-duckdb.html",
+  "summary": "Atlan, the context layer for AI, processes metadata for some of the world's largest companies, on busy days billions of rows.",
+  "title": "How Atlan Moved Its Data Platform from Spark and StarRocks to DuckDB on S3"
+ },
+ {
+  "source": "Ethereum Foundation",
+  "date": "1 Dec",
+  "shelf": 12,
+  "url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
+  "summary": "Following its activation on Sepolia on October 6, the Glamsterdam network upgrade is now scheduled for the Hoodi testnet.",
+  "title": "Glamsterdam Hoodi Testnet Reschedule"
+ },
+ {
+  "source": "Node.js",
+  "date": "30 Nov",
+  "shelf": 1,
+  "url": "https://nodejs.org/en/blog/release/v24.23.0",
+  "title": "Node.js 24.23.0 (LTS)"
+ },
+ {
+  "source": "Raspberry Pi",
+  "date": "30 Nov",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/a-new-approach-to-raspberry-pi-os-releases/",
+  "summary": "Keeping Raspberry Pi OS images up to date with the latest security fixes. Every day.",
+  "title": "A new approach to Raspberry Pi OS releases"
  }
 ];
