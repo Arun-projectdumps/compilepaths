@@ -3,81 +3,82 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
-  "source": "AWS News",
-  "date": "1 Dec",
-  "shelf": 6,
-  "url": "https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/",
-  "summary": "At AWS re:Invent, AWS expanded AWS Continuum with new capabilities for software supply chain, threats, and agents, launched AWS Assurance, and added AWS WAF and Certificate Manager features, helping security teams use…",
-  "title": "AWS is making a higher standard of security possible"
- },
- {
   "source": "BleepingComputer",
-  "date": "1 Dec",
+  "date": "2 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/google/google-lets-users-opt-out-of-ai-training-on-search-activity-without-disabling-search-history/",
-  "summary": "Google is rolling out a new privacy setting that lets you stop your Search activity from being used to train its generative AI models without having to turn off Search history entirely.",
-  "title": "Google lets users opt out of AI training on Search activity without disabling Search history"
+  "url": "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/",
+  "summary": "Independent broker-dealer and investment adviser Osaic Wealth is notifying customers about a security breach that exposed sensitive personal information.",
+  "title": "Osaic Wealth data breach impacts personal info of 3.3 million people"
  },
  {
-  "source": "Hugging Face",
-  "date": "1 Dec",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/allenai/dr-tulu2",
-  "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments"
- },
- {
-  "source": "LWN.net",
-  "date": "1 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1110634/",
-  "summary": "Greg Kroah-Hartman has announced the release of the 5.15.227 and 5.10.276 kernels. These are the last releases for the 5.15.x and 5.10.x series, they are now at their end of life.",
-  "title": "Final 5.x stable kernels"
- },
- {
-  "source": "Smashing Magazine",
-  "date": "1 Dec",
-  "shelf": 11,
-  "url": "https://smashingmagazine.com/2026/12/building-personal-cross-browser-testing-checklist/",
-  "summary": "A practical cross-browser testing checklist covers what to test, how to automate those checks, and what teams have learned from running them on every release.",
-  "title": "Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes"
+  "source": "GitHub Blog",
+  "date": "2 Dec",
+  "shelf": 1,
+  "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+  "summary": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work.",
+  "title": "How do you build securely when AI is writing more of the code?"
  },
  {
   "source": "Stack Overflow Blog",
-  "date": "1 Dec",
+  "date": "2 Dec",
   "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/01/trust-your-code-when-you-didn-t-write-it/",
-  "summary": "Recorded at WeAreDevelopers, Ryan chats with Momentic’s Jeff An, Qodo’s Itamar Friedman, and Zerops’ Francesco Ciulla about building custom software factories to verify code you didn’t write, why fighting AI-generated…",
-  "title": "How can you trust your code when you didn’t write it?"
+  "url": "https://stackoverflow.blog/2026/12/02/closing-the-knowledge-loop/",
+  "summary": "Check out the new features and capabilities now available in Stack Internal and Stack Internal Community. Try Stack Internal for free by visiting stackinternal.com.",
+  "title": "Closing the knowledge loop"
  },
  {
-  "source": "DuckDB",
-  "date": "1 Dec",
-  "shelf": 4,
-  "url": "https://duckdb.org/2026/12/01/atlan-metadata-platform-duckdb.html",
-  "summary": "Atlan, the context layer for AI, processes metadata for some of the world's largest companies, on busy days billions of rows.",
-  "title": "How Atlan Moved Its Data Platform from Spark and StarRocks to DuckDB on S3"
+  "source": "LWN.net",
+  "date": "2 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1111126/",
+  "summary": "Version 5.0 of the Mastodon fediverse platform has been released.",
+  "title": "Mastodon 5.0 released"
  },
  {
-  "source": "Ethereum Foundation",
-  "date": "1 Dec",
-  "shelf": 12,
-  "url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
-  "summary": "Following its activation on Sepolia on October 6, the Glamsterdam network upgrade is now scheduled for the Hoodi testnet.",
-  "title": "Glamsterdam Hoodi Testnet Reschedule"
+  "source": "AWS News",
+  "date": "2 Dec",
+  "shelf": 6,
+  "url": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/",
+  "summary": "New AWS innovations, including Amazon Athena powered by DuckDB, Aurora PostgreSQL integration with S3 Tables, new Aurora capabilities and AWS Context, help AI agents explore business data economically, accurately and at…",
+  "title": "AWS helps agents do more with your data"
  },
  {
-  "source": "Node.js",
-  "date": "30 Nov",
-  "shelf": 1,
-  "url": "https://nodejs.org/en/blog/release/v24.23.0",
-  "title": "Node.js 24.23.0 (LTS)"
+  "source": "Hugging Face",
+  "date": "2 Dec",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/allenai/molmoweb2",
+  "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning"
+ },
+ {
+  "source": "Nielsen Norman Group",
+  "date": "2 Dec",
+  "shelf": 11,
+  "url": "https://www.nngroup.com/news/item/job-opening-senior-experience-designer-remote-full/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+  "summary": "We're looking for a senior experience designer to lead UX design for nngroup.com, mentor our designers and teach an NN/G Live Online course. Fully remote, EU-based. Applications due December 18, 2026.",
+  "title": "Job Opening: Senior Experience Designer (Remote, Full-time; Europe)"
+ },
+ {
+  "source": "Quanta Magazine",
+  "date": "2 Dec",
+  "shelf": 2,
+  "url": "https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/",
+  "summary": "A widely studied benchmark of fairness and envy cannot always be achieved, mathematicians now know. The post With a Counterexample, Mathematicians Show That It’s an Unfair World first appeared on Quanta Magazine",
+  "title": "With a Counterexample, Mathematicians Show That It’s an Unfair World"
  },
  {
   "source": "Raspberry Pi",
-  "date": "30 Nov",
+  "date": "2 Dec",
   "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/a-new-approach-to-raspberry-pi-os-releases/",
-  "summary": "Keeping Raspberry Pi OS images up to date with the latest security fixes. Every day.",
-  "title": "A new approach to Raspberry Pi OS releases"
+  "url": "https://www.raspberrypi.com/news/new-from-raspberry-pi-press-learn-to-code-with-c/",
+  "summary": "A guide to learning to program in C from the very first principles.",
+  "title": "New from Raspberry Pi Press: Learn to Code with C"
+ },
+ {
+  "source": "Godot Engine",
+  "date": "1 Dec",
+  "shelf": 10,
+  "url": "https://godotengine.org/article/godot-apple-vision-pro/",
+  "summary": "Starting with Godot 4.8, projects built with Godot’s XR platform run natively on Apple Vision Pro (both M2 and M5).",
+  "title": "Godot for Apple Vision Pro"
  }
 ];
