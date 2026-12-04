@@ -4,11 +4,34 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "2 Dec",
+  "date": "3 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/",
-  "summary": "Independent broker-dealer and investment adviser Osaic Wealth is notifying customers about a security breach that exposed sensitive personal information.",
-  "title": "Osaic Wealth data breach impacts personal info of 3.3 million people"
+  "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+  "summary": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information.",
+  "title": "DoorDash discloses data breach caused by AI-powered cyberattack"
+ },
+ {
+  "source": "LWN.net",
+  "date": "3 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1111447/",
+  "summary": "Version 26.11 of the NixOS distribution has been released. This release includes 8,486 new packages, on top of the 23,965 existing packages that have been updated. Significant updates include GNOME 51 and GCC 16.",
+  "title": "NixOS 26.11 released"
+ },
+ {
+  "source": "Hugging Face",
+  "date": "3 Dec",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/allenai/molmo3",
+  "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model"
+ },
+ {
+  "source": "Cloudflare",
+  "date": "3 Dec",
+  "shelf": 6,
+  "url": "https://blog.cloudflare.com/project-quantum-leap/",
+  "summary": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography.",
+  "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027"
  },
  {
   "source": "GitHub Blog",
@@ -25,29 +48,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://stackoverflow.blog/2026/12/02/closing-the-knowledge-loop/",
   "summary": "Check out the new features and capabilities now available in Stack Internal and Stack Internal Community. Try Stack Internal for free by visiting stackinternal.com.",
   "title": "Closing the knowledge loop"
- },
- {
-  "source": "LWN.net",
-  "date": "2 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1111126/",
-  "summary": "Version 5.0 of the Mastodon fediverse platform has been released.",
-  "title": "Mastodon 5.0 released"
- },
- {
-  "source": "AWS News",
-  "date": "2 Dec",
-  "shelf": 6,
-  "url": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/",
-  "summary": "New AWS innovations, including Amazon Athena powered by DuckDB, Aurora PostgreSQL integration with S3 Tables, new Aurora capabilities and AWS Context, help AI agents explore business data economically, accurately and at…",
-  "title": "AWS helps agents do more with your data"
- },
- {
-  "source": "Hugging Face",
-  "date": "2 Dec",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/allenai/molmoweb2",
-  "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning"
  },
  {
   "source": "Nielsen Norman Group",
