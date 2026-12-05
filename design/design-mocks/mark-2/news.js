@@ -4,11 +4,50 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "3 Dec",
+  "date": "4 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
-  "summary": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information.",
-  "title": "DoorDash discloses data breach caused by AI-powered cyberattack"
+  "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
+  "summary": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices.",
+  "title": "G.SKILL website hacked to distribute malware in software downloads"
+ },
+ {
+  "source": "Nielsen Norman Group",
+  "date": "4 Dec",
+  "shelf": 11,
+  "url": "https://www.nngroup.com/articles/ux-research-cheat-sheet/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+  "summary": "Use this cheat sheet to choose UX research methods and activities for each stage of product development: Discover, Explore, Test, and Listen.",
+  "title": "UX Research Cheat Sheet"
+ },
+ {
+  "source": "Hugging Face",
+  "date": "4 Dec",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+  "title": "Ash: a leading Physical AI model built for the edge"
+ },
+ {
+  "source": "Godot Engine",
+  "date": "4 Dec",
+  "shelf": 10,
+  "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-2/",
+  "summary": "Last Friday saw the release of Godot 4.8’s first Release Candidate build.",
+  "title": "Release candidate: Godot 4.8 RC 2"
+ },
+ {
+  "source": "Raspberry Pi",
+  "date": "4 Dec",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/meet-the-ui-designer-for-raspberry-pi-os/",
+  "summary": "Simon Long, the UI designer for Raspberry Pi OS, has been involved pretty much since the beginning.",
+  "title": "Meet the UI designer for Raspberry Pi OS"
+ },
+ {
+  "source": "Stack Overflow Blog",
+  "date": "4 Dec",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/12/04/large-language-molasses-of-the-agentic-web/",
+  "summary": "Ryan chats with Dr.",
+  "title": "Escaping the \"large language molasses\" of the agentic web"
  },
  {
   "source": "LWN.net",
@@ -17,13 +56,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://lwn.net/Articles/1111447/",
   "summary": "Version 26.11 of the NixOS distribution has been released. This release includes 8,486 new packages, on top of the 23,965 existing packages that have been updated. Significant updates include GNOME 51 and GCC 16.",
   "title": "NixOS 26.11 released"
- },
- {
-  "source": "Hugging Face",
-  "date": "3 Dec",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/allenai/molmo3",
-  "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model"
  },
  {
   "source": "Cloudflare",
@@ -42,43 +74,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "How do you build securely when AI is writing more of the code?"
  },
  {
-  "source": "Stack Overflow Blog",
-  "date": "2 Dec",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/02/closing-the-knowledge-loop/",
-  "summary": "Check out the new features and capabilities now available in Stack Internal and Stack Internal Community. Try Stack Internal for free by visiting stackinternal.com.",
-  "title": "Closing the knowledge loop"
- },
- {
-  "source": "Nielsen Norman Group",
-  "date": "2 Dec",
-  "shelf": 11,
-  "url": "https://www.nngroup.com/news/item/job-opening-senior-experience-designer-remote-full/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-  "summary": "We're looking for a senior experience designer to lead UX design for nngroup.com, mentor our designers and teach an NN/G Live Online course. Fully remote, EU-based. Applications due December 18, 2026.",
-  "title": "Job Opening: Senior Experience Designer (Remote, Full-time; Europe)"
- },
- {
   "source": "Quanta Magazine",
   "date": "2 Dec",
   "shelf": 2,
   "url": "https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/",
   "summary": "A widely studied benchmark of fairness and envy cannot always be achieved, mathematicians now know. The post With a Counterexample, Mathematicians Show That It’s an Unfair World first appeared on Quanta Magazine",
   "title": "With a Counterexample, Mathematicians Show That It’s an Unfair World"
- },
- {
-  "source": "Raspberry Pi",
-  "date": "2 Dec",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/new-from-raspberry-pi-press-learn-to-code-with-c/",
-  "summary": "A guide to learning to program in C from the very first principles.",
-  "title": "New from Raspberry Pi Press: Learn to Code with C"
- },
- {
-  "source": "Godot Engine",
-  "date": "1 Dec",
-  "shelf": 10,
-  "url": "https://godotengine.org/article/godot-apple-vision-pro/",
-  "summary": "Starting with Godot 4.8, projects built with Godot’s XR platform run natively on Apple Vision Pro (both M2 and M5).",
-  "title": "Godot for Apple Vision Pro"
  }
 ];
