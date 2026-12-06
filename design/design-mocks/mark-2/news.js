@@ -4,11 +4,19 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "4 Dec",
+  "date": "5 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
-  "summary": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices.",
-  "title": "G.SKILL website hacked to distribute malware in software downloads"
+  "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
+  "summary": "Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems.",
+  "title": "Mixpanel discloses new security breach impacting customers"
+ },
+ {
+  "source": "Martin Fowler",
+  "date": "5 Dec",
+  "shelf": 3,
+  "url": "https://martinfowler.com/fragments/2026-12-05.html",
+  "summary": "I’ve been on vacation for most of the last couple of weeks, enjoying exploring the gardens of Japan.",
+  "title": "Fragments: December 5"
  },
  {
   "source": "Nielsen Norman Group",
@@ -72,13 +80,5 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
   "summary": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work.",
   "title": "How do you build securely when AI is writing more of the code?"
- },
- {
-  "source": "Quanta Magazine",
-  "date": "2 Dec",
-  "shelf": 2,
-  "url": "https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/",
-  "summary": "A widely studied benchmark of fairness and envy cannot always be achieved, mathematicians now know. The post With a Counterexample, Mathematicians Show That It’s an Unfair World first appeared on Quanta Magazine",
-  "title": "With a Counterexample, Mathematicians Show That It’s an Unfair World"
  }
 ];
