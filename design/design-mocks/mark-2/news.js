@@ -4,11 +4,27 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "5 Dec",
+  "date": "7 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
-  "summary": "Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems.",
-  "title": "Mixpanel discloses new security breach impacting customers"
+  "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
+  "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API…",
+  "title": "CISA warns of actively exploited Microsoft Azure vulnerability"
+ },
+ {
+  "source": "LWN.net",
+  "date": "7 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1111669/",
+  "summary": "The 7.4-rc6 kernel prepatch is out for testing.",
+  "title": "Kernel prepatch 7.4-rc6"
+ },
+ {
+  "source": "Ethereum Foundation",
+  "date": "6 Dec",
+  "shelf": 12,
+  "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
+  "summary": "This is a security warning about BN254, a curve relied upon by Tornado Cash and other SNARK-based systems across Ethereum and other networks.",
+  "title": "A security warning about the BN254 curve"
  },
  {
   "source": "Martin Fowler",
@@ -58,27 +74,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "Escaping the \"large language molasses\" of the agentic web"
  },
  {
-  "source": "LWN.net",
-  "date": "3 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1111447/",
-  "summary": "Version 26.11 of the NixOS distribution has been released. This release includes 8,486 new packages, on top of the 23,965 existing packages that have been updated. Significant updates include GNOME 51 and GCC 16.",
-  "title": "NixOS 26.11 released"
- },
- {
   "source": "Cloudflare",
   "date": "3 Dec",
   "shelf": 6,
   "url": "https://blog.cloudflare.com/project-quantum-leap/",
   "summary": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography.",
   "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027"
- },
- {
-  "source": "GitHub Blog",
-  "date": "2 Dec",
-  "shelf": 1,
-  "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
-  "summary": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work.",
-  "title": "How do you build securely when AI is writing more of the code?"
  }
 ];
