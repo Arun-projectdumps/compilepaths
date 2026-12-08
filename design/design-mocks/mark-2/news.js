@@ -4,11 +4,50 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "7 Dec",
+  "date": "8 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
-  "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API…",
-  "title": "CISA warns of actively exploited Microsoft Azure vulnerability"
+  "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/",
+  "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to mitigate an actively exploited Exchange Server flaw.",
+  "title": "CISA orders feds to mitigate exploited Exchange flaw by Thursday"
+ },
+ {
+  "source": "Stack Overflow Blog",
+  "date": "8 Dec",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/12/08/the-real-economics-of-ai-inference/",
+  "summary": "Ryan chats with Dan Fu, Senior Vice President of Research at Together AI, about why running AI day-to-day costs so much more than building it in the first place, how servers divide up the work of reading prompts and…",
+  "title": "The real economics of AI inference"
+ },
+ {
+  "source": "Nielsen Norman Group",
+  "date": "8 Dec",
+  "shelf": 11,
+  "url": "https://www.nngroup.com/training/march/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+  "summary": "Take up to 5 in-depth training courses, teaching user experience best practices for successful design. Training focused on long-lasting skills for UX professionals. March 15 - March 26, 2026.",
+  "title": "UX Conference March Announced (Mar 15 - Mar 26)"
+ },
+ {
+  "source": "Hugging Face",
+  "date": "8 Dec",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/ssh-post-quantum",
+  "title": "Post-quantum SSH on the Hub"
+ },
+ {
+  "source": "GitHub Blog",
+  "date": "7 Dec",
+  "shelf": 1,
+  "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+  "summary": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task. Here's how we built it, and how it ranked first on the Artificial Analysis Coding Agent Index.",
+  "title": "Copilot Fusion: #1 among coding agents, at one-third the cost"
+ },
+ {
+  "source": "Raspberry Pi",
+  "date": "7 Dec",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/suspend-to-ram-comes-to-raspberry-pi-5/",
+  "summary": "We’re releasing a preview of suspend to RAM for some Raspberry Pi 5 models and we'd like you to try it.",
+  "title": "Suspend to RAM comes to Raspberry Pi 5"
  },
  {
   "source": "LWN.net",
@@ -35,50 +74,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "Fragments: December 5"
  },
  {
-  "source": "Nielsen Norman Group",
-  "date": "4 Dec",
-  "shelf": 11,
-  "url": "https://www.nngroup.com/articles/ux-research-cheat-sheet/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-  "summary": "Use this cheat sheet to choose UX research methods and activities for each stage of product development: Discover, Explore, Test, and Listen.",
-  "title": "UX Research Cheat Sheet"
- },
- {
-  "source": "Hugging Face",
-  "date": "4 Dec",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
-  "title": "Ash: a leading Physical AI model built for the edge"
- },
- {
   "source": "Godot Engine",
   "date": "4 Dec",
   "shelf": 10,
   "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-2/",
   "summary": "Last Friday saw the release of Godot 4.8’s first Release Candidate build.",
   "title": "Release candidate: Godot 4.8 RC 2"
- },
- {
-  "source": "Raspberry Pi",
-  "date": "4 Dec",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/meet-the-ui-designer-for-raspberry-pi-os/",
-  "summary": "Simon Long, the UI designer for Raspberry Pi OS, has been involved pretty much since the beginning.",
-  "title": "Meet the UI designer for Raspberry Pi OS"
- },
- {
-  "source": "Stack Overflow Blog",
-  "date": "4 Dec",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/04/large-language-molasses-of-the-agentic-web/",
-  "summary": "Ryan chats with Dr.",
-  "title": "Escaping the \"large language molasses\" of the agentic web"
- },
- {
-  "source": "Cloudflare",
-  "date": "3 Dec",
-  "shelf": 6,
-  "url": "https://blog.cloudflare.com/project-quantum-leap/",
-  "summary": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography.",
-  "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027"
  }
 ];
