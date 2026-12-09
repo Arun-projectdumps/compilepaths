@@ -3,12 +3,66 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "Raspberry Pi",
+  "date": "9 Dec",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/run-a-local-llm-ai-projects-with-raspberry-pi/",
+  "summary": "Enjoy this snippet from a chapter in ‘AI Projects with Raspberry Pi’, one of the newer titles from Raspberry Pi Press.",
+  "title": "Run a local LLM – AI Projects with Raspberry Pi"
+ },
+ {
   "source": "BleepingComputer",
-  "date": "8 Dec",
+  "date": "9 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/",
-  "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to mitigate an actively exploited Exchange Server flaw.",
-  "title": "CISA orders feds to mitigate exploited Exchange flaw by Thursday"
+  "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-resolves-sql-server-issues-caused-by-windows-updates/",
+  "summary": "Microsoft has fixed a known issue that triggers SQL Server performance and stability problems after installing Windows updates released since the October 2026 Patch Tuesday.",
+  "title": "Microsoft resolves SQL Server issues caused by Windows updates"
+ },
+ {
+  "source": "Node.js",
+  "date": "9 Dec",
+  "shelf": 1,
+  "url": "https://nodejs.org/en/blog/release/v26.15.0",
+  "title": "Node.js 26.15.0 (LTS)"
+ },
+ {
+  "source": "Hugging Face",
+  "date": "8 Dec",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/allenai/specter3",
+  "title": "SPECTER3: Embeddings for scientific search and patent retrieval"
+ },
+ {
+  "source": "LWN.net",
+  "date": "8 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1112323/",
+  "summary": "Version 162.0 of the Firefox web browser has been released, along with corresponding ESR versions .",
+  "title": "Firefox 162.0 released"
+ },
+ {
+  "source": "Cloudflare",
+  "date": "8 Dec",
+  "shelf": 6,
+  "url": "https://blog.cloudflare.com/ai-discovery/",
+  "summary": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.",
+  "title": "Making sites using Cloudflare easier to find"
+ },
+ {
+  "source": "Godot Engine",
+  "date": "8 Dec",
+  "shelf": 10,
+  "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-3/",
+  "summary": "To everyone who participated in the Godot 4.8 release candidate stages: thank you! We avoided overlooking a handful of critical regressions due to the amount of testing those builds received.",
+  "title": "Release candidate: Godot 4.8 RC 3"
+ },
+ {
+  "source": "Smashing Magazine",
+  "date": "8 Dec",
+  "shelf": 11,
+  "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/",
+  "summary": "What happens when AI agents read your design system documentation? Drawing on around 1,000 agent runs, Luke Murphy shows what agents do with your docs, where they fall over, and what you can change on the page.",
+  "title": "How To Make Your Design System Documentation AI-Ready"
  },
  {
   "source": "Stack Overflow Blog",
@@ -19,66 +73,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "The real economics of AI inference"
  },
  {
-  "source": "Nielsen Norman Group",
+  "source": "DuckDB",
   "date": "8 Dec",
-  "shelf": 11,
-  "url": "https://www.nngroup.com/training/march/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-  "summary": "Take up to 5 in-depth training courses, teaching user experience best practices for successful design. Training focused on long-lasting skills for UX professionals. March 15 - March 26, 2026.",
-  "title": "UX Conference March Announced (Mar 15 - Mar 26)"
- },
- {
-  "source": "Hugging Face",
-  "date": "8 Dec",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/ssh-post-quantum",
-  "title": "Post-quantum SSH on the Hub"
- },
- {
-  "source": "GitHub Blog",
-  "date": "7 Dec",
-  "shelf": 1,
-  "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-  "summary": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task. Here's how we built it, and how it ranked first on the Artificial Analysis Coding Agent Index.",
-  "title": "Copilot Fusion: #1 among coding agents, at one-third the cost"
- },
- {
-  "source": "Raspberry Pi",
-  "date": "7 Dec",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/suspend-to-ram-comes-to-raspberry-pi-5/",
-  "summary": "We’re releasing a preview of suspend to RAM for some Raspberry Pi 5 models and we'd like you to try it.",
-  "title": "Suspend to RAM comes to Raspberry Pi 5"
- },
- {
-  "source": "LWN.net",
-  "date": "7 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1111669/",
-  "summary": "The 7.4-rc6 kernel prepatch is out for testing.",
-  "title": "Kernel prepatch 7.4-rc6"
- },
- {
-  "source": "Ethereum Foundation",
-  "date": "6 Dec",
-  "shelf": 12,
-  "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
-  "summary": "This is a security warning about BN254, a curve relied upon by Tornado Cash and other SNARK-based systems across Ethereum and other networks.",
-  "title": "A security warning about the BN254 curve"
- },
- {
-  "source": "Martin Fowler",
-  "date": "5 Dec",
-  "shelf": 3,
-  "url": "https://martinfowler.com/fragments/2026-12-05.html",
-  "summary": "I’ve been on vacation for most of the last couple of weeks, enjoying exploring the gardens of Japan.",
-  "title": "Fragments: December 5"
- },
- {
-  "source": "Godot Engine",
-  "date": "4 Dec",
-  "shelf": 10,
-  "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-2/",
-  "summary": "Last Friday saw the release of Godot 4.8’s first Release Candidate build.",
-  "title": "Release candidate: Godot 4.8 RC 2"
+  "shelf": 4,
+  "url": "https://duckdb.org/2026/12/08/create-extension-repository.html",
+  "summary": "DuckDB 2.0 lets third parties publish custom extension repositories to provide signed extensions to DuckDB users.",
+  "title": "Third-Party Extension Repositories for DuckDB"
  }
 ];
