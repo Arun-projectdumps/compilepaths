@@ -3,6 +3,45 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "Stack Overflow Blog",
+  "date": "10 Dec",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/12/10/no-dumb-questions-local-ai/",
+  "summary": "Welcome back to No Dumb Questions, a column where our least technical writer asks technical experts the simple, basic tech questions people are afraid to ask.",
+  "title": "No Dumb Questions: What is local AI? Isn't ChatGPT already on my laptop?"
+ },
+ {
+  "source": "Hugging Face",
+  "date": "10 Dec",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+  "title": "Training the next Olmo with Google Cloud TPUs"
+ },
+ {
+  "source": "BleepingComputer",
+  "date": "10 Dec",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
+  "summary": "Nestlé has confirmed that attackers breached its systems and accessed information belonging to employees, consumers, and business partners.",
+  "title": "Nestlé confirms cyberattack impacting customer, partner data"
+ },
+ {
+  "source": "Cloudflare",
+  "date": "10 Dec",
+  "shelf": 6,
+  "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+  "summary": "Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million repos.",
+  "title": "What we learned from scaling Git to 40 million repos in 3 months"
+ },
+ {
+  "source": "GitHub Blog",
+  "date": "10 Dec",
+  "shelf": 1,
+  "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+  "summary": "In November, we experienced five incidents that resulted in degraded performance across GitHub services.",
+  "title": "GitHub availability report: November 2026"
+ },
+ {
   "source": "Raspberry Pi",
   "date": "9 Dec",
   "shelf": 9,
@@ -11,26 +50,28 @@ window.COMPILEPATHS_NEWS = [
   "title": "Run a local LLM – AI Projects with Raspberry Pi"
  },
  {
-  "source": "BleepingComputer",
+  "source": "Smashing Magazine",
   "date": "9 Dec",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-resolves-sql-server-issues-caused-by-windows-updates/",
-  "summary": "Microsoft has fixed a known issue that triggers SQL Server performance and stability problems after installing Windows updates released since the October 2026 Patch Tuesday.",
-  "title": "Microsoft resolves SQL Server issues caused by Windows updates"
+  "shelf": 11,
+  "url": "https://smashingmagazine.com/2026/12/maturing-design-systems-pre-release/",
+  "summary": "Meet our brand-new book, “Maturing Design Systems.” Ben Callahan pulls from years of experience building and consulting on design systems to create a framework for growth and stability.",
+  "title": "Meet Maturing Design Systems, A Brand-New Smashing Book"
  },
  {
-  "source": "Node.js",
+  "source": "DuckDB",
   "date": "9 Dec",
-  "shelf": 1,
-  "url": "https://nodejs.org/en/blog/release/v26.15.0",
-  "title": "Node.js 26.15.0 (LTS)"
+  "shelf": 4,
+  "url": "https://duckdb.org/2026/12/09/jooq-duckdb-dynamic-analytical-queries.html",
+  "summary": "As more Java applications embed DuckDB for analytics, developers face a familiar challenge: dynamic queries.",
+  "title": "Building Dynamic Analytical Queries in Java with jOOQ and DuckDB"
  },
  {
-  "source": "Hugging Face",
-  "date": "8 Dec",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/allenai/specter3",
-  "title": "SPECTER3: Embeddings for scientific search and patent retrieval"
+  "source": "Ethereum Foundation",
+  "date": "9 Dec",
+  "shelf": 12,
+  "url": "https://blog.ethereum.org/en/2026/12/09/introducing-kernel",
+  "summary": "Ethereum runs on work most people never see: client software updated for every upgrade, testing that keeps hard forks smooth, and security bugs handled discreetly before anyone can exploit them.",
+  "title": "Introducing the Ethereum Kernel"
  },
  {
   "source": "LWN.net",
@@ -39,45 +80,5 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://lwn.net/Articles/1112323/",
   "summary": "Version 162.0 of the Firefox web browser has been released, along with corresponding ESR versions .",
   "title": "Firefox 162.0 released"
- },
- {
-  "source": "Cloudflare",
-  "date": "8 Dec",
-  "shelf": 6,
-  "url": "https://blog.cloudflare.com/ai-discovery/",
-  "summary": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.",
-  "title": "Making sites using Cloudflare easier to find"
- },
- {
-  "source": "Godot Engine",
-  "date": "8 Dec",
-  "shelf": 10,
-  "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-3/",
-  "summary": "To everyone who participated in the Godot 4.8 release candidate stages: thank you! We avoided overlooking a handful of critical regressions due to the amount of testing those builds received.",
-  "title": "Release candidate: Godot 4.8 RC 3"
- },
- {
-  "source": "Smashing Magazine",
-  "date": "8 Dec",
-  "shelf": 11,
-  "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/",
-  "summary": "What happens when AI agents read your design system documentation? Drawing on around 1,000 agent runs, Luke Murphy shows what agents do with your docs, where they fall over, and what you can change on the page.",
-  "title": "How To Make Your Design System Documentation AI-Ready"
- },
- {
-  "source": "Stack Overflow Blog",
-  "date": "8 Dec",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/08/the-real-economics-of-ai-inference/",
-  "summary": "Ryan chats with Dan Fu, Senior Vice President of Research at Together AI, about why running AI day-to-day costs so much more than building it in the first place, how servers divide up the work of reading prompts and…",
-  "title": "The real economics of AI inference"
- },
- {
-  "source": "DuckDB",
-  "date": "8 Dec",
-  "shelf": 4,
-  "url": "https://duckdb.org/2026/12/08/create-extension-repository.html",
-  "summary": "DuckDB 2.0 lets third parties publish custom extension repositories to provide signed extensions to DuckDB users.",
-  "title": "Third-Party Extension Repositories for DuckDB"
  }
 ];
