@@ -4,58 +4,73 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "Stack Overflow Blog",
-  "date": "10 Dec",
+  "date": "11 Dec",
   "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/10/no-dumb-questions-local-ai/",
-  "summary": "Welcome back to No Dumb Questions, a column where our least technical writer asks technical experts the simple, basic tech questions people are afraid to ask.",
-  "title": "No Dumb Questions: What is local AI? Isn't ChatGPT already on my laptop?"
- },
- {
-  "source": "Hugging Face",
-  "date": "10 Dec",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
-  "title": "Training the next Olmo with Google Cloud TPUs"
- },
- {
-  "source": "BleepingComputer",
-  "date": "10 Dec",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
-  "summary": "Nestlé has confirmed that attackers breached its systems and accessed information belonging to employees, consumers, and business partners.",
-  "title": "Nestlé confirms cyberattack impacting customer, partner data"
+  "url": "https://stackoverflow.blog/2026/12/11/dispatches-from-o-reilly-the-interfaces-are-arriving/",
+  "summary": "What agent interoperability standards change.",
+  "title": "Dispatches from O'Reilly: The interfaces are arriving"
  },
  {
   "source": "Cloudflare",
-  "date": "10 Dec",
+  "date": "11 Dec",
   "shelf": 6,
-  "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
-  "summary": "Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million repos.",
-  "title": "What we learned from scaling Git to 40 million repos in 3 months"
+  "url": "https://blog.cloudflare.com/pq-your-domain/",
+  "summary": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027.",
+  "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography"
+ },
+ {
+  "source": "BleepingComputer",
+  "date": "11 Dec",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/telecom-is-a-production-system-closing-the-enterprise-security-blind-spot/",
+  "summary": "Enterprises invest heavily in securing endpoints, cloud infrastructure, and identity systems, yet mobile networks remain a significant security blind spot.",
+  "title": "Telecom is a Production System: Closing the Enterprise Security Blind Spot"
+ },
+ {
+  "source": "LWN.net",
+  "date": "11 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1113166/",
+  "summary": "Home Assistant 2026.12.2 has been released with a fix for a bug in the orjson module that could allow a remote attacker to bypass authentication and access a system.",
+  "title": "A critical Home Assistant bug"
+ },
+ {
+  "source": "Raspberry Pi",
+  "date": "11 Dec",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/reducing-raspberry-pis-carbon-footprint-with-the-right-low-power-modes/",
+  "summary": "Changing how a Raspberry Pi waits can cut its yearly energy use and carbon footprint by up to 87%.",
+  "title": "Reducing Raspberry Pi’s carbon footprint with the right low-power modes"
+ },
+ {
+  "source": "Smashing Magazine",
+  "date": "11 Dec",
+  "shelf": 11,
+  "url": "https://smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences/",
+  "summary": "UI design keeps evolving, and each new trend changes how interfaces look, feel, and behave.",
+  "title": "The Secret Of Tomorrow: Moving Beyond Flat Design To Interactive Experiences"
+ },
+ {
+  "source": "Hugging Face",
+  "date": "11 Dec",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/training-swarms-part-2",
+  "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?"
  },
  {
   "source": "GitHub Blog",
   "date": "10 Dec",
   "shelf": 1,
-  "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
-  "summary": "In November, we experienced five incidents that resulted in degraded performance across GitHub services.",
-  "title": "GitHub availability report: November 2026"
+  "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+  "summary": "We have completed our review of this incident. In this post, we’re sharing the root cause, impact, and what we’re changing.",
+  "title": "Update on the May 2026 GitHub security incident"
  },
  {
-  "source": "Raspberry Pi",
-  "date": "9 Dec",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/run-a-local-llm-ai-projects-with-raspberry-pi/",
-  "summary": "Enjoy this snippet from a chapter in ‘AI Projects with Raspberry Pi’, one of the newer titles from Raspberry Pi Press.",
-  "title": "Run a local LLM – AI Projects with Raspberry Pi"
- },
- {
-  "source": "Smashing Magazine",
-  "date": "9 Dec",
-  "shelf": 11,
-  "url": "https://smashingmagazine.com/2026/12/maturing-design-systems-pre-release/",
-  "summary": "Meet our brand-new book, “Maturing Design Systems.” Ben Callahan pulls from years of experience building and consulting on design systems to create a framework for growth and stability.",
-  "title": "Meet Maturing Design Systems, A Brand-New Smashing Book"
+  "source": "Godot Engine",
+  "date": "10 Dec",
+  "shelf": 10,
+  "url": "https://godotengine.org/article/godot-4-8-putting-all-the-pieces-together/",
+  "title": "Godot 4.8 – Putting all the pieces together"
  },
  {
   "source": "DuckDB",
@@ -64,21 +79,5 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://duckdb.org/2026/12/09/jooq-duckdb-dynamic-analytical-queries.html",
   "summary": "As more Java applications embed DuckDB for analytics, developers face a familiar challenge: dynamic queries.",
   "title": "Building Dynamic Analytical Queries in Java with jOOQ and DuckDB"
- },
- {
-  "source": "Ethereum Foundation",
-  "date": "9 Dec",
-  "shelf": 12,
-  "url": "https://blog.ethereum.org/en/2026/12/09/introducing-kernel",
-  "summary": "Ethereum runs on work most people never see: client software updated for every upgrade, testing that keeps hard forks smooth, and security bugs handled discreetly before anyone can exploit them.",
-  "title": "Introducing the Ethereum Kernel"
- },
- {
-  "source": "LWN.net",
-  "date": "8 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1112323/",
-  "summary": "Version 162.0 of the Firefox web browser has been released, along with corresponding ESR versions .",
-  "title": "Firefox 162.0 released"
  }
 ];
