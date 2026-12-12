@@ -3,6 +3,38 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "BleepingComputer",
+  "date": "12 Dec",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+  "summary": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow…",
+  "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout"
+ },
+ {
+  "source": "Godot Engine",
+  "date": "11 Dec",
+  "shelf": 10,
+  "url": "https://godotengine.org/article/godot-wild-jam-100/",
+  "summary": "For the 100th edition of Godot Wild Jam, the creator of the jam, Kati Baker, gives us insights into the history and the jam itself.",
+  "title": "Godot Wild Jam #100 🎉"
+ },
+ {
+  "source": "Nielsen Norman Group",
+  "date": "11 Dec",
+  "shelf": 11,
+  "url": "https://www.nngroup.com/articles/ai-ux-getting-started/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+  "summary": "Frequent AI use doesn’t guarantee skilled use. Building these 6 proficiencies will help you get real value from AI in your UX work.",
+  "title": "AI for UX: Getting Started with 6 Core Proficiencies"
+ },
+ {
+  "source": "LWN.net",
+  "date": "11 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1113190/",
+  "summary": "The Fedora engineering steering committee (FESCo) elections for Fedora 45 are officially open . That announcement links to interviews with all nine candidates; they are competing for four open seats.",
+  "title": "Fedora Elections open until January 7"
+ },
+ {
   "source": "Stack Overflow Blog",
   "date": "11 Dec",
   "shelf": 15,
@@ -19,36 +51,12 @@ window.COMPILEPATHS_NEWS = [
   "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography"
  },
  {
-  "source": "BleepingComputer",
-  "date": "11 Dec",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/telecom-is-a-production-system-closing-the-enterprise-security-blind-spot/",
-  "summary": "Enterprises invest heavily in securing endpoints, cloud infrastructure, and identity systems, yet mobile networks remain a significant security blind spot.",
-  "title": "Telecom is a Production System: Closing the Enterprise Security Blind Spot"
- },
- {
-  "source": "LWN.net",
-  "date": "11 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1113166/",
-  "summary": "Home Assistant 2026.12.2 has been released with a fix for a bug in the orjson module that could allow a remote attacker to bypass authentication and access a system.",
-  "title": "A critical Home Assistant bug"
- },
- {
   "source": "Raspberry Pi",
   "date": "11 Dec",
   "shelf": 9,
   "url": "https://www.raspberrypi.com/news/reducing-raspberry-pis-carbon-footprint-with-the-right-low-power-modes/",
   "summary": "Changing how a Raspberry Pi waits can cut its yearly energy use and carbon footprint by up to 87%.",
   "title": "Reducing Raspberry Pi’s carbon footprint with the right low-power modes"
- },
- {
-  "source": "Smashing Magazine",
-  "date": "11 Dec",
-  "shelf": 11,
-  "url": "https://smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences/",
-  "summary": "UI design keeps evolving, and each new trend changes how interfaces look, feel, and behave.",
-  "title": "The Secret Of Tomorrow: Moving Beyond Flat Design To Interactive Experiences"
  },
  {
   "source": "Hugging Face",
@@ -64,13 +72,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
   "summary": "We have completed our review of this incident. In this post, we’re sharing the root cause, impact, and what we’re changing.",
   "title": "Update on the May 2026 GitHub security incident"
- },
- {
-  "source": "Godot Engine",
-  "date": "10 Dec",
-  "shelf": 10,
-  "url": "https://godotengine.org/article/godot-4-8-putting-all-the-pieces-together/",
-  "title": "Godot 4.8 – Putting all the pieces together"
  },
  {
   "source": "DuckDB",
