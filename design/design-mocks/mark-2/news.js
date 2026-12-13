@@ -6,9 +6,9 @@ window.COMPILEPATHS_NEWS = [
   "source": "BleepingComputer",
   "date": "12 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
-  "summary": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow…",
-  "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout"
+  "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+  "summary": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities.",
+  "title": "EVE Online data breach exposes players' real-world identities"
  },
  {
   "source": "Godot Engine",
