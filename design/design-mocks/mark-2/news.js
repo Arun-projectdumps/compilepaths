@@ -4,11 +4,27 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "12 Dec",
+  "date": "14 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
-  "summary": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities.",
-  "title": "EVE Online data breach exposes players' real-world identities"
+  "url": "https://www.bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack/",
+  "summary": "Ransomware attackers are targeting backup infrastructure to destroy recovery options before encrypting systems.",
+  "title": "Backup is now a security control: Building the 2027 MSP stack"
+ },
+ {
+  "source": "LWN.net",
+  "date": "14 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1113837/",
+  "summary": "The Fedora Community Blog has a short article with a high-level overview of how Fedora's release process works and how to get in touch with the folks involved.",
+  "title": "An overview of Fedora Release Engineering"
+ },
+ {
+  "source": "Cloudflare",
+  "date": "14 Dec",
+  "shelf": 6,
+  "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
+  "summary": "Programmable Flow Protection is now GA for Magic Transit, letting you filter custom UDP traffic with C programs verified via pfp-verifier.",
+  "title": "Programmable Flow Protection is now generally available"
  },
  {
   "source": "Godot Engine",
@@ -27,28 +43,12 @@ window.COMPILEPATHS_NEWS = [
   "title": "AI for UX: Getting Started with 6 Core Proficiencies"
  },
  {
-  "source": "LWN.net",
-  "date": "11 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1113190/",
-  "summary": "The Fedora engineering steering committee (FESCo) elections for Fedora 45 are officially open . That announcement links to interviews with all nine candidates; they are competing for four open seats.",
-  "title": "Fedora Elections open until January 7"
- },
- {
   "source": "Stack Overflow Blog",
   "date": "11 Dec",
   "shelf": 15,
   "url": "https://stackoverflow.blog/2026/12/11/dispatches-from-o-reilly-the-interfaces-are-arriving/",
   "summary": "What agent interoperability standards change.",
   "title": "Dispatches from O'Reilly: The interfaces are arriving"
- },
- {
-  "source": "Cloudflare",
-  "date": "11 Dec",
-  "shelf": 6,
-  "url": "https://blog.cloudflare.com/pq-your-domain/",
-  "summary": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027.",
-  "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography"
  },
  {
   "source": "Raspberry Pi",
