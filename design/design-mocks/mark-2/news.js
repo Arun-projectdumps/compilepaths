@@ -4,81 +4,81 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "14 Dec",
+  "date": "15 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack/",
-  "summary": "Ransomware attackers are targeting backup infrastructure to destroy recovery options before encrypting systems.",
-  "title": "Backup is now a security control: Building the 2027 MSP stack"
+  "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
+  "summary": "Hundreds of organizations have been affected by a supply-chain attack that compromised the update infrastructure for SerDia, software used to diagnose DEUTZ engines, and delivered information-stealing malware.",
+  "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer"
  },
  {
   "source": "LWN.net",
-  "date": "14 Dec",
+  "date": "15 Dec",
   "shelf": 8,
-  "url": "https://lwn.net/Articles/1113837/",
-  "summary": "The Fedora Community Blog has a short article with a high-level overview of how Fedora's release process works and how to get in touch with the folks involved.",
-  "title": "An overview of Fedora Release Engineering"
- },
- {
-  "source": "Cloudflare",
-  "date": "14 Dec",
-  "shelf": 6,
-  "url": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
-  "summary": "Programmable Flow Protection is now GA for Magic Transit, letting you filter custom UDP traffic with C programs verified via pfp-verifier.",
-  "title": "Programmable Flow Protection is now generally available"
- },
- {
-  "source": "Godot Engine",
-  "date": "11 Dec",
-  "shelf": 10,
-  "url": "https://godotengine.org/article/godot-wild-jam-100/",
-  "summary": "For the 100th edition of Godot Wild Jam, the creator of the jam, Kati Baker, gives us insights into the history and the jam itself.",
-  "title": "Godot Wild Jam #100 🎉"
- },
- {
-  "source": "Nielsen Norman Group",
-  "date": "11 Dec",
-  "shelf": 11,
-  "url": "https://www.nngroup.com/articles/ai-ux-getting-started/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-  "summary": "Frequent AI use doesn’t guarantee skilled use. Building these 6 proficiencies will help you get real value from AI in your UX work.",
-  "title": "AI for UX: Getting Started with 6 Core Proficiencies"
- },
- {
-  "source": "Stack Overflow Blog",
-  "date": "11 Dec",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/11/dispatches-from-o-reilly-the-interfaces-are-arriving/",
-  "summary": "What agent interoperability standards change.",
-  "title": "Dispatches from O'Reilly: The interfaces are arriving"
- },
- {
-  "source": "Raspberry Pi",
-  "date": "11 Dec",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/reducing-raspberry-pis-carbon-footprint-with-the-right-low-power-modes/",
-  "summary": "Changing how a Raspberry Pi waits can cut its yearly energy use and carbon footprint by up to 87%.",
-  "title": "Reducing Raspberry Pi’s carbon footprint with the right low-power modes"
+  "url": "https://lwn.net/Articles/1114207/",
+  "summary": "Version 26.12 of the Kdenlive video editor has been released. Continuing the focus on stability, which has become a tradition in 2026, the team fixed 32 crashes and many bugs.",
+  "title": "Kdenlive 26.12 released"
  },
  {
   "source": "Hugging Face",
-  "date": "11 Dec",
+  "date": "15 Dec",
   "shelf": 5,
-  "url": "https://huggingface.co/blog/training-swarms-part-2",
-  "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?"
+  "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+  "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs"
  },
  {
   "source": "GitHub Blog",
-  "date": "10 Dec",
+  "date": "15 Dec",
   "shelf": 1,
-  "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
-  "summary": "We have completed our review of this incident. In this post, we’re sharing the root cause, impact, and what we’re changing.",
-  "title": "Update on the May 2026 GitHub security incident"
+  "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+  "summary": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1.",
+  "title": "How GitHub Copilot Fusion can save energy on coding agent tasks"
+ },
+ {
+  "source": "Martin Fowler",
+  "date": "15 Dec",
+  "shelf": 3,
+  "url": "https://martinfowler.com/fragments/2026-12-15.html",
+  "summary": "Last week, we held another Thoughtworks Future of Software Development Retreat event, this time in Rishikesh, India.",
+  "title": "Fragments: December 15"
+ },
+ {
+  "source": "Smashing Magazine",
+  "date": "15 Dec",
+  "shelf": 11,
+  "url": "https://smashingmagazine.com/2026/12/debugging-mobile-applications-real-devices/",
+  "summary": "A mobile app can behave differently depending on the device, OS version, or network conditions.",
+  "title": "Debugging Mobile Applications On Real Devices"
+ },
+ {
+  "source": "Stack Overflow Blog",
+  "date": "15 Dec",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/12/15/data-is-a-civil-liberties-issue/",
+  "summary": "Ryan is joined by Michael Kranz, director of engineering at the ACLU, for a deep dive on how we can protect our privacy and civil rights in the modern digital age, where the line is between system observability and…",
+  "title": "Data is a civil liberties issue"
  },
  {
   "source": "DuckDB",
-  "date": "9 Dec",
+  "date": "15 Dec",
   "shelf": 4,
-  "url": "https://duckdb.org/2026/12/09/jooq-duckdb-dynamic-analytical-queries.html",
-  "summary": "As more Java applications embed DuckDB for analytics, developers face a familiar challenge: dynamic queries.",
-  "title": "Building Dynamic Analytical Queries in Java with jOOQ and DuckDB"
+  "url": "https://duckdb.org/2026/12/15/accessmrf-browser-healthcare-prices.html",
+  "summary": "[Felix Haba](https://www.felixhaba.com/), an independent developer passionate about healthcare economics, transformed the US government's fragmented Transparency in Coverage dataset into AccessMRF—a browser-accessible,…",
+  "title": "Making Healthcare Pricing Data Accessible in the Browser"
+ },
+ {
+  "source": "Kubernetes",
+  "date": "15 Dec",
+  "shelf": 6,
+  "url": "https://kubernetes.io/blog/2026/12/15/sorona-statement/",
+  "summary": "What Happened On December 10, we learned that a website called sorona.xyz was presenting itself as a channel for the disclosure of Kubernetes and etcd vulnerabilities and providing a bug bounty for those…",
+  "title": "Joint Statement on sorona.xyz and Vulnerability Disclosures"
+ },
+ {
+  "source": "Raspberry Pi",
+  "date": "14 Dec",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/make-a-raspberry-pi-powered-cyberdeck/",
+  "summary": "Make a personal computer as unique as you are.",
+  "title": "Make a Raspberry Pi-powered cyberdeck"
  }
 ];
