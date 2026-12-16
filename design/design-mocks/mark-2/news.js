@@ -4,11 +4,11 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "15 Dec",
+  "date": "16 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
-  "summary": "Hundreds of organizations have been affected by a supply-chain attack that compromised the update infrastructure for SerDia, software used to diagnose DEUTZ engines, and delivered information-stealing malware.",
-  "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer"
+  "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-hello-issues-caused-by-december-updates/",
+  "summary": "Microsoft has resolved a known issue that caused Windows Hello sign-in problems after installing the December 2026 Windows security updates.",
+  "title": "Microsoft fixes Windows Hello issues caused by December updates"
  },
  {
   "source": "LWN.net",
