@@ -6,32 +6,48 @@ window.COMPILEPATHS_NEWS = [
   "source": "BleepingComputer",
   "date": "16 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-hello-issues-caused-by-december-updates/",
-  "summary": "Microsoft has resolved a known issue that caused Windows Hello sign-in problems after installing the December 2026 Windows security updates.",
-  "title": "Microsoft fixes Windows Hello issues caused by December updates"
- },
- {
-  "source": "LWN.net",
-  "date": "15 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1114207/",
-  "summary": "Version 26.12 of the Kdenlive video editor has been released. Continuing the focus on stability, which has become a tradition in 2026, the team fixed 32 crashes and many bugs.",
-  "title": "Kdenlive 26.12 released"
- },
- {
-  "source": "Hugging Face",
-  "date": "15 Dec",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
-  "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs"
+  "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+  "summary": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability.",
+  "title": "US Justice Department confirms cyberattack amid AI hacking wave"
  },
  {
   "source": "GitHub Blog",
-  "date": "15 Dec",
+  "date": "16 Dec",
   "shelf": 1,
-  "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
-  "summary": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1.",
-  "title": "How GitHub Copilot Fusion can save energy on coding agent tasks"
+  "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+  "summary": "This step-by-step guide will help you make and improve the skills you use every day.",
+  "title": "How to use evals to make GitHub Copilot more effective"
+ },
+ {
+  "source": "LWN.net",
+  "date": "16 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1114418/",
+  "summary": "The Sigma Star blog is carrying an article by Richard Weinberger about the Xenomai realtime system. Xenomai doesn't try to make Linux a realtime kernel. It tames Linux instead.",
+  "title": "A Gentle Introduction to Xenomai (Sigma Star)"
+ },
+ {
+  "source": "Cloudflare",
+  "date": "16 Dec",
+  "shelf": 6,
+  "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+  "summary": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
+  "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers"
+ },
+ {
+  "source": "Hugging Face",
+  "date": "16 Dec",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+  "title": "Hugging Face Memo Series"
+ },
+ {
+  "source": "DuckDB",
+  "date": "16 Dec",
+  "shelf": 4,
+  "url": "https://duckdb.org/2026/12/16/dux-preview.html",
+  "summary": "We're previewing dux, a new native DuckDB app for macOS and Windows. It bundles DuckDB with a local AI, so you can drag in a data file and ask questions in plain language while your data never leaves your laptop.",
+  "title": "The dux Local User Interface for DuckDB (Preview)"
  },
  {
   "source": "Martin Fowler",
@@ -56,22 +72,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://stackoverflow.blog/2026/12/15/data-is-a-civil-liberties-issue/",
   "summary": "Ryan is joined by Michael Kranz, director of engineering at the ACLU, for a deep dive on how we can protect our privacy and civil rights in the modern digital age, where the line is between system observability and…",
   "title": "Data is a civil liberties issue"
- },
- {
-  "source": "DuckDB",
-  "date": "15 Dec",
-  "shelf": 4,
-  "url": "https://duckdb.org/2026/12/15/accessmrf-browser-healthcare-prices.html",
-  "summary": "[Felix Haba](https://www.felixhaba.com/), an independent developer passionate about healthcare economics, transformed the US government's fragmented Transparency in Coverage dataset into AccessMRF—a browser-accessible,…",
-  "title": "Making Healthcare Pricing Data Accessible in the Browser"
- },
- {
-  "source": "Kubernetes",
-  "date": "15 Dec",
-  "shelf": 6,
-  "url": "https://kubernetes.io/blog/2026/12/15/sorona-statement/",
-  "summary": "What Happened On December 10, we learned that a website called sorona.xyz was presenting itself as a channel for the disclosure of Kubernetes and etcd vulnerabilities and providing a bug bounty for those…",
-  "title": "Joint Statement on sorona.xyz and Vulnerability Disclosures"
  },
  {
   "source": "Raspberry Pi",
