@@ -3,43 +3,67 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
-  "source": "BleepingComputer",
-  "date": "16 Dec",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
-  "summary": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability.",
-  "title": "US Justice Department confirms cyberattack amid AI hacking wave"
+  "source": "Hugging Face",
+  "date": "18 Dec",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+  "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters"
  },
  {
   "source": "GitHub Blog",
-  "date": "16 Dec",
+  "date": "17 Dec",
   "shelf": 1,
-  "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
-  "summary": "This step-by-step guide will help you make and improve the skills you use every day.",
-  "title": "How to use evals to make GitHub Copilot more effective"
+  "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+  "summary": "Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable.",
+  "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day"
+ },
+ {
+  "source": "BleepingComputer",
+  "date": "17 Dec",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+  "summary": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data.",
+  "title": "Booking.com warns of third-party breach exposing ID verification data"
+ },
+ {
+  "source": "Kubernetes",
+  "date": "17 Dec",
+  "shelf": 6,
+  "url": "https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/",
+  "summary": "AI/ML training, batch processing and other distributed workloads need the scheduler to treat a group of Pods as one unit: place all of it or none of it, keep it close together on the network, and preempt it as a whole…",
+  "title": "Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta"
  },
  {
   "source": "LWN.net",
-  "date": "16 Dec",
+  "date": "17 Dec",
   "shelf": 8,
-  "url": "https://lwn.net/Articles/1114418/",
-  "summary": "The Sigma Star blog is carrying an article by Richard Weinberger about the Xenomai realtime system. Xenomai doesn't try to make Linux a realtime kernel. It tames Linux instead.",
-  "title": "A Gentle Introduction to Xenomai (Sigma Star)"
+  "url": "https://lwn.net/Articles/1114741/",
+  "summary": "Systemd v263 has been released.",
+  "title": "Systemd v263 released"
  },
  {
-  "source": "Cloudflare",
-  "date": "16 Dec",
-  "shelf": 6,
-  "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
-  "summary": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
-  "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers"
+  "source": "Martin Fowler",
+  "date": "17 Dec",
+  "shelf": 3,
+  "url": "https://martinfowler.com/articles/never-send-slides/owning-the-story.html",
+  "summary": "AI can generate your slides and videos, but it does best after you've nailed your narrative.",
+  "title": "Owning the story and outsourcing visuals to AI"
  },
  {
-  "source": "Hugging Face",
-  "date": "16 Dec",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
-  "title": "Hugging Face Memo Series"
+  "source": "Raspberry Pi",
+  "date": "17 Dec",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/powered-by-raspberry-pi-a-distinctive-badge-of-quality/",
+  "summary": "A distinctive badge of quality, our very own accreditation scheme is now an invaluable resource.",
+  "title": "Powered by Raspberry Pi – a distinctive badge of quality"
+ },
+ {
+  "source": "Smashing Magazine",
+  "date": "17 Dec",
+  "shelf": 11,
+  "url": "https://smashingmagazine.com/2026/12/accessibility-debt-vibe-coding/",
+  "summary": "As vibe coding speeds up development, accessibility debt can quickly pile up.",
+  "title": "The Accessibility Debt Of Vibe Coding"
  },
  {
   "source": "DuckDB",
@@ -50,35 +74,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "The dux Local User Interface for DuckDB (Preview)"
  },
  {
-  "source": "Martin Fowler",
-  "date": "15 Dec",
-  "shelf": 3,
-  "url": "https://martinfowler.com/fragments/2026-12-15.html",
-  "summary": "Last week, we held another Thoughtworks Future of Software Development Retreat event, this time in Rishikesh, India.",
-  "title": "Fragments: December 15"
- },
- {
-  "source": "Smashing Magazine",
-  "date": "15 Dec",
-  "shelf": 11,
-  "url": "https://smashingmagazine.com/2026/12/debugging-mobile-applications-real-devices/",
-  "summary": "A mobile app can behave differently depending on the device, OS version, or network conditions.",
-  "title": "Debugging Mobile Applications On Real Devices"
- },
- {
   "source": "Stack Overflow Blog",
   "date": "15 Dec",
   "shelf": 15,
   "url": "https://stackoverflow.blog/2026/12/15/data-is-a-civil-liberties-issue/",
   "summary": "Ryan is joined by Michael Kranz, director of engineering at the ACLU, for a deep dive on how we can protect our privacy and civil rights in the modern digital age, where the line is between system observability and…",
   "title": "Data is a civil liberties issue"
- },
- {
-  "source": "Raspberry Pi",
-  "date": "14 Dec",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/make-a-raspberry-pi-powered-cyberdeck/",
-  "summary": "Make a personal computer as unique as you are.",
-  "title": "Make a Raspberry Pi-powered cyberdeck"
  }
 ];
