@@ -3,43 +3,66 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "BleepingComputer",
+  "date": "18 Dec",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+  "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals.",
+  "title": "Quest Diagnostics breach exposes health data of 2.45 million patients"
+ },
+ {
+  "source": "LWN.net",
+  "date": "18 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1115151/",
+  "summary": "Bastien Nocera has written a blog post about some of the things he's been working on for the BlueZ Linux Bluetooth stack, as well as what's next.",
+  "title": "Nocera: BlueZ news 2026"
+ },
+ {
+  "source": "Kubernetes",
+  "date": "18 Dec",
+  "shelf": 6,
+  "url": "https://kubernetes.io/blog/2026/12/18/kubernetes-v1-38-atomic-write-volume-user-fields-beta/",
+  "summary": "With the recent release Kubernetes v1.38, file user ownership (UID) fields for configMap , secret , downwardAPI and projected volumes were promoted to beta.",
+  "title": "Kubernetes v1.38: A Better Way to Configure File Owner of Volume Files"
+ },
+ {
+  "source": "Nielsen Norman Group",
+  "date": "18 Dec",
+  "shelf": 11,
+  "url": "https://www.nngroup.com/articles/top-articles-2026/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+  "summary": "These 10 user-experience articles published in 2026 were the most popular at launch.",
+  "title": "Top 10 UX Articles of 2026"
+ },
+ {
+  "source": "Stack Overflow Blog",
+  "date": "18 Dec",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/12/18/prompts-aren-t-guardrails-securing-ai-agents-at-the-api-layer/",
+  "title": "Prompts aren't guardrails: securing AI agents at the API layer"
+ },
+ {
+  "source": "GitHub Blog",
+  "date": "18 Dec",
+  "shelf": 1,
+  "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+  "summary": "Learn how to configure options in the advanced setup and add custom CodeQL queries.",
+  "title": "Adding custom CodeQL queries to Code Scanning"
+ },
+ {
+  "source": "Raspberry Pi",
+  "date": "18 Dec",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/raspberry-pi-pico-relay-choir/",
+  "summary": "A Raspberry Pi engineer's tinkering turned festively musical while experimenting with Pico boards.",
+  "title": "Raspberry Pi Pico relay choir"
+ },
+ {
   "source": "Hugging Face",
   "date": "18 Dec",
   "shelf": 5,
   "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
   "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters"
- },
- {
-  "source": "GitHub Blog",
-  "date": "17 Dec",
-  "shelf": 1,
-  "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
-  "summary": "Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable.",
-  "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day"
- },
- {
-  "source": "BleepingComputer",
-  "date": "17 Dec",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
-  "summary": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data.",
-  "title": "Booking.com warns of third-party breach exposing ID verification data"
- },
- {
-  "source": "Kubernetes",
-  "date": "17 Dec",
-  "shelf": 6,
-  "url": "https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/",
-  "summary": "AI/ML training, batch processing and other distributed workloads need the scheduler to treat a group of Pods as one unit: place all of it or none of it, keep it close together on the network, and preempt it as a whole…",
-  "title": "Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta"
- },
- {
-  "source": "LWN.net",
-  "date": "17 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1114741/",
-  "summary": "Systemd v263 has been released.",
-  "title": "Systemd v263 released"
  },
  {
   "source": "Martin Fowler",
@@ -50,35 +73,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "Owning the story and outsourcing visuals to AI"
  },
  {
-  "source": "Raspberry Pi",
-  "date": "17 Dec",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/powered-by-raspberry-pi-a-distinctive-badge-of-quality/",
-  "summary": "A distinctive badge of quality, our very own accreditation scheme is now an invaluable resource.",
-  "title": "Powered by Raspberry Pi – a distinctive badge of quality"
- },
- {
-  "source": "Smashing Magazine",
-  "date": "17 Dec",
-  "shelf": 11,
-  "url": "https://smashingmagazine.com/2026/12/accessibility-debt-vibe-coding/",
-  "summary": "As vibe coding speeds up development, accessibility debt can quickly pile up.",
-  "title": "The Accessibility Debt Of Vibe Coding"
- },
- {
   "source": "DuckDB",
   "date": "16 Dec",
   "shelf": 4,
   "url": "https://duckdb.org/2026/12/16/dux-preview.html",
   "summary": "We're previewing dux, a new native DuckDB app for macOS and Windows. It bundles DuckDB with a local AI, so you can drag in a data file and ask questions in plain language while your data never leaves your laptop.",
   "title": "The dux Local User Interface for DuckDB (Preview)"
- },
- {
-  "source": "Stack Overflow Blog",
-  "date": "15 Dec",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/15/data-is-a-civil-liberties-issue/",
-  "summary": "Ryan is joined by Michael Kranz, director of engineering at the ACLU, for a deep dive on how we can protect our privacy and civil rights in the modern digital age, where the line is between system observability and…",
-  "title": "Data is a civil liberties issue"
  }
 ];
