@@ -3,20 +3,20 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
-  "source": "BleepingComputer",
-  "date": "18 Dec",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-  "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals.",
-  "title": "Quest Diagnostics breach exposes health data of 2.45 million patients"
+  "source": "LWN.net",
+  "date": "19 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1115166/",
+  "summary": "The 7.3.10 , 6.18.69 , 6.12.123 , 6.6.166 , and 6.1.196 stable kernel updates have been released; each contains another set of important fixes.",
+  "title": "Stable kernels for Saturday"
  },
  {
-  "source": "LWN.net",
-  "date": "18 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1115151/",
-  "summary": "Bastien Nocera has written a blog post about some of the things he's been working on for the BlueZ Linux Bluetooth stack, as well as what's next.",
-  "title": "Nocera: BlueZ news 2026"
+  "source": "BleepingComputer",
+  "date": "19 Dec",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+  "summary": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware.",
+  "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware"
  },
  {
   "source": "Kubernetes",
