@@ -3,20 +3,20 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
-  "source": "LWN.net",
-  "date": "19 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1115166/",
-  "summary": "The 7.3.10 , 6.18.69 , 6.12.123 , 6.6.166 , and 6.1.196 stable kernel updates have been released; each contains another set of important fixes.",
-  "title": "Stable kernels for Saturday"
+  "source": "BleepingComputer",
+  "date": "20 Dec",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+  "summary": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators' accounts, without knowing their passwords or…",
+  "title": "Critical Keycloak flaw reportedly exploited to hijack accounts"
  },
  {
-  "source": "BleepingComputer",
-  "date": "19 Dec",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-  "summary": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware.",
-  "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware"
+  "source": "LWN.net",
+  "date": "20 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1115143/",
+  "summary": "Linus has released the 7.4 kernel . \" Ok, a pretty big final week to cap off a big release \".",
+  "title": "The 7.4 kernel has been released"
  },
  {
   "source": "Kubernetes",
