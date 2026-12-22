@@ -3,28 +3,67 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
-  "source": "BleepingComputer",
-  "date": "20 Dec",
+  "source": "Stack Overflow Blog",
+  "date": "22 Dec",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/12/22/can-physics-fix-your-llm-s-hallucinations/",
+  "summary": "Ryan chats with Kristopher Fuhr, Chief Operating Officer at HeyDonto, and Dr.",
+  "title": "Can physics fix your LLM's hallucinations?"
+ },
+ {
+  "source": "Krebs on Security",
+  "date": "21 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
-  "summary": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators' accounts, without knowing their passwords or…",
-  "title": "Critical Keycloak flaw reportedly exploited to hijack accounts"
+  "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+  "summary": "The Department of Justice (DOJ) today unsealed an indictment against two French nationals wanted for alleged involvement with ShinyHunters, a prolific data theft and cyber extortion group.",
+  "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge"
+ },
+ {
+  "source": "Martin Fowler",
+  "date": "21 Dec",
+  "shelf": 3,
+  "url": "https://martinfowler.com/fragments/2026-12-21.html",
+  "summary": "Here’s a second batch of notes from the Thoughtworks Future of Software Development Retreat in Rishikesh.",
+  "title": "Fragments: December 21"
  },
  {
   "source": "LWN.net",
-  "date": "20 Dec",
+  "date": "21 Dec",
   "shelf": 8,
-  "url": "https://lwn.net/Articles/1115143/",
-  "summary": "Linus has released the 7.4 kernel . \" Ok, a pretty big final week to cap off a big release \".",
-  "title": "The 7.4 kernel has been released"
+  "url": "https://lwn.net/Articles/1115634/",
+  "summary": "Version 25.12.7 of the OpenWrt router distribution has been released.",
+  "title": "OpenWrt 25.12.7 fixes critical vulnerability"
  },
  {
   "source": "Kubernetes",
-  "date": "18 Dec",
+  "date": "21 Dec",
   "shelf": 6,
-  "url": "https://kubernetes.io/blog/2026/12/18/kubernetes-v1-38-atomic-write-volume-user-fields-beta/",
-  "summary": "With the recent release Kubernetes v1.38, file user ownership (UID) fields for configMap , secret , downwardAPI and projected volumes were promoted to beta.",
-  "title": "Kubernetes v1.38: A Better Way to Configure File Owner of Volume Files"
+  "url": "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/",
+  "summary": "Kubernetes has always been rather strict when it comes to backwards compatibility. You can read about it in the version skew policy or in the deprecation policy .",
+  "title": "Kubernetes v1.38: kubectl user preferences (kuberc) are now stable"
+ },
+ {
+  "source": "Hugging Face",
+  "date": "21 Dec",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+  "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters"
+ },
+ {
+  "source": "GitHub Blog",
+  "date": "21 Dec",
+  "shelf": 1,
+  "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+  "summary": "Git 2.98 speeds up pushes into large repositories and improves performance for repositories sharing objects through alternates, while the project prepares for Git 3.0.",
+  "title": "Highlights from Git 2.98"
+ },
+ {
+  "source": "Quanta Magazine",
+  "date": "21 Dec",
+  "shelf": 2,
+  "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+  "summary": "The result, which deals with a question closely related to the famous “P versus NP” problem, has upended core assumptions about how hard computational problems really are.",
+  "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling"
  },
  {
   "source": "Nielsen Norman Group",
@@ -35,49 +74,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "Top 10 UX Articles of 2026"
  },
  {
-  "source": "Stack Overflow Blog",
-  "date": "18 Dec",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/18/prompts-aren-t-guardrails-securing-ai-agents-at-the-api-layer/",
-  "title": "Prompts aren't guardrails: securing AI agents at the API layer"
- },
- {
-  "source": "GitHub Blog",
-  "date": "18 Dec",
-  "shelf": 1,
-  "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
-  "summary": "Learn how to configure options in the advanced setup and add custom CodeQL queries.",
-  "title": "Adding custom CodeQL queries to Code Scanning"
- },
- {
   "source": "Raspberry Pi",
   "date": "18 Dec",
   "shelf": 9,
   "url": "https://www.raspberrypi.com/news/raspberry-pi-pico-relay-choir/",
   "summary": "A Raspberry Pi engineer's tinkering turned festively musical while experimenting with Pico boards.",
   "title": "Raspberry Pi Pico relay choir"
- },
- {
-  "source": "Hugging Face",
-  "date": "18 Dec",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
-  "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters"
- },
- {
-  "source": "Martin Fowler",
-  "date": "17 Dec",
-  "shelf": 3,
-  "url": "https://martinfowler.com/articles/never-send-slides/owning-the-story.html",
-  "summary": "AI can generate your slides and videos, but it does best after you've nailed your narrative.",
-  "title": "Owning the story and outsourcing visuals to AI"
- },
- {
-  "source": "DuckDB",
-  "date": "16 Dec",
-  "shelf": 4,
-  "url": "https://duckdb.org/2026/12/16/dux-preview.html",
-  "summary": "We're previewing dux, a new native DuckDB app for macOS and Windows. It bundles DuckDB with a local AI, so you can drag in a data file and ask questions in plain language while your data never leaves your laptop.",
-  "title": "The dux Local User Interface for DuckDB (Preview)"
  }
 ];
