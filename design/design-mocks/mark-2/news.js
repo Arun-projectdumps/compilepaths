@@ -3,20 +3,60 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "BleepingComputer",
+  "date": "22 Dec",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
+  "summary": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records.",
+  "title": "Insurance giant Sompo warns of breach exposing 27.6 million records"
+ },
+ {
+  "source": "LWN.net",
+  "date": "22 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1115798/",
+  "summary": "The Forgejo code-collaboration project has reported that there is an unpatched vulnerability that can be exploited by logged-in users through its Forgejo Actions continuous-integration system.",
+  "title": "Unpatched vulnerability affecting Forgejo instances"
+ },
+ {
+  "source": "Cloudflare",
+  "date": "22 Dec",
+  "shelf": 6,
+  "url": "https://blog.cloudflare.com/autonomous-waf/",
+  "summary": "AI agents probe applications with requests that look harmless one at a time. Autonomous WAF watches how a zone's traffic behaves over minutes, spots attack campaigns and anomalies, and recommends a rule to stop them.",
+  "title": "Introducing Autonomous WAF: The attack is in the pattern"
+ },
+ {
+  "source": "GitHub Blog",
+  "date": "22 Dec",
+  "shelf": 1,
+  "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+  "summary": "This is a first step toward a self-improving analytics agent.",
+  "title": "What if your data analytics agent can learn in between requests?"
+ },
+ {
   "source": "Stack Overflow Blog",
   "date": "22 Dec",
   "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/22/can-physics-fix-your-llm-s-hallucinations/",
-  "summary": "Ryan chats with Kristopher Fuhr, Chief Operating Officer at HeyDonto, and Dr.",
-  "title": "Can physics fix your LLM's hallucinations?"
+  "url": "https://stackoverflow.blog/2026/12/22/coding-agents-are-giving-everyone-decision-fatigue/",
+  "summary": "With much of a software engineer’s time moving from writing code to structuring prompts and reviewing code, the workday is getting denser and more intense. Can AI solve the problems it's causing?",
+  "title": "Coding agents are giving everyone decision fatigue"
  },
  {
-  "source": "Krebs on Security",
-  "date": "21 Dec",
-  "shelf": 7,
-  "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
-  "summary": "The Department of Justice (DOJ) today unsealed an indictment against two French nationals wanted for alleged involvement with ShinyHunters, a prolific data theft and cyber extortion group.",
-  "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge"
+  "source": "Smashing Magazine",
+  "date": "22 Dec",
+  "shelf": 11,
+  "url": "https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own/",
+  "summary": "AI recommendations work best when the interface gives people what they need to make informed decisions and take ownership of their next steps.",
+  "title": "Designing AI Recommendations Users Can Own"
+ },
+ {
+  "source": "DuckDB",
+  "date": "22 Dec",
+  "shelf": 4,
+  "url": "https://duckdb.org/2026/12/22/ziran-adi-duckdb.html",
+  "summary": "[Marco Zara](https://www.linkedin.com/in/marco-zara-7b852a89/) observed a gap between spreadsheet tools and expensive enterprise analytics platforms.",
+  "title": "From Spreadsheets to Decision Intelligence: Building Ziran ADI with DuckDB"
  },
  {
   "source": "Martin Fowler",
@@ -27,35 +67,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "Fragments: December 21"
  },
  {
-  "source": "LWN.net",
-  "date": "21 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1115634/",
-  "summary": "Version 25.12.7 of the OpenWrt router distribution has been released.",
-  "title": "OpenWrt 25.12.7 fixes critical vulnerability"
- },
- {
-  "source": "Kubernetes",
-  "date": "21 Dec",
-  "shelf": 6,
-  "url": "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/",
-  "summary": "Kubernetes has always been rather strict when it comes to backwards compatibility. You can read about it in the version skew policy or in the deprecation policy .",
-  "title": "Kubernetes v1.38: kubectl user preferences (kuberc) are now stable"
- },
- {
   "source": "Hugging Face",
   "date": "21 Dec",
   "shelf": 5,
   "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
   "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters"
- },
- {
-  "source": "GitHub Blog",
-  "date": "21 Dec",
-  "shelf": 1,
-  "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
-  "summary": "Git 2.98 speeds up pushes into large repositories and improves performance for repositories sharing objects through alternates, while the project prepares for Git 3.0.",
-  "title": "Highlights from Git 2.98"
  },
  {
   "source": "Quanta Magazine",
@@ -64,21 +80,5 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
   "summary": "The result, which deals with a question closely related to the famous “P versus NP” problem, has upended core assumptions about how hard computational problems really are.",
   "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling"
- },
- {
-  "source": "Nielsen Norman Group",
-  "date": "18 Dec",
-  "shelf": 11,
-  "url": "https://www.nngroup.com/articles/top-articles-2026/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-  "summary": "These 10 user-experience articles published in 2026 were the most popular at launch.",
-  "title": "Top 10 UX Articles of 2026"
- },
- {
-  "source": "Raspberry Pi",
-  "date": "18 Dec",
-  "shelf": 9,
-  "url": "https://www.raspberrypi.com/news/raspberry-pi-pico-relay-choir/",
-  "summary": "A Raspberry Pi engineer's tinkering turned festively musical while experimenting with Pico boards.",
-  "title": "Raspberry Pi Pico relay choir"
  }
 ];
