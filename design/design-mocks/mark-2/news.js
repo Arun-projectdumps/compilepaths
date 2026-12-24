@@ -4,43 +4,66 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "22 Dec",
+  "date": "23 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
-  "summary": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records.",
-  "title": "Insurance giant Sompo warns of breach exposing 27.6 million records"
- },
- {
-  "source": "LWN.net",
-  "date": "22 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1115798/",
-  "summary": "The Forgejo code-collaboration project has reported that there is an unpatched vulnerability that can be exploited by logged-in users through its Forgejo Actions continuous-integration system.",
-  "title": "Unpatched vulnerability affecting Forgejo instances"
+  "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+  "summary": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers.",
+  "title": "Casio says Yotpo breach exposed 1.35 million customer records"
  },
  {
   "source": "Cloudflare",
-  "date": "22 Dec",
+  "date": "23 Dec",
   "shelf": 6,
-  "url": "https://blog.cloudflare.com/autonomous-waf/",
-  "summary": "AI agents probe applications with requests that look harmless one at a time. Autonomous WAF watches how a zone's traffic behaves over minutes, spots attack campaigns and anomalies, and recommends a rule to stop them.",
-  "title": "Introducing Autonomous WAF: The attack is in the pattern"
- },
- {
-  "source": "GitHub Blog",
-  "date": "22 Dec",
-  "shelf": 1,
-  "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
-  "summary": "This is a first step toward a self-improving analytics agent.",
-  "title": "What if your data analytics agent can learn in between requests?"
+  "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+  "summary": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable more efficient routing and greater throughput.",
+  "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation"
  },
  {
   "source": "Stack Overflow Blog",
-  "date": "22 Dec",
+  "date": "23 Dec",
   "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/22/coding-agents-are-giving-everyone-decision-fatigue/",
-  "summary": "With much of a software engineer’s time moving from writing code to structuring prompts and reviewing code, the workday is getting denser and more intense. Can AI solve the problems it's causing?",
-  "title": "Coding agents are giving everyone decision fatigue"
+  "url": "https://stackoverflow.blog/2026/12/23/closing-the-developer-ai-trust-gap/",
+  "summary": "Developer trust is synonymous with a willingness to deploy AI-generated code to production systems with minimal human review, as well as assurance that AI tools aren’t introducing unacceptable risks and technical debt…",
+  "title": "Mind the gap: Closing the AI trust gap for developers"
+ },
+ {
+  "source": "Node.js",
+  "date": "23 Dec",
+  "shelf": 1,
+  "url": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.5.0",
+  "title": "Node.js 27.0.0-alpha.0.5.0 (Alpha)"
+ },
+ {
+  "source": "LWN.net",
+  "date": "23 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1116171/",
+  "summary": "Seth Larson, security developer-in-residence for the Python Software Foundation, has written an interesting blog post looking at the \"dwell times\" for vulnerabilities—the time between the publication of a CVE and the…",
+  "title": "Larson: How does your timezone affect CVE dwell times?"
+ },
+ {
+  "source": "Godot Engine",
+  "date": "23 Dec",
+  "shelf": 10,
+  "url": "https://godotengine.org/article/dev-snapshot-godot-4-9-dev-1/",
+  "summary": "It’s been a little over a week since the release of Godot 4.8, and the reception so far has been incredible! Our team has harnessed that energy and pooled it into making sure Godot 4.9 development starts off strong.",
+  "title": "Dev snapshot: Godot 4.9 dev 1"
+ },
+ {
+  "source": "DuckDB",
+  "date": "23 Dec",
+  "shelf": 4,
+  "url": "https://duckdb.org/2026/12/23/hex-agent-infrastructure.html",
+  "summary": "[Hex](https://hex.tech/) first adopted DuckDB in 2021 to let analysts query Python DataFrames with SQL. Today, it helps power an AI analytics platform where people across a company can explore data and build apps.",
+  "title": "From SQL Bridge to Agent Infrastructure: DuckDB at Hex"
+ },
+ {
+  "source": "Ethereum Foundation",
+  "date": "23 Dec",
+  "shelf": 12,
+  "url": "https://blog.ethereum.org/en/2026/12/23/ethbench",
+  "summary": "Today, we are sharing the first release of EthBench, a research benchmark designed to measure how well AI systems understand Ethereum.",
+  "title": "EthBench: how well does AI understand Ethereum?"
  },
  {
   "source": "Smashing Magazine",
@@ -51,34 +74,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "Designing AI Recommendations Users Can Own"
  },
  {
-  "source": "DuckDB",
-  "date": "22 Dec",
-  "shelf": 4,
-  "url": "https://duckdb.org/2026/12/22/ziran-adi-duckdb.html",
-  "summary": "[Marco Zara](https://www.linkedin.com/in/marco-zara-7b852a89/) observed a gap between spreadsheet tools and expensive enterprise analytics platforms.",
-  "title": "From Spreadsheets to Decision Intelligence: Building Ziran ADI with DuckDB"
- },
- {
   "source": "Martin Fowler",
   "date": "21 Dec",
   "shelf": 3,
   "url": "https://martinfowler.com/fragments/2026-12-21.html",
   "summary": "Here’s a second batch of notes from the Thoughtworks Future of Software Development Retreat in Rishikesh.",
   "title": "Fragments: December 21"
- },
- {
-  "source": "Hugging Face",
-  "date": "21 Dec",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-  "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters"
- },
- {
-  "source": "Quanta Magazine",
-  "date": "21 Dec",
-  "shelf": 2,
-  "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
-  "summary": "The result, which deals with a question closely related to the famous “P versus NP” problem, has upended core assumptions about how hard computational problems really are.",
-  "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling"
  }
 ];
