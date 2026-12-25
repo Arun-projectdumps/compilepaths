@@ -3,12 +3,36 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "Stack Overflow Blog",
+  "date": "25 Dec",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/12/25/a-markdown-file-isn-t-a-guardrail/",
+  "summary": "Ryan chats with DV Lamba, Chief Product and Technology Officer at OneTrust, about moving agentic governance from static policy documents into runtime execution.",
+  "title": "A Markdown file isn’t a guardrail"
+ },
+ {
+  "source": "Raspberry Pi",
+  "date": "25 Dec",
+  "shelf": 9,
+  "url": "https://www.raspberrypi.com/news/unwrapped-a-raspberry-pi-heres-what-to-do-in-your-first-hour-week-and-beyond/",
+  "summary": "Here is a guide of where to look for help, inspiration, and support during your first year with Raspberry Pi.",
+  "title": "Unwrapped a Raspberry Pi? Here’s what to do in your first hour, week, and beyond"
+ },
+ {
   "source": "BleepingComputer",
-  "date": "23 Dec",
+  "date": "24 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-  "summary": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers.",
-  "title": "Casio says Yotpo breach exposed 1.35 million customer records"
+  "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+  "summary": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack.",
+  "title": "Singapore healthcare data breach impacts 1.1 million people"
+ },
+ {
+  "source": "LWN.net",
+  "date": "24 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1116414/",
+  "summary": "The Rust project has announced version 1.101.0 of the language.",
+  "title": "Rust version 1.101.0 released"
  },
  {
   "source": "Cloudflare",
@@ -19,27 +43,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation"
  },
  {
-  "source": "Stack Overflow Blog",
-  "date": "23 Dec",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/23/closing-the-developer-ai-trust-gap/",
-  "summary": "Developer trust is synonymous with a willingness to deploy AI-generated code to production systems with minimal human review, as well as assurance that AI tools aren’t introducing unacceptable risks and technical debt…",
-  "title": "Mind the gap: Closing the AI trust gap for developers"
- },
- {
   "source": "Node.js",
   "date": "23 Dec",
   "shelf": 1,
   "url": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.5.0",
   "title": "Node.js 27.0.0-alpha.0.5.0 (Alpha)"
- },
- {
-  "source": "LWN.net",
-  "date": "23 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1116171/",
-  "summary": "Seth Larson, security developer-in-residence for the Python Software Foundation, has written an interesting blog post looking at the \"dwell times\" for vulnerabilities—the time between the publication of a CVE and the…",
-  "title": "Larson: How does your timezone affect CVE dwell times?"
  },
  {
   "source": "Godot Engine",
@@ -72,13 +80,5 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own/",
   "summary": "AI recommendations work best when the interface gives people what they need to make informed decisions and take ownership of their next steps.",
   "title": "Designing AI Recommendations Users Can Own"
- },
- {
-  "source": "Martin Fowler",
-  "date": "21 Dec",
-  "shelf": 3,
-  "url": "https://martinfowler.com/fragments/2026-12-21.html",
-  "summary": "Here’s a second batch of notes from the Thoughtworks Future of Software Development Retreat in Rishikesh.",
-  "title": "Fragments: December 21"
  }
 ];
