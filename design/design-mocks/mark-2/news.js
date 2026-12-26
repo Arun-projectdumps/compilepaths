@@ -3,12 +3,36 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "Nielsen Norman Group",
+  "date": "25 Dec",
+  "shelf": 11,
+  "url": "https://www.nngroup.com/articles/top-videos-2026/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
+  "summary": "The videos published in 2026 that were most popular at launch",
+  "title": "Top 10 UX Videos of 2026"
+ },
+ {
+  "source": "LWN.net",
+  "date": "25 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1116502/",
+  "summary": "As is customary, the Ruby project has made its annual Christmas release. Version 4.1.0 of Ruby is now available.",
+  "title": "Ruby 4.1 released"
+ },
+ {
+  "source": "BleepingComputer",
+  "date": "25 Dec",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+  "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root.",
+  "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux"
+ },
+ {
   "source": "Stack Overflow Blog",
   "date": "25 Dec",
   "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/25/a-markdown-file-isn-t-a-guardrail/",
-  "summary": "Ryan chats with DV Lamba, Chief Product and Technology Officer at OneTrust, about moving agentic governance from static policy documents into runtime execution.",
-  "title": "A Markdown file isn’t a guardrail"
+  "url": "https://stackoverflow.blog/2026/12/25/ai-is-becoming-a-second-brain-at-the-expense-of-your-first-one/",
+  "summary": "The risk isn’t just that we’ll get lazy and become lousy at critical thinking; the risk is that we’ll outsource our judgement and lose the ability to make qualitative, moral, and interpersonal judgments altogether.",
+  "title": "AI is becoming a second brain at the expense of your first one"
  },
  {
   "source": "Raspberry Pi",
@@ -17,22 +41,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://www.raspberrypi.com/news/unwrapped-a-raspberry-pi-heres-what-to-do-in-your-first-hour-week-and-beyond/",
   "summary": "Here is a guide of where to look for help, inspiration, and support during your first year with Raspberry Pi.",
   "title": "Unwrapped a Raspberry Pi? Here’s what to do in your first hour, week, and beyond"
- },
- {
-  "source": "BleepingComputer",
-  "date": "24 Dec",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-  "summary": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack.",
-  "title": "Singapore healthcare data breach impacts 1.1 million people"
- },
- {
-  "source": "LWN.net",
-  "date": "24 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1116414/",
-  "summary": "The Rust project has announced version 1.101.0 of the language.",
-  "title": "Rust version 1.101.0 released"
  },
  {
   "source": "Cloudflare",
@@ -72,13 +80,5 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://blog.ethereum.org/en/2026/12/23/ethbench",
   "summary": "Today, we are sharing the first release of EthBench, a research benchmark designed to measure how well AI systems understand Ethereum.",
   "title": "EthBench: how well does AI understand Ethereum?"
- },
- {
-  "source": "Smashing Magazine",
-  "date": "22 Dec",
-  "shelf": 11,
-  "url": "https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own/",
-  "summary": "AI recommendations work best when the interface gives people what they need to make informed decisions and take ownership of their next steps.",
-  "title": "Designing AI Recommendations Users Can Own"
  }
 ];
