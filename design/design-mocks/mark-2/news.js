@@ -3,6 +3,14 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "BleepingComputer",
+  "date": "26 Dec",
+  "shelf": 7,
+  "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+  "summary": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline.",
+  "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack"
+ },
+ {
   "source": "Nielsen Norman Group",
   "date": "25 Dec",
   "shelf": 11,
@@ -17,14 +25,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://lwn.net/Articles/1116502/",
   "summary": "As is customary, the Ruby project has made its annual Christmas release. Version 4.1.0 of Ruby is now available.",
   "title": "Ruby 4.1 released"
- },
- {
-  "source": "BleepingComputer",
-  "date": "25 Dec",
-  "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-  "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root.",
-  "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux"
  },
  {
   "source": "Stack Overflow Blog",
