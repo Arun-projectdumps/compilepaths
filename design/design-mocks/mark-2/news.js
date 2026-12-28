@@ -4,11 +4,11 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "26 Dec",
+  "date": "27 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-  "summary": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline.",
-  "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack"
+  "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+  "summary": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information.",
+  "title": "Vodafone data breach exposes banking details of some UK customers"
  },
  {
   "source": "Nielsen Norman Group",
