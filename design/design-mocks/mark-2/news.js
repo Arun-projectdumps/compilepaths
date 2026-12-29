@@ -4,11 +4,43 @@
 window.COMPILEPATHS_NEWS = [
  {
   "source": "BleepingComputer",
-  "date": "27 Dec",
+  "date": "29 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-  "summary": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information.",
-  "title": "Vodafone data breach exposes banking details of some UK customers"
+  "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+  "summary": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys.",
+  "title": "Citrix discloses breach, urges customers to rotate credentials"
+ },
+ {
+  "source": "Stack Overflow Blog",
+  "date": "29 Dec",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/12/29/what-about-bob-the-coding-agent-with-governance-baked-in/",
+  "summary": "Ryan chats with Neel Sundaresan, GM of AI and Automation at IBM, about building enterprise-ready coding agents like Bob 2.0 with security and governance baked in from day one.",
+  "title": "What about Bob? The coding agent with governance baked in"
+ },
+ {
+  "source": "DuckDB",
+  "date": "29 Dec",
+  "shelf": 4,
+  "url": "https://duckdb.org/2026/12/29/duckdb-korea-community-roadmap-2027.html",
+  "summary": "The DuckDB Korea User Group Community is expanding its program in 2027, with weekly online meetups starting on January 30, quarterly in-person workshops in Seoul, and two hybrid technical conferences in May and November.",
+  "title": "Scaling the DuckDB Korea Community in 2027: Weekly Meetups, Quarterly Workshops, and Semi-Annual Conferences"
+ },
+ {
+  "source": "LWN.net",
+  "date": "28 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1116771/",
+  "summary": "Alejandro Colomar, the maintainer of the Linux man pages (among other things), has let it be known that support for this work has dried up.",
+  "title": "A pause for man-pages maintenance"
+ },
+ {
+  "source": "GitHub Blog",
+  "date": "28 Dec",
+  "shelf": 1,
+  "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+  "summary": "When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could pro…",
+  "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack"
  },
  {
   "source": "Nielsen Norman Group",
@@ -17,22 +49,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://www.nngroup.com/articles/top-videos-2026/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
   "summary": "The videos published in 2026 that were most popular at launch",
   "title": "Top 10 UX Videos of 2026"
- },
- {
-  "source": "LWN.net",
-  "date": "25 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1116502/",
-  "summary": "As is customary, the Ruby project has made its annual Christmas release. Version 4.1.0 of Ruby is now available.",
-  "title": "Ruby 4.1 released"
- },
- {
-  "source": "Stack Overflow Blog",
-  "date": "25 Dec",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/25/ai-is-becoming-a-second-brain-at-the-expense-of-your-first-one/",
-  "summary": "The risk isn’t just that we’ll get lazy and become lousy at critical thinking; the risk is that we’ll outsource our judgement and lose the ability to make qualitative, moral, and interpersonal judgments altogether.",
-  "title": "AI is becoming a second brain at the expense of your first one"
  },
  {
   "source": "Raspberry Pi",
@@ -51,27 +67,12 @@ window.COMPILEPATHS_NEWS = [
   "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation"
  },
  {
-  "source": "Node.js",
-  "date": "23 Dec",
-  "shelf": 1,
-  "url": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.5.0",
-  "title": "Node.js 27.0.0-alpha.0.5.0 (Alpha)"
- },
- {
   "source": "Godot Engine",
   "date": "23 Dec",
   "shelf": 10,
   "url": "https://godotengine.org/article/dev-snapshot-godot-4-9-dev-1/",
   "summary": "It’s been a little over a week since the release of Godot 4.8, and the reception so far has been incredible! Our team has harnessed that energy and pooled it into making sure Godot 4.9 development starts off strong.",
   "title": "Dev snapshot: Godot 4.9 dev 1"
- },
- {
-  "source": "DuckDB",
-  "date": "23 Dec",
-  "shelf": 4,
-  "url": "https://duckdb.org/2026/12/23/hex-agent-infrastructure.html",
-  "summary": "[Hex](https://hex.tech/) first adopted DuckDB in 2021 to let analysts query Python DataFrames with SQL. Today, it helps power an AI analytics platform where people across a company can explore data and build apps.",
-  "title": "From SQL Bridge to Agent Infrastructure: DuckDB at Hex"
  },
  {
   "source": "Ethereum Foundation",
