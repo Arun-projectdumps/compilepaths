@@ -3,20 +3,44 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
-  "source": "BleepingComputer",
+  "source": "Krebs on Security",
   "date": "29 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
-  "summary": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys.",
-  "title": "Citrix discloses breach, urges customers to rotate credentials"
+  "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+  "summary": "KrebsOnSecurity celebrates its 17th anniversary today! Congratulations on making it through a rather tumultuous year that ceaselessly tested us on nearly everything we've learned about security.",
+  "title": "Happy 17th Birthday to KrebsOnSecurity.com"
+ },
+ {
+  "source": "Kubernetes",
+  "date": "29 Dec",
+  "shelf": 6,
+  "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
+  "summary": "Whenever a large Kubernetes cluster slows down, etcd usually takes the blame. This however has not been the case for many years as Kubernetes stopped requesting multi-gigabyte unpaginated reads from etcd .",
+  "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations"
+ },
+ {
+  "source": "GitHub Blog",
+  "date": "29 Dec",
+  "shelf": 1,
+  "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+  "summary": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
+  "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong"
  },
  {
   "source": "Stack Overflow Blog",
   "date": "29 Dec",
   "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/29/what-about-bob-the-coding-agent-with-governance-baked-in/",
-  "summary": "Ryan chats with Neel Sundaresan, GM of AI and Automation at IBM, about building enterprise-ready coding agents like Bob 2.0 with security and governance baked in from day one.",
-  "title": "What about Bob? The coding agent with governance baked in"
+  "url": "https://stackoverflow.blog/2026/12/29/the-results-of-the-2026-developer-survey-are-here/",
+  "summary": "Below, we’ll highlight some of the results we found interesting about what's going in the life of technologists, their technologies, AI usage, and more.",
+  "title": "The results of the 2026 Developer Survey are here!"
+ },
+ {
+  "source": "Smashing Magazine",
+  "date": "29 Dec",
+  "shelf": 11,
+  "url": "https://smashingmagazine.com/2026/12/manual-vs-automated-accessibility-testing/",
+  "summary": "Prioritizing accessibility benefits everyone, from people with and without disabilities to businesses and the wider community. Testing plays a key role in making that happen.",
+  "title": "Manual Vs. Automated Accessibility Testing: Where Each One Failed Me"
  },
  {
   "source": "DuckDB",
@@ -27,28 +51,20 @@ window.COMPILEPATHS_NEWS = [
   "title": "Scaling the DuckDB Korea Community in 2027: Weekly Meetups, Quarterly Workshops, and Semi-Annual Conferences"
  },
  {
+  "source": "Ethereum Foundation",
+  "date": "29 Dec",
+  "shelf": 12,
+  "url": "https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727",
+  "summary": "If you run an Ethereum node or validator, update your consensus client before January 7, 2027 at 06:27:35 UTC. If you run validators, update both your beacon node and validator client.",
+  "title": "Consensus Layer upgrade for January 7, 2027: temporarily pausing automatic attester slashings"
+ },
+ {
   "source": "LWN.net",
   "date": "28 Dec",
   "shelf": 8,
   "url": "https://lwn.net/Articles/1116771/",
   "summary": "Alejandro Colomar, the maintainer of the Linux man pages (among other things), has let it be known that support for this work has dried up.",
   "title": "A pause for man-pages maintenance"
- },
- {
-  "source": "GitHub Blog",
-  "date": "28 Dec",
-  "shelf": 1,
-  "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
-  "summary": "When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could pro…",
-  "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack"
- },
- {
-  "source": "Nielsen Norman Group",
-  "date": "25 Dec",
-  "shelf": 11,
-  "url": "https://www.nngroup.com/articles/top-videos-2026/?utm_source=rss&utm_medium=feed&utm_campaign=rss-syndication",
-  "summary": "The videos published in 2026 that were most popular at launch",
-  "title": "Top 10 UX Videos of 2026"
  },
  {
   "source": "Raspberry Pi",
@@ -59,27 +75,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "Unwrapped a Raspberry Pi? Here’s what to do in your first hour, week, and beyond"
  },
  {
-  "source": "Cloudflare",
-  "date": "23 Dec",
-  "shelf": 6,
-  "url": "https://blog.cloudflare.com/tepd-disaggregation/",
-  "summary": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable more efficient routing and greater throughput.",
-  "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation"
- },
- {
   "source": "Godot Engine",
   "date": "23 Dec",
   "shelf": 10,
   "url": "https://godotengine.org/article/dev-snapshot-godot-4-9-dev-1/",
   "summary": "It’s been a little over a week since the release of Godot 4.8, and the reception so far has been incredible! Our team has harnessed that energy and pooled it into making sure Godot 4.9 development starts off strong.",
   "title": "Dev snapshot: Godot 4.9 dev 1"
- },
- {
-  "source": "Ethereum Foundation",
-  "date": "23 Dec",
-  "shelf": 12,
-  "url": "https://blog.ethereum.org/en/2026/12/23/ethbench",
-  "summary": "Today, we are sharing the first release of EthBench, a research benchmark designed to measure how well AI systems understand Ethereum.",
-  "title": "EthBench: how well does AI understand Ethereum?"
  }
 ];
