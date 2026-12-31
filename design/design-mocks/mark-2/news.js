@@ -3,12 +3,36 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
-  "source": "Krebs on Security",
-  "date": "29 Dec",
+  "source": "BleepingComputer",
+  "date": "30 Dec",
   "shelf": 7,
-  "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
-  "summary": "KrebsOnSecurity celebrates its 17th anniversary today! Congratulations on making it through a rather tumultuous year that ceaselessly tested us on nearly everything we've learned about security.",
-  "title": "Happy 17th Birthday to KrebsOnSecurity.com"
+  "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+  "summary": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote…",
+  "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography"
+ },
+ {
+  "source": "GitHub Blog",
+  "date": "30 Dec",
+  "shelf": 1,
+  "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+  "summary": "Revisit the stories GitHub Blog readers turned to for building with agents and automating the busywork.",
+  "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026"
+ },
+ {
+  "source": "Stack Overflow Blog",
+  "date": "30 Dec",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2026/12/30/coding-guidelines-for-ai-agents-and-people-too/",
+  "summary": "Coding guidelines and standards for agents need to be a little different—more explicit, demonstrative of patterns, and obvious.",
+  "title": "Building shared coding guidelines for AI (and people too)"
+ },
+ {
+  "source": "LWN.net",
+  "date": "30 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1117028/",
+  "summary": "Greg Kroah-Hartman has announced the release of the 6.12.124 , 6.6.167 , and 6.1.197 stable kernels.",
+  "title": "Three stable kernels for Wednesday"
  },
  {
   "source": "Kubernetes",
@@ -17,22 +41,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
   "summary": "Whenever a large Kubernetes cluster slows down, etcd usually takes the blame. This however has not been the case for many years as Kubernetes stopped requesting multi-gigabyte unpaginated reads from etcd .",
   "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations"
- },
- {
-  "source": "GitHub Blog",
-  "date": "29 Dec",
-  "shelf": 1,
-  "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
-  "summary": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
-  "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong"
- },
- {
-  "source": "Stack Overflow Blog",
-  "date": "29 Dec",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/29/the-results-of-the-2026-developer-survey-are-here/",
-  "summary": "Below, we’ll highlight some of the results we found interesting about what's going in the life of technologists, their technologies, AI usage, and more.",
-  "title": "The results of the 2026 Developer Survey are here!"
  },
  {
   "source": "Smashing Magazine",
@@ -57,14 +65,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727",
   "summary": "If you run an Ethereum node or validator, update your consensus client before January 7, 2027 at 06:27:35 UTC. If you run validators, update both your beacon node and validator client.",
   "title": "Consensus Layer upgrade for January 7, 2027: temporarily pausing automatic attester slashings"
- },
- {
-  "source": "LWN.net",
-  "date": "28 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1116771/",
-  "summary": "Alejandro Colomar, the maintainer of the Linux man pages (among other things), has let it be known that support for this work has dried up.",
-  "title": "A pause for man-pages maintenance"
  },
  {
   "source": "Raspberry Pi",
