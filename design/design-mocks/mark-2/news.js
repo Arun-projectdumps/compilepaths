@@ -3,12 +3,44 @@
    headline, the feed's own short summary, source, date, link and the shelf the feed is tagged with. */
 window.COMPILEPATHS_NEWS = [
  {
+  "source": "Stack Overflow Blog",
+  "date": "1 Jan",
+  "shelf": 15,
+  "url": "https://stackoverflow.blog/2027/01/01/engineering-coffee-orders-over-graphql/",
+  "summary": "Ryan chats with Sharon Gorla, Lead Engineer for the next-gen point of sale product at Starbucks, about using GraphQL and MCP as reusable orchestration layers to tame global multi-channel complexity.",
+  "title": "Engineering coffee orders over GraphQL"
+ },
+ {
   "source": "BleepingComputer",
-  "date": "30 Dec",
+  "date": "31 Dec",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
-  "summary": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote…",
-  "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography"
+  "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+  "summary": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence.",
+  "title": "Virginia declares state of emergency over escalating AI cyberattacks"
+ },
+ {
+  "source": "Kubernetes",
+  "date": "31 Dec",
+  "shelf": 6,
+  "url": "https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/",
+  "summary": "When a Kubernetes administrator runs kubectl drain on a Node, the operation is visible through the command's output.",
+  "title": "Kubernetes v1.38: Reporting Node Drain Progress"
+ },
+ {
+  "source": "LWN.net",
+  "date": "31 Dec",
+  "shelf": 8,
+  "url": "https://lwn.net/Articles/1117144/",
+  "summary": "Version 26.12 of the niri scrollable-tiling Wayland compositor has been released.",
+  "title": "Niri 26.12 released"
+ },
+ {
+  "source": "Ethereum Foundation",
+  "date": "31 Dec",
+  "shelf": 12,
+  "url": "https://blog.ethereum.org/en/2026/12/31/disallow-new-0x00-validators",
+  "summary": "Ethereum is retiring 0x00 (BLS) withdrawal credentials. Starting with the Heze network upgrade on the consensus layer, expected in 2027, Ethereum will no longer create validators with 0x00 credentials.",
+  "title": "0x00 Validators Are Going Away, Starting with Heze"
  },
  {
   "source": "GitHub Blog",
@@ -19,28 +51,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026"
  },
  {
-  "source": "Stack Overflow Blog",
+  "source": "Hugging Face",
   "date": "30 Dec",
-  "shelf": 15,
-  "url": "https://stackoverflow.blog/2026/12/30/coding-guidelines-for-ai-agents-and-people-too/",
-  "summary": "Coding guidelines and standards for agents need to be a little different—more explicit, demonstrative of patterns, and obvious.",
-  "title": "Building shared coding guidelines for AI (and people too)"
- },
- {
-  "source": "LWN.net",
-  "date": "30 Dec",
-  "shelf": 8,
-  "url": "https://lwn.net/Articles/1117028/",
-  "summary": "Greg Kroah-Hartman has announced the release of the 6.12.124 , 6.6.167 , and 6.1.197 stable kernels.",
-  "title": "Three stable kernels for Wednesday"
- },
- {
-  "source": "Kubernetes",
-  "date": "29 Dec",
-  "shelf": 6,
-  "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
-  "summary": "Whenever a large Kubernetes cluster slows down, etcd usually takes the blame. This however has not been the case for many years as Kubernetes stopped requesting multi-gigabyte unpaginated reads from etcd .",
-  "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations"
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/agentic-resource-discovery",
+  "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
  },
  {
   "source": "Smashing Magazine",
@@ -59,27 +74,11 @@ window.COMPILEPATHS_NEWS = [
   "title": "Scaling the DuckDB Korea Community in 2027: Weekly Meetups, Quarterly Workshops, and Semi-Annual Conferences"
  },
  {
-  "source": "Ethereum Foundation",
-  "date": "29 Dec",
-  "shelf": 12,
-  "url": "https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727",
-  "summary": "If you run an Ethereum node or validator, update your consensus client before January 7, 2027 at 06:27:35 UTC. If you run validators, update both your beacon node and validator client.",
-  "title": "Consensus Layer upgrade for January 7, 2027: temporarily pausing automatic attester slashings"
- },
- {
   "source": "Raspberry Pi",
   "date": "25 Dec",
   "shelf": 9,
   "url": "https://www.raspberrypi.com/news/unwrapped-a-raspberry-pi-heres-what-to-do-in-your-first-hour-week-and-beyond/",
   "summary": "Here is a guide of where to look for help, inspiration, and support during your first year with Raspberry Pi.",
   "title": "Unwrapped a Raspberry Pi? Here’s what to do in your first hour, week, and beyond"
- },
- {
-  "source": "Godot Engine",
-  "date": "23 Dec",
-  "shelf": 10,
-  "url": "https://godotengine.org/article/dev-snapshot-godot-4-9-dev-1/",
-  "summary": "It’s been a little over a week since the release of Godot 4.8, and the reception so far has been incredible! Our team has harnessed that energy and pooled it into making sure Godot 4.9 development starts off strong.",
-  "title": "Dev snapshot: Godot 4.9 dev 1"
  }
 ];
