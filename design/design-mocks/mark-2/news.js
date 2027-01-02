@@ -6,17 +6,17 @@ window.COMPILEPATHS_NEWS = [
   "source": "Stack Overflow Blog",
   "date": "1 Jan",
   "shelf": 15,
-  "url": "https://stackoverflow.blog/2027/01/01/engineering-coffee-orders-over-graphql/",
-  "summary": "Ryan chats with Sharon Gorla, Lead Engineer for the next-gen point of sale product at Starbucks, about using GraphQL and MCP as reusable orchestration layers to tame global multi-channel complexity.",
-  "title": "Engineering coffee orders over GraphQL"
+  "url": "https://stackoverflow.blog/2027/01/01/no-dumb-questions-mcp/",
+  "summary": "Welcome to No Dumb Questions, a column where our least technical writer asks our technical staff the simple, basic tech questions people are afraid to ask.",
+  "title": "No Dumb Questions: What is an MCP server and why do I care?"
  },
  {
   "source": "BleepingComputer",
-  "date": "31 Dec",
+  "date": "1 Jan",
   "shelf": 7,
-  "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
-  "summary": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence.",
-  "title": "Virginia declares state of emergency over escalating AI cyberattacks"
+  "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+  "summary": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts.",
+  "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies"
  },
  {
   "source": "Kubernetes",
@@ -35,6 +35,21 @@ window.COMPILEPATHS_NEWS = [
   "title": "Niri 26.12 released"
  },
  {
+  "source": "Smashing Magazine",
+  "date": "31 Dec",
+  "shelf": 11,
+  "url": "https://smashingmagazine.com/2026/12/desktop-wallpaper-calendars-january-2027/",
+  "summary": "Whether 2027 has already begun as you’re reading this or you’re still waiting for the big countdown to start, how about some new wallpapers to get your desktop ready for the new year? We’ve got you covered.",
+  "title": "New Year, New Horizons (January 2027 Wallpapers Edition)"
+ },
+ {
+  "source": "Hugging Face",
+  "date": "31 Dec",
+  "shelf": 5,
+  "url": "https://huggingface.co/blog/agentic-resource-discovery",
+  "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
+ },
+ {
   "source": "Ethereum Foundation",
   "date": "31 Dec",
   "shelf": 12,
@@ -49,21 +64,6 @@ window.COMPILEPATHS_NEWS = [
   "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
   "summary": "Revisit the stories GitHub Blog readers turned to for building with agents and automating the busywork.",
   "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026"
- },
- {
-  "source": "Hugging Face",
-  "date": "30 Dec",
-  "shelf": 5,
-  "url": "https://huggingface.co/blog/agentic-resource-discovery",
-  "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
- },
- {
-  "source": "Smashing Magazine",
-  "date": "29 Dec",
-  "shelf": 11,
-  "url": "https://smashingmagazine.com/2026/12/manual-vs-automated-accessibility-testing/",
-  "summary": "Prioritizing accessibility benefits everyone, from people with and without disabilities to businesses and the wider community. Testing plays a key role in making that happen.",
-  "title": "Manual Vs. Automated Accessibility Testing: Where Each One Failed Me"
  },
  {
   "source": "DuckDB",
